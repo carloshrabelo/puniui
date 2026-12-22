@@ -1,6 +1,27 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as CardStories from './card.stories'
 
-<Meta title="Components/Surfaces/Card" tags={['todo']} />
+<Meta of={CardStories} />
 
-<PageHeader title="Card" status="todo" />
+<PageHeader
+  title="Card"
+  status="beta"
+  description="The default surface: a 2px border that is thicker at the bottom, very rounded corners and no shadow."
+/>
+
+<Canvas of={CardStories.Basic} />
+
+## Panel
+
+The `panel` variant is for floating surfaces such as popovers. It is the only place the theme uses a shadow.
+
+<Canvas of={CardStories.Panel} />
+
+## Element
+
+Render it as an `article`, `section`, `div` or `form` with `as`.
+
+## API
+
+<ArgTypes of={CardStories} />
