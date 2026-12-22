@@ -103,6 +103,35 @@
   --info-ink: #7cc8f8; /* 7.5:1 */
 }
 
+@theme {
+  /* Calendar month change: the new month slides in from the side it comes from. */
+  --animate-month-next: month-next 200ms ease-out;
+  --animate-month-previous: month-previous 200ms ease-out;
+  /* Progress bar without a value. */
+  --animate-progress-indeterminate: progress-indeterminate 1.4s ease-in-out infinite;
+
+  @keyframes month-next {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+  }
+  @keyframes month-previous {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+  @keyframes progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(250%);
+    }
+  }
+}
+
 @theme inline {
   --font-sans: 'Nunito Variable', 'Nunito', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Fredoka Variable', 'Fredoka', 'Nunito Variable', ui-sans-serif, system-ui, sans-serif;
