@@ -8,7 +8,9 @@ addons.setConfig({
   sidebar: {
     // Shows each page's status tag next to its name in the sidebar.
     renderLabel: (item) => {
-      const status = item.type === 'docs' ? item.tags?.find(isPageStatus) : undefined
+      // Pages without stories are docs entries; pages with stories are component entries (their "Docs" child is skipped).
+      const isPage = (item.type === 'docs' && !item.tags?.includes('attached-mdx')) || item.type === 'component'
+      const status = isPage ? item.tags?.find(isPageStatus) : undefined
       if (!status) return item.name
 
       return createElement(

@@ -1,13 +1,26 @@
 /**
- * Checks that every documentation page declares one known status, and that
- * the sidebar tag (<Meta tags>) matches the tag shown in the page header.
+ * Checks that every documentation page declares one known status, and that the sidebar tag matches the tag shown in
+ * the page header. The sidebar tag lives in the page's <Meta tags>, or, for a page attached to stories with
+ * <Meta of={...} />, in the `tags` of that stories file's meta.
  */
-import { readFileSync, readdirSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { readdirSync, readFileSync } from 'node:fs'
+import { dirname, join, relative } from 'node:path'
 import { isPageStatus } from '../src/docs/status.ts'
 
 const docsDir = join(import.meta.dirname, '..', 'src', 'docs')
 const errors: string[] = []
+
+const statusesIn = (tagList: string | undefined) => [...(tagList ?? '').matchAll(/'([^']+)'/g)].map(([, tag]) => tag).filter(isPageStatus)
+
+function sidebarStatuses(source: string, path: string): string[] | string {
+  const attachedTo = source.match(/<Meta\s+of=\{(\w+)\}/)?.[1]
+  if (!attachedTo) return statusesIn(source.match(/<Meta[^>]*tags=\{\[([^\]]*)\]\}/)?.[1])
+
+  const importPath = source.match(new RegExp(`import \\* as ${attachedTo} from '([^']+)'`))?.[1]
+  if (!importPath) return `cannot find the import of ${attachedTo}`
+  const stories = readFileSync(join(dirname(path), `${importPath}.tsx`), 'utf8')
+  return statusesIn(stories.match(/\btags:\s*\[([^\]]*)\]/)?.[1])
+}
 
 for (const entry of readdirSync(docsDir, { recursive: true, withFileTypes: true })) {
   if (!entry.isFile() || !entry.name.endsWith('.mdx')) continue
@@ -16,16 +29,15 @@ for (const entry of readdirSync(docsDir, { recursive: true, withFileTypes: true 
   const file = relative(process.cwd(), path)
   const source = readFileSync(path, 'utf8')
 
-  const metaTags = [...(source.match(/<Meta[^>]*tags=\{\[([^\]]*)\]\}/)?.[1] ?? '').matchAll(/'([^']+)'/g)]
-    .map(([, tag]) => tag)
-    .filter(isPageStatus)
-  const headerStatus = source.match(/<PageHeader[^>]*status="([^"]+)"/)?.[1]
+  const sidebar = sidebarStatuses(source, path)
+  const headerStatus = source.match(/<PageHeader[^>]*?status="([^"]+)"/)?.[1]
 
-  if (metaTags.length !== 1) errors.push(`${file}: expected exactly one status in <Meta tags>, found ${metaTags.length}`)
+  if (typeof sidebar === 'string') errors.push(`${file}: ${sidebar}`)
+  else if (sidebar.length !== 1) errors.push(`${file}: expected exactly one status in the sidebar tags, found ${sidebar.length}`)
   if (!headerStatus) errors.push(`${file}: missing <PageHeader status>`)
   else if (!isPageStatus(headerStatus)) errors.push(`${file}: unknown status "${headerStatus}"`)
-  else if (metaTags.length === 1 && metaTags[0] !== headerStatus)
-    errors.push(`${file}: sidebar status "${metaTags[0]}" does not match header status "${headerStatus}"`)
+  else if (Array.isArray(sidebar) && sidebar.length === 1 && sidebar[0] !== headerStatus)
+    errors.push(`${file}: sidebar status "${sidebar[0]}" does not match header status "${headerStatus}"`)
 }
 
 if (errors.length > 0) {
