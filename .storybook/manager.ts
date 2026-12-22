@@ -1,4 +1,5 @@
 import { createElement } from 'react'
+import { DOCS_RENDERED, STORIES_EXPAND_ALL, STORY_RENDERED } from 'storybook/internal/core-events'
 import { addons } from 'storybook/manager-api'
 import { PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/status'
 import theme from './theme'
@@ -21,4 +22,17 @@ addons.setConfig({
       )
     },
   },
+})
+
+// Opens every sidebar group on load. Storybook has no option for this, so it sends the same event as the "expand all"
+// shortcut once the first page has rendered (by then the sidebar is mounted). Groups closed afterwards stay closed.
+addons.register('puniui/expand-sidebar', (api) => {
+  let expanded = false
+  const expandOnce = () => {
+    if (expanded) return
+    expanded = true
+    api.emit(STORIES_EXPAND_ALL)
+  }
+  api.on(DOCS_RENDERED, expandOnce)
+  api.on(STORY_RENDERED, expandOnce)
 })
