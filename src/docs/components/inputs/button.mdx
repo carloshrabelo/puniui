@@ -1,6 +1,49 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ButtonStories from './button.stories'
 
-<Meta title="Components/Inputs/Button" tags={['todo']} />
+<Meta of={ButtonStories} />
 
-<PageHeader title="Button" status="todo" />
+<PageHeader
+  title="Button"
+  status="beta"
+  description="3D buttons with a solid base that sinks when pressed. Text buttons are 44px tall; icon buttons have a 44 × 44px touch target."
+/>
+
+<Canvas of={ButtonStories.Playground} />
+
+## Variants
+
+`primary` for the main action, `secondary` for the others, `ghost` for low-emphasis actions and `tool` for toolbar toggles.
+
+<Canvas of={ButtonStories.Variants} />
+
+## With an icon
+
+<Canvas of={ButtonStories.WithIcon} />
+
+## Disabled
+
+<Canvas of={ButtonStories.Disabled} />
+
+## Icon button
+
+`IconButton` only shows the icon. Its `label` becomes the accessible name and the native tooltip.
+
+<Canvas of={ButtonStories.IconButtons} />
+
+## Tool buttons
+
+The `tool` variant uses the card frame and turns primary while `aria-pressed` or `aria-expanded` is true.
+
+<Canvas of={ButtonStories.ToolPressed} />
+
+## Links that look like buttons
+
+Use `buttonVariants()` to give any element the button classes.
+
+<Canvas of={ButtonStories.LinkAsButton} />
+
+## API
+
+<ArgTypes of={ButtonStories} />
