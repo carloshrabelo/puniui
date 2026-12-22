@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ProgressStories from './progress.stories'
 
-<Meta title="Components/Feedback/Progress" tags={['todo']} />
+<Meta of={ProgressStories} />
 
-<PageHeader title="Progress" status="todo" />
+<PageHeader title="Progress" status="beta" description="A progress bar for work with a known size, and a spinner for the rest." />
+
+<Canvas of={ProgressStories.Bar} />
+
+<Controls of={ProgressStories.Bar} />
+
+## Progress bar
+
+`ProgressBar` shows `value` out of `max` (100 by default). `label` is its accessible name; `showLabel` and `showValue` also show it and the percentage above the bar. `valueText` is what screen readers say instead of the number, such as "12 of 28".
+
+<Canvas of={ProgressStories.Live} />
+
+## Indeterminate
+
+Without `value`, a segment runs along the bar. With reduced motion it stands still.
+
+<Canvas of={ProgressStories.Indeterminate} />
+
+## Colours
+
+<Canvas of={ProgressStories.Colors} />
+
+## Spinner
+
+`Spinner` turns while something loads, in `small`, `medium` or `large`, and stands still with reduced motion. With `label`, it shows the text next to it and is announced as a status; without one, it is decorative. Buttons use it for `loading`.
+
+<Canvas of={ProgressStories.SpinnerStory} />
+
+## API
+
+<ArgTypes of={ProgressStories} />

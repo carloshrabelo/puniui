@@ -1,6 +1,7 @@
 import { cva, type VariantProps } from 'class-variance-authority'
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '../../lib/utils'
+import { Spinner } from './spinner'
 
 export const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 
@@ -72,18 +73,6 @@ export const iconButtonVariants = cva(
   },
 )
 
-const iconSize = { small: 'size-4', medium: 'size-5', large: 'size-6' }
-
-/** Default loading indicator: a spinning ring in the current text colour. */
-export function Spinner({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" className={cn('size-5 animate-spin', className)}>
-      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeOpacity="0.25" strokeWidth="3" />
-      <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-    </svg>
-  )
-}
-
 type ButtonOwnProps = VariantProps<typeof buttonVariants> & {
   /** Element before the text. */
   startIcon?: ReactNode
@@ -125,7 +114,7 @@ export function Button(props: ButtonProps) {
     children,
     ...rest
   } = props
-  const indicator = loadingIndicator ?? <Spinner className={iconSize[size ?? 'medium']} />
+  const indicator = loadingIndicator ?? <Spinner size={size === 'small' ? 'small' : 'medium'} />
   const showStart = loading && loadingPosition === 'start' ? indicator : startIcon
   const showEnd = loading && loadingPosition === 'end' ? indicator : endIcon
   const centered = loading && loadingPosition === 'center'
@@ -201,7 +190,7 @@ export function IconButton({
       className={cn(iconButtonVariants({ variant, color, size, edge, disableElevation }), className)}
       {...props}
     >
-      {loading ? (loadingIndicator ?? <Spinner className={iconSize[size ?? 'medium']} />) : icon}
+      {loading ? (loadingIndicator ?? <Spinner size={size === 'small' ? 'small' : 'medium'} />) : icon}
     </button>
   )
 }
