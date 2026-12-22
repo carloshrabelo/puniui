@@ -41,6 +41,22 @@
   --primary-ink: #6d3fd9; /* primary as text: 5.8:1 on the background */
   --neutral: #e2e8f0; /* neutral chips and skeletons */
   --neutral-foreground: #334155;
+
+  /* Status colours. -shadow: base of 3D controls; -ink: the colour as text on the background or a card. */
+  --destructive-shadow: #8e1c1c;
+  --destructive-ink: #c62828; /* 5.3:1 */
+  --success: #2b7a3b;
+  --success-foreground: #ffffff; /* 5.3:1 */
+  --success-shadow: #1d5428;
+  --success-ink: #2b7a3b; /* 5:1 */
+  --warning: #ffc800;
+  --warning-foreground: #3d2c00; /* 8.7:1 */
+  --warning-shadow: #d9a400;
+  --warning-ink: #8a5a00; /* 5.5:1 */
+  --info: #1769aa;
+  --info-foreground: #ffffff; /* 5.8:1 */
+  --info-shadow: #0f4a78;
+  --info-ink: #1769aa; /* 5.4:1 */
 }
 
 .dark {
@@ -70,6 +86,21 @@
   --primary-ink: #c98af5; /* the purple as text is 2.7:1 here; this lilac is 5.5:1 */
   --neutral: #3a3e66;
   --neutral-foreground: #e2e4ff;
+
+  --destructive-shadow: #b71c1c;
+  --destructive-ink: #ff8a80; /* 6:1 */
+  --success: #2b7a3b;
+  --success-foreground: #ffffff;
+  --success-shadow: #1d5428;
+  --success-ink: #6fdc8c; /* 8:1 */
+  --warning: #ffc800;
+  --warning-foreground: #3d2c00;
+  --warning-shadow: #d9a400;
+  --warning-ink: #ffd54f; /* 9.8:1 */
+  --info: #1769aa;
+  --info-foreground: #ffffff;
+  --info-shadow: #0f4a78;
+  --info-ink: #7cc8f8; /* 7.5:1 */
 }
 
 @theme inline {
@@ -99,6 +130,20 @@
   --color-ring: var(--ring);
   --color-neutral: var(--neutral);
   --color-neutral-foreground: var(--neutral-foreground);
+  --color-destructive-shadow: var(--destructive-shadow);
+  --color-destructive-ink: var(--destructive-ink);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-shadow: var(--success-shadow);
+  --color-success-ink: var(--success-ink);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-shadow: var(--warning-shadow);
+  --color-warning-ink: var(--warning-ink);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-shadow: var(--info-shadow);
+  --color-info-ink: var(--info-ink);
 }
 
 @layer base {
