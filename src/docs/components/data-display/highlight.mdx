@@ -1,0 +1,21 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as HighlightStories from './highlight.stories'
+
+<Meta of={HighlightStories} />
+
+<PageHeader title="Highlight" status="beta" description="Marks the parts of a text that match a search." />
+
+<Canvas of={HighlightStories.Basic} />
+
+## Search
+
+Each word of `query` is found ignoring case and accents ("forro" finds "Forró"). Words of four letters or more also match the start of a word with one letter more or less ("rigeira" finds "Rigueira"). Type in the field to try it.
+
+<Canvas of={HighlightStories.Search} />
+
+The matching is exported as `matchRanges(text, query)` from `lib/match-ranges`, to filter lists with the same rules.
+
+## API
+
+<ArgTypes of={HighlightStories} />
