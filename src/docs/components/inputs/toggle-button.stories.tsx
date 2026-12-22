@@ -90,17 +90,16 @@ export const ToggleGroupWithAll: Story = {
   render: () => <WithAll />,
 }
 
-function Alternate() {
-  const [selected, setSelected] = useState<string[]>(['yes'])
+function Animated() {
+  const [selected, setSelected] = useState<string[]>(['week'])
   return (
     <ToggleGroup
-      label="Classes"
-      allLabel="All"
-      alternate
+      label="Period"
       animated
       options={[
-        { value: 'yes', label: 'Has a class' },
-        { value: 'maybe', label: 'Maybe' },
+        { value: 'today', label: 'Today' },
+        { value: 'week', label: 'This week' },
+        { value: 'month', label: 'This month' },
       ]}
       selected={selected}
       onChange={setSelected}
@@ -109,7 +108,7 @@ function Alternate() {
 }
 
 export const ToggleGroupAnimated: Story = {
-  name: 'Toggle group, alternate and animated',
+  name: 'Toggle group, animated',
   args: { label: '', options: [], value: '', onChange: () => {} },
-  render: () => <Alternate />,
+  render: () => <Animated />,
 }

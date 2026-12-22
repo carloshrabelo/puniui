@@ -16,7 +16,7 @@ With `soft`, the selected option is light primary. Options marked `primary` (suc
 
 ## Toggle group
 
-`ToggleGroup` selects several options at once, in light primary. At least one always stays selected.
+`ToggleGroup` selects several options at once, in light primary. At least one always stays selected. To choose between two values, use a [Switch](?path=/docs/components-inputs-switch--docs) or `Segmented` instead.
 
 <Canvas of={ToggleButtonStories.ToggleGroupBasic} />
 
@@ -24,7 +24,7 @@ With `allLabel`, an "All" button first selects everything. Clicked again, it goe
 
 <Canvas of={ToggleButtonStories.ToggleGroupWithAll} />
 
-With `alternate`, clicking the only selected option selects the others instead, so two options alternate. With `animated`, the highlight slides between them.
+With `animated`, the highlight slides to the new option when one selected option is swapped for another: select the second, then turn off the first.
 
 <Canvas of={ToggleButtonStories.ToggleGroupAnimated} />
 

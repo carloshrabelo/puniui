@@ -12,11 +12,9 @@ export type ToggleGroupProps<T extends string> = {
   /** Adds an "All" button first, in the primary colour, that selects every option. */
   allLabel?: string
   hideLabel?: boolean
-  /** Clicking the only selected option selects the others instead (with two options, they alternate). */
-  alternate?: boolean
   /** The card frame around the group. Turn it off inside a toolbar. */
   framed?: boolean
-  /** The highlight slides from one option to the other when the selection swaps. Best for a few options. */
+  /** The highlight slides to the new option when one selected option is swapped for another. Best for a few options. */
   animated?: boolean
   className?: string
 }
@@ -33,7 +31,6 @@ export function ToggleGroup<T extends string>({
   onChange,
   allLabel,
   hideLabel = false,
-  alternate = false,
   framed = true,
   animated = false,
   className,
@@ -47,7 +44,6 @@ export function ToggleGroup<T extends string>({
   const toggle = (value: T) => {
     if (!selected.includes(value)) onChange(values.filter((item) => item === value || selected.includes(item)))
     else if (selected.length > 1) onChange(selected.filter((item) => item !== value))
-    else if (alternate) onChange(values.filter((item) => item !== value))
   }
   const toggleAll = () => {
     if (!allOn) {
