@@ -52,6 +52,15 @@ pnpm storybook        # http://localhost:6006
 | `pnpm check:pages`     | Check that every page has one valid, consistent status. |
 | `pnpm check`           | Run `typecheck` and `check:pages`.                      |
 
+To see only the pages that already have content, hide the To Do pages from the sidebar:
+
+```sh
+HIDE_TODO=true pnpm storybook
+```
+
+All sidebar groups start expanded. Collapse them with ⌘⇧↑ (Ctrl+Shift+↑ on Windows and Linux) and expand them again
+with ⌘⇧↓.
+
 ## Commit messages
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org) (for example

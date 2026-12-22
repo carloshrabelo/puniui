@@ -6,6 +6,10 @@ const config: StorybookConfig = {
   addons: ['@storybook/addon-docs'],
   framework: '@storybook/react-vite',
   storySorts: [{ order: navigationOrder }],
+  tags: {
+    // HIDE_TODO=true hides the pages that are still To Do from the sidebar.
+    todo: { hideFromSidebar: process.env.HIDE_TODO === 'true' },
+  },
 }
 
 export default config
