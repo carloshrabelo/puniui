@@ -1,6 +1,25 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as DrawerStories from './drawer.stories'
 
-<Meta title="Components/Navigation/Drawer" tags={['todo']} />
+<Meta of={DrawerStories} />
 
-<PageHeader title="Drawer" status="todo" />
+<PageHeader
+  title="Drawer"
+  status="beta"
+  description="BottomSheet: a panel that slides up from the bottom of the screen, in a modal dialog."
+/>
+
+<Canvas of={DrawerStories.BottomSheet_} />
+
+## Opening and closing
+
+Render the sheet to open it, and unmount it in `onClose`. Closing (Esc, a click on the backdrop, or the `close` function passed to `footer`) plays the exit animation first and then calls `onClose`.
+
+## Accessibility
+
+It uses a native `<dialog>` opened with `showModal()`: focus stays inside, Esc closes it and the page behind does not scroll. Name it with `label`.
+
+## API
+
+<ArgTypes of={DrawerStories} />
