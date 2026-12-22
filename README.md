@@ -24,16 +24,25 @@ The theme expects the Nunito and Fredoka variable fonts (for example `@fontsourc
 
 Reimplemented from the `ai` project, in shadcn/ui style (`cn`, `cva`, a `className` that overrides the defaults):
 
-| Component              | File                                 | Docs page                       |
-| ---------------------- | ------------------------------------ | ------------------------------- |
-| `Button`, `IconButton` | `src/components/ui/button.tsx`       | Components/Inputs/Button        |
-| `Switch`               | `src/components/ui/switch.tsx`       | Components/Inputs/Switch        |
-| `Segmented`            | `src/components/ui/segmented.tsx`    | Components/Inputs/Toggle Button |
-| `Chip`, `ToggleChip`   | `src/components/ui/chip.tsx`         | Components/Data display/Chip    |
-| `Tooltip`              | `src/components/ui/tooltip.tsx`      | Components/Data display/Tooltip |
-| `Skeleton`             | `src/components/ui/skeleton.tsx`     | Components/Feedback/Skeleton    |
-| `Card`                 | `src/components/ui/card.tsx`         | Components/Surfaces/Card        |
-| `BottomSheet`          | `src/components/ui/bottom-sheet.tsx` | Components/Navigation/Drawer    |
+| Component                                     | File                                      | Docs page                               |
+| --------------------------------------------- | ----------------------------------------- | --------------------------------------- |
+| `Button`, `IconButton`                        | `src/components/ui/button.tsx`            | Components/Inputs/Button                |
+| `Switch`                                      | `src/components/ui/switch.tsx`            | Components/Inputs/Switch                |
+| `Segmented`                                   | `src/components/ui/segmented.tsx`         | Components/Inputs/Toggle Button         |
+| `ToggleGroup`                                 | `src/components/ui/toggle-group.tsx`      | Components/Inputs/Toggle Button         |
+| `CalendarPicker`                              | `src/components/ui/calendar-picker.tsx`   | Components/Inputs/Date Picker           |
+| `DateField`, `RangeFields`, `DatePickerPopup` | `src/components/ui/date-field.tsx`        | Components/Inputs/Date Picker           |
+| `Chip`, `ToggleChip`                          | `src/components/ui/chip.tsx`              | Components/Data display/Chip            |
+| `Tooltip`                                     | `src/components/ui/tooltip.tsx`           | Components/Data display/Tooltip         |
+| `Highlight`                                   | `src/components/ui/highlight.tsx`         | Components/Data display/Highlight       |
+| `Skeleton`                                    | `src/components/ui/skeleton.tsx`          | Components/Feedback/Skeleton            |
+| `ProgressBar`                                 | `src/components/ui/progress-bar.tsx`      | Components/Feedback/Progress            |
+| `Spinner`                                     | `src/components/ui/spinner.tsx`           | Components/Feedback/Progress            |
+| `Card`                                        | `src/components/ui/card.tsx`              | Components/Surfaces/Card                |
+| `AppBar`, `AppBarTitle`                       | `src/components/ui/app-bar.tsx`           | Components/Surfaces/App Bar             |
+| `BottomNavigation`                            | `src/components/ui/bottom-navigation.tsx` | Components/Navigation/Bottom Navigation |
+| `BottomSheet`                                 | `src/components/ui/bottom-sheet.tsx`      | Components/Navigation/Drawer            |
+| `SideNav`                                     | `src/components/ui/side-nav.tsx`          | Components/Navigation/Drawer            |
 
 Use the Theme button in the Storybook toolbar to see the components in dark mode.
 

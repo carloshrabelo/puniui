@@ -18,6 +18,7 @@ const variants = ['primary', 'secondary', 'ghost', 'tool'] as const
 const meta = {
   title: 'Components/Inputs/Button',
   component: Button,
+  subcomponents: { IconButton },
   tags: ['beta'],
   args: {
     children: 'Continue',
