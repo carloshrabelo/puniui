@@ -1,6 +1,25 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TooltipStories from './tooltip.stories'
 
-<Meta title="Components/Data display/Tooltip" tags={['todo']} />
+<Meta of={TooltipStories} />
 
-<PageHeader title="Tooltip" status="todo" />
+<PageHeader
+  title="Tooltip"
+  status="beta"
+  description="Shows a short label right away on hover or keyboard focus, where the native title is slow and easy to miss."
+/>
+
+<Canvas of={TooltipStories.Basic} />
+
+## Placement
+
+<Canvas of={TooltipStories.Placement} />
+
+## Accessibility
+
+The tooltip is only visual (`aria-hidden`). The control inside must already have the same text as its accessible name, as `IconButton` does with `label`.
+
+## API
+
+<ArgTypes of={TooltipStories} />
