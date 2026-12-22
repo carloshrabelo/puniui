@@ -1,0 +1,27 @@
+{
+  "name": "puniui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A soft, rounded theme and custom components for shadcn/ui.",
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "storybook": "^11.0.7",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
