@@ -1,6 +1,19 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as SkeletonStories from './skeleton.stories'
 
-<Meta title="Components/Feedback/Skeleton" tags={['todo']} />
+<Meta of={SkeletonStories} />
 
-<PageHeader title="Skeleton" status="todo" />
+<PageHeader title="Skeleton" status="beta" description="A pulsing placeholder shown while content loads." />
+
+<Canvas of={SkeletonStories.Basic} />
+
+## Matching the content
+
+Build skeletons with the same size and shape as the content they stand in for, so nothing moves when it loads. Change the corners with a `rounded-*` class.
+
+<Canvas of={SkeletonStories.CardPlaceholder} />
+
+## API
+
+<ArgTypes of={SkeletonStories} />
