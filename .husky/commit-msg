@@ -1,0 +1,2 @@
+# Validates the commit message against Conventional Commits (see commitlint.config.js).
+commitlint --edit "$1"
