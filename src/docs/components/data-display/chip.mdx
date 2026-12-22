@@ -1,6 +1,25 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ChipStories from './chip.stories'
 
-<Meta title="Components/Data display/Chip" tags={['todo']} />
+<Meta of={ChipStories} />
 
-<PageHeader title="Chip" status="todo" />
+<PageHeader title="Chip" status="beta" description="Compact labels with a darker base in their own colour, like the buttons." />
+
+<Canvas of={ChipStories.Basic} />
+
+## Colours
+
+Pass background and text classes in `colors`. Without them, the chip is neutral.
+
+<Canvas of={ChipStories.Colors} />
+
+## Toggle chip
+
+`ToggleChip` is a selectable chip for filters (`aria-pressed`). Unselected, it is neutral with a border; selected, it takes its `colors`. The `group` variant marks a chip that stands for a whole group of options.
+
+<Canvas of={ChipStories.Toggle} />
+
+## API
+
+<ArgTypes of={ChipStories} />
