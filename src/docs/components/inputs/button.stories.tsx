@@ -33,6 +33,8 @@ const meta = {
     color: { control: 'select', options: [undefined, ...colors] },
     size: { control: 'inline-radio', options: ['small', 'medium', 'large'] },
     loadingPosition: { control: 'inline-radio', options: ['start', 'center', 'end'] },
+    fullWidth: { control: 'boolean' },
+    disableElevation: { control: 'boolean' },
     startIcon: { control: false },
     endIcon: { control: false },
     loadingIndicator: { control: false },
