@@ -1,0 +1,41 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as DatePickerStories from './date-picker.stories'
+
+<Meta of={DatePickerStories} />
+
+<PageHeader
+  title="Date Picker"
+  status="beta"
+  description="A month calendar to pick a day, and date fields that open it. Not part of MUI's core (MUI keeps it in MUI X)."
+/>
+
+<Canvas of={DatePickerStories.Calendar} />
+
+<Controls of={DatePickerStories.Calendar} />
+
+## Calendar
+
+`CalendarPicker` shows a month with today outlined and the selected day in primary. Arrow keys move by day and week, PageUp and PageDown change the month, and on touch a sideways swipe changes it too. Days are `YYYY-MM-DD` strings, with no time zone.
+
+## Language and first day of the week
+
+Month and weekday names come from `Intl` in the given `locale`. `weekStartsOn` sets the first column (Monday by default). The month buttons take their names from `previousMonthLabel` and `nextMonthLabel`.
+
+<Canvas of={DatePickerStories.Localized} />
+
+## Date field
+
+`DateField` is a button that looks like a field and opens the calendar: a popover from `xl` (1280px) up, and a bottom sheet on smaller screens. Picking a day closes it.
+
+<Canvas of={DatePickerStories.Field} />
+
+## Range
+
+`RangeFields` puts a "From" and a "To" field side by side. Rename them with `fromLabel` and `toLabel`.
+
+<Canvas of={DatePickerStories.Range} />
+
+## API
+
+<ArgTypes of={DatePickerStories} />
