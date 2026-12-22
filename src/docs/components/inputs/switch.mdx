@@ -1,6 +1,23 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as SwitchStories from './switch.stories'
 
-<Meta title="Components/Inputs/Switch" tags={['todo']} />
+<Meta of={SwitchStories} />
 
-<PageHeader title="Switch" status="todo" />
+<PageHeader title="Switch" status="beta" description="Turns a single setting on or off. The track turns primary when on." />
+
+<Canvas of={SwitchStories.Basic} />
+
+## States
+
+<Canvas of={SwitchStories.States} />
+
+## Label in another element
+
+When the text is not next to the switch, pass the id of the element that names it in `labelledBy`.
+
+<Canvas of={SwitchStories.LabelledElsewhere} />
+
+## API
+
+<ArgTypes of={SwitchStories} />
