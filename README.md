@@ -2,9 +2,40 @@
 
 A soft, rounded theme and set of custom components for [shadcn/ui](https://ui.shadcn.com).
 
-**Stage 1 (current):** the documentation skeleton only. The Storybook navigation mirrors the
-structure of the MUI documentation, and every page is an empty placeholder with a status tag.
-No components are implemented yet.
+The Storybook documentation mirrors the structure of the MUI documentation. Every page shows a status tag; pages
+without content yet are **To Do**.
+
+## Theme
+
+`src/styles/theme.css` is the PuniUI theme: a soft, Duolingo-like look with chunky borders, 3D buttons, Fredoka
+headings and Nunito text, in light and dark. It uses the shadcn/ui token names (`--primary`, `--muted`, `--border`…),
+so stock shadcn/ui components pick it up too, and adds a few of its own (`--primary-shadow`, `--primary-ink`,
+`--neutral`). Dark mode follows shadcn/ui: the `dark` class on `<html>`.
+
+```css
+@import 'tailwindcss';
+@import './theme.css';
+```
+
+The theme expects the Nunito and Fredoka variable fonts (for example `@fontsource-variable/nunito` and
+`@fontsource-variable/fredoka`).
+
+## Components
+
+Reimplemented from the `ai` project, in shadcn/ui style (`cn`, `cva`, a `className` that overrides the defaults):
+
+| Component              | File                                 | Docs page                       |
+| ---------------------- | ------------------------------------ | ------------------------------- |
+| `Button`, `IconButton` | `src/components/ui/button.tsx`       | Components/Inputs/Button        |
+| `Switch`               | `src/components/ui/switch.tsx`       | Components/Inputs/Switch        |
+| `Segmented`            | `src/components/ui/segmented.tsx`    | Components/Inputs/Toggle Button |
+| `Chip`, `ToggleChip`   | `src/components/ui/chip.tsx`         | Components/Data display/Chip    |
+| `Tooltip`              | `src/components/ui/tooltip.tsx`      | Components/Data display/Tooltip |
+| `Skeleton`             | `src/components/ui/skeleton.tsx`     | Components/Feedback/Skeleton    |
+| `Card`                 | `src/components/ui/card.tsx`         | Components/Surfaces/Card        |
+| `BottomSheet`          | `src/components/ui/bottom-sheet.tsx` | Components/Navigation/Drawer    |
+
+Use the Theme button in the Storybook toolbar to see the components in dark mode.
 
 ## Getting started
 
@@ -38,14 +69,17 @@ Every page shows a status tag in its header and next to its name in the sidebar:
 | Beta        | Usable, but not 100% complete.                      |
 | Done        | The planned content is ready.                       |
 
-To change a page's status, update **both** places in its `.mdx` file (`pnpm check:pages` fails if
-they disagree). Valid values are `todo`, `in-progress`, `beta` and `done`:
+To change a page's status, update **both** places (`pnpm check:pages` fails if they disagree). Valid values are
+`todo`, `in-progress`, `beta` and `done`. On a page without stories, both are in its `.mdx` file:
 
 ```mdx
 <Meta title="Components/Inputs/Button" tags={['in-progress']} />
 
 <PageHeader title="Button" status="in-progress" />
 ```
+
+On a page with stories (`<Meta of={...} />`), the sidebar status is in the `tags` of the stories file's meta, and the
+header status stays in the `.mdx`.
 
 ## Structure
 
@@ -54,11 +88,17 @@ they disagree). Valid values are `todo`, `in-progress`, `beta` and `done`:
   main.ts          Storybook config (sidebar order via storySorts)
   navigation.ts    Sidebar order, mirroring the MUI docs navigation
   manager.ts       Sidebar status tags and theme
+  preview.tsx      Styles, fonts and the light/dark toolbar switch
+src/styles/
+  theme.css        The PuniUI theme (shadcn/ui tokens for Tailwind CSS v4)
+src/components/ui/ Components
+src/hooks/         Hooks used by the components
+src/lib/utils.ts   cn() class name helper
 src/docs/
   status.ts        Status definitions and tag styles
   StatusTag.tsx    Status tag component
   PageHeader.tsx   Page title + status tag
-  <section>/...    One .mdx file per page
+  <section>/...    One .mdx file per page, plus a .stories.tsx file for component pages
 scripts/
   check-pages.ts   Status consistency check
 .husky/
@@ -72,4 +112,5 @@ To add a page, create an `.mdx` file under the matching section folder and add i
 
 ## Stack
 
-React 19.3, Storybook 11.0, Vite 8.4, TypeScript 7.1, pnpm 11, Node 22.
+React 19.3, Storybook 11.0, Vite 8.4, Tailwind CSS 4.3, TypeScript 7.1, pnpm 11, Node 22. Components use
+class-variance-authority, clsx and tailwind-merge; the docs use Phosphor icons.
