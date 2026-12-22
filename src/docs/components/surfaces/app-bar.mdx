@@ -1,6 +1,27 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as AppBarStories from './app-bar.stories'
 
-<Meta title="Components/Surfaces/App Bar" tags={['todo']} />
+<Meta of={AppBarStories} />
 
-<PageHeader title="App Bar" status="todo" />
+<PageHeader title="App Bar" status="beta" description="The bar at the top of the app, with its name, the current page and actions." />
+
+<Canvas of={AppBarStories.Basic} />
+
+## Title
+
+`AppBarTitle` shows the app name and, after a dot, the current page. Below `sm` the page name is only read by screen readers, since the bottom navigation already shows it.
+
+## Actions
+
+Children are laid out in a row, so actions go after the title.
+
+<Canvas of={AppBarStories.WithAction} />
+
+## Position
+
+The bar sticks to the top while the page scrolls. Turn that off with `sticky={false}`. It leaves room for the iPhone notch.
+
+## API
+
+<ArgTypes of={AppBarStories} />
