@@ -1,6 +1,27 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ToggleButtonStories from './toggle-button.stories'
 
-<Meta title="Components/Inputs/Toggle Button" tags={['todo']} />
+<Meta of={ToggleButtonStories} />
 
-<PageHeader title="Toggle Button" status="todo" />
+<PageHeader
+  title="Toggle Button"
+  status="beta"
+  description="Segmented: a group of exclusive options shown side by side. A single highlight slides to the selected option."
+/>
+
+<Canvas of={ToggleButtonStories.Segmented_} />
+
+## Soft
+
+With `soft`, the selected option is light primary. Options marked `primary` (such as "All") keep the full colour.
+
+<Canvas of={ToggleButtonStories.Soft} />
+
+## Accessibility
+
+The group is a `radiogroup` named by `label`, and each option is a `radio`.
+
+## API
+
+<ArgTypes of={ToggleButtonStories} />
