@@ -4,11 +4,7 @@ import * as ToggleButtonStories from './toggle-button.stories'
 
 <Meta of={ToggleButtonStories} />
 
-<PageHeader
-  title="Toggle Button"
-  status="beta"
-  description="Segmented: a group of exclusive options shown side by side. A single highlight slides to the selected option."
-/>
+<PageHeader title="Toggle Button" status="beta" description="Segmented picks one option; ToggleGroup turns several on and off." />
 
 <Canvas of={ToggleButtonStories.Segmented_} />
 
@@ -18,9 +14,25 @@ With `soft`, the selected option is light primary. Options marked `primary` (suc
 
 <Canvas of={ToggleButtonStories.Soft} />
 
+## Toggle group
+
+`ToggleGroup` selects several options at once, in light primary. At least one always stays selected.
+
+<Canvas of={ToggleButtonStories.ToggleGroupBasic} />
+
+With `allLabel`, an "All" button first selects everything. Clicked again, it goes back to the selection from before.
+
+<Canvas of={ToggleButtonStories.ToggleGroupWithAll} />
+
+With `alternate`, clicking the only selected option selects the others instead, so two options alternate. With `animated`, the highlight slides between them.
+
+<Canvas of={ToggleButtonStories.ToggleGroupAnimated} />
+
+Inside a toolbar, turn the frame off with `framed={false}`.
+
 ## Accessibility
 
-The group is a `radiogroup` named by `label`, and each option is a `radio`.
+`Segmented` is a `radiogroup` named by `label`, and each option is a `radio`. `ToggleGroup` is a `group` named by `label`, and each option is a toggle button (`aria-pressed`).
 
 ## API
 
