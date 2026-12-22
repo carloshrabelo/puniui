@@ -3,10 +3,13 @@ import { useState } from 'react'
 import { BottomSheet } from '../../../components/ui/bottom-sheet'
 import { Button } from '../../../components/ui/button'
 import { ToggleChip } from '../../../components/ui/chip'
+import { SideNav } from '../../../components/ui/side-nav'
+import { navItems } from './nav-items'
 
 const meta = {
   title: 'Components/Navigation/Drawer',
   component: BottomSheet,
+  subcomponents: { SideNav },
   tags: ['beta'],
   args: { label: 'Filters', onClose: () => {}, children: null },
 } satisfies Meta<typeof BottomSheet>
@@ -43,3 +46,28 @@ function Example() {
 }
 
 export const BottomSheet_: Story = { name: 'Bottom sheet', render: () => <Example /> }
+
+export const SideNavigation: Story = {
+  name: 'Side navigation',
+  render: function Render() {
+    const [current, setCurrent] = useState('#agenda')
+    return (
+      <div className="w-72 rounded-2xl bg-muted p-4">
+        <SideNav
+          label="Main"
+          items={navItems.filter((item) => item.href !== '#map').map((item) => ({ ...item, active: item.href === current }))}
+          renderLink={({ href, ...props }) => (
+            <a
+              href={href}
+              {...props}
+              onClick={(event) => {
+                event.preventDefault()
+                setCurrent(href)
+              }}
+            />
+          )}
+        />
+      </div>
+    )
+  },
+}

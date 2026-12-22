@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as BottomNavigationStories from './bottom-navigation.stories'
 
-<Meta title="Components/Navigation/Bottom Navigation" tags={['todo']} />
+<Meta of={BottomNavigationStories} />
 
-<PageHeader title="Bottom Navigation" status="todo" />
+<PageHeader
+  title="Bottom Navigation"
+  status="beta"
+  description="The main navigation on phones: a bar at the bottom of the screen with an icon over each label."
+/>
+
+<Canvas of={BottomNavigationStories.Basic} />
+
+## Items and routing
+
+Each item has `href`, `label`, an optional `icon` component and `active` for the current page, which turns primary and gets `aria-current="page"`. Links are plain `<a>` by default. To use your router, pass `renderLink`:
+
+```tsx
+<BottomNavigation
+  label="Main"
+  items={items.map((item) => ({ ...item, active: item.href === pathname }))}
+  renderLink={({ href, ...props }) => <Link to={href} {...props} />}
+/>
+```
+
+The bar is fixed to the bottom of the screen and leaves room for the iPhone home indicator. Turn that off with `fixed={false}`. On larger screens, use [SideNav](?path=/docs/components-navigation-drawer--docs) instead.
+
+## Custom items
+
+`className` on an item gives it its own look, for example a distinct colour for an internal area.
+
+<Canvas of={BottomNavigationStories.CustomItem} />
+
+## API
+
+<ArgTypes of={BottomNavigationStories} />
