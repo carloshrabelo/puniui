@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as DividerStories from './divider.stories'
 
-<Meta title="Components/Data display/Divider" tags={['todo']} />
+<Meta of={DividerStories} />
 
-<PageHeader title="Divider" status="todo" />
+<PageHeader title="Divider" status="beta" description="A 2px line that separates groups of content." />
+
+<Canvas of={DividerStories.Basic} />
+
+<Controls of={DividerStories.Basic} />
+
+## With text
+
+Children go in the middle of the line, or near one end with `textAlign`.
+
+<Canvas of={DividerStories.WithText} />
+
+## Variants
+
+`inset` starts where the text of a [List](?path=/docs/components-data-display-list--docs) item starts, after its icon. `middle` leaves a margin on both sides.
+
+<Canvas of={DividerStories.Variants} />
+
+## Vertical
+
+Between groups of buttons in a toolbar. There, it only separates visually, so `decorative` hides it from screen readers.
+
+<Canvas of={DividerStories.Vertical} />
+
+## Accessibility
+
+A horizontal divider without text is an `<hr>`; the others are a `separator`. Use a divider between groups that are related but distinct; for unrelated sections, a heading says more.
+
+## API
+
+<ArgTypes of={DividerStories} />
