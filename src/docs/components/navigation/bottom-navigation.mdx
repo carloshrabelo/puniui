@@ -12,6 +12,8 @@ import * as BottomNavigationStories from './bottom-navigation.stories'
 
 <Canvas of={BottomNavigationStories.Basic} />
 
+The current page sits on a light primary pill that grows from the centre when it changes, and its icon gives a small bounce; a tap presses the icon down. All of it is CSS, and the reduced motion setting turns it off.
+
 ## Items and routing
 
 Each item has `href`, `label`, an optional `icon` component and `active` for the current page, which turns primary and gets `aria-current="page"`. Links are plain `<a>` by default. To use your router, pass `renderLink`:

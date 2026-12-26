@@ -11,7 +11,10 @@ export type BottomNavigationProps = {
   className?: string
 }
 
-/** Bottom navigation bar for phones: icon over label, the current page in primary. */
+/**
+ * Bottom navigation bar for phones: icon over label, the current page in primary, on a pill that grows in while its
+ * icon bounces.
+ */
 export function BottomNavigation({ label, items, renderLink = defaultRenderLink, fixed = true, className }: BottomNavigationProps) {
   return (
     <nav
@@ -29,13 +32,30 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
               href,
               'aria-current': active ? 'page' : undefined,
               className: cn(
-                'flex h-full flex-col items-center justify-center gap-0.5 text-xs font-bold no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+                'group/nav flex h-full flex-col items-center justify-center gap-0.5 text-xs font-bold transition-colors no-underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
                 active ? 'text-primary-ink' : 'text-muted-foreground hover:text-foreground',
                 itemClassName,
               ),
               children: (
                 <>
-                  <span className="flex h-8 w-12 items-center justify-center">{Icon && <Icon className="size-6" />}</span>
+                  <span className="relative flex h-8 w-14 items-center justify-center">
+                    {/* The current page's pill grows from the centre; the icon bounces when it becomes current. */}
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'absolute inset-0 rounded-full bg-primary/15 transition duration-200 ease-out motion-reduce:transition-none',
+                        active ? 'scale-x-100 opacity-100' : 'scale-x-50 opacity-0',
+                      )}
+                    />
+                    {Icon && (
+                      <Icon
+                        className={cn(
+                          'relative size-6 transition-transform group-active/nav:scale-90 motion-reduce:transition-none',
+                          active && 'animate-bounce-in motion-reduce:animate-none',
+                        )}
+                      />
+                    )}
+                  </span>
                   {itemLabel}
                 </>
               ),
