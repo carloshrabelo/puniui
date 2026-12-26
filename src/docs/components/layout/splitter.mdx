@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as SplitterStories from './splitter.stories'
+
+<Meta of={SplitterStories} />
+
+<PageHeader title="Splitter" status="beta" description="Panels with dividers you can drag to resize them." />
+
+<Canvas of={SplitterStories.Basic} />
+
+<Controls of={SplitterStories.Basic} />
+
+## Sizes
+
+Each `SplitterPanel` takes a `defaultSize` in percent; panels without one share what is left. `min` and `max` (percent) limit how far a divider goes. Moving a divider only changes the two panels beside it. `onResize` gets every panel's size after a change.
+
+## Vertical
+
+`orientation="vertical"` puts the panels one above the other.
+
+<Canvas of={SplitterStories.Vertical} />
+
+## Collapsible panels
+
+A `collapsible` panel folds to nothing with Enter on the divider before it, or a double click on that divider, and comes back to its last size the same way.
+
+<Canvas of={SplitterStories.Collapsible} />
+
+## Keyboard
+
+Each divider is a focusable `separator` (the [window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/)), named after the panel before it ("Resize Filters": give panels a `label`, or translate with `getSeparatorLabel`). Screen readers hear that panel's size. ← and → (↑ and ↓ when vertical) move the divider by `keyboardStep` (5%), Home and End go to its limits, and Enter folds a collapsible panel.
+
+## API
+
+<ArgTypes of={SplitterStories} />
