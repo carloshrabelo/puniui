@@ -1,0 +1,31 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as EmptyStories from './empty.stories'
+
+<Meta of={EmptyStories} />
+
+<PageHeader title="Empty" status="beta" description="What to show where there is no data: a picture, a short message and maybe an action." />
+
+<Canvas of={EmptyStories.Basic} />
+
+<Controls of={EmptyStories.Basic} />
+
+## With an action
+
+Say what is missing and, when the user can fix it, put the way out right under the message: the button that creates the first item, or a link to where the data comes from.
+
+<Canvas of={EmptyStories.WithAction} />
+
+## Simple and custom pictures
+
+`image="simple"` is a small tray for lists, tables and the inside of a [Select](?path=/docs/components-inputs-select--docs) or [Autocomplete](?path=/docs/components-inputs-autocomplete--docs) (pass it as `noOptionsText`). Any node can be the picture, or `false` for none.
+
+<Canvas of={EmptyStories.Simple} />
+
+## Accessibility
+
+The pictures are decorative (`aria-hidden`); the message is the content. When the empty state replaces a list after a search, consider announcing the result count in a live region.
+
+## API
+
+<ArgTypes of={EmptyStories} />
