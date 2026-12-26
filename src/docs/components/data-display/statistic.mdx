@@ -1,0 +1,41 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as StatisticStories from './statistic.stories'
+
+<Meta of={StatisticStories} />
+
+<PageHeader title="Statistic" status="beta" description="A number to notice: a title over a large value, and a countdown." />
+
+<Canvas of={StatisticStories.Basic} />
+
+<Controls of={StatisticStories.Basic} />
+
+## Formatting
+
+Numbers go through `Intl.NumberFormat`: `precision` fixes the decimals and `locale` the separators (the browser's locale by default). `prefix` and `suffix` add a sign, an icon or a unit; `formatter` formats the value yourself. Strings are shown as they are.
+
+<Canvas of={StatisticStories.Formatting} />
+
+## Trends
+
+`trend="up"` shows the value in success green with an up arrow, `down` in error red. Say the direction in the title or the suffix too, so it does not rest on colour alone.
+
+<Canvas of={StatisticStories.Trends} />
+
+## Loading
+
+<Canvas of={StatisticStories.Loading} />
+
+## Countdown
+
+`Countdown` (also `Statistic.Countdown`) counts down to `value`, a timestamp or a `Date`, and calls `onFinish` once at zero. `format` takes `D`, `H`, `m`, `s` and `S` (doubled for a leading zero, `SSS` for milliseconds), and text in `[brackets]`; the largest unit takes the rest, so `HH:mm:ss` shows 49 hours as 49.
+
+<Canvas of={StatisticStories.CountdownStory} />
+
+## Accessibility
+
+The countdown is a `timer` that screen readers do not read every second. A hidden live region announces the time left each minute, then at 30 and 10 seconds, and `finishedText` at zero.
+
+## API
+
+<ArgTypes of={StatisticStories} />
