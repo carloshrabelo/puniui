@@ -1,6 +1,47 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as AlertStories from './alert.stories'
 
-<Meta title="Components/Feedback/Alert" tags={['todo']} />
+<Meta of={AlertStories} />
 
-<PageHeader title="Alert" status="todo" />
+<PageHeader title="Alert" status="beta" description="A short, important message in a status colour, without interrupting the user." />
+
+<Canvas of={AlertStories.Basic} />
+
+<Controls of={AlertStories.Basic} />
+
+## Severity
+
+`severity` sets the colour and the icon: `success`, `info`, `warning` or `error`. Don't rely on the colour alone: the text should say what happened.
+
+<Canvas of={AlertStories.Severities} />
+
+## Variants
+
+`standard` (tinted, the default), `filled` (solid, for what must stand out) and `outlined` (on the card surface).
+
+<Canvas of={AlertStories.Variants} />
+
+## Title
+
+<Canvas of={AlertStories.Title} />
+
+## Actions
+
+With `onClose`, an ✕ closes the alert. `action` puts other elements on the right instead, such as a small button.
+
+<Canvas of={AlertStories.Actions} />
+
+## Icons
+
+`icon` replaces the severity icon, and `icon={false}` hides it.
+
+<Canvas of={AlertStories.Icons} />
+
+## Accessibility
+
+Errors and warnings get `role="alert"`, so screen readers read them at once; success and info get `role="status"`, read when the reader is free. Render the alert when the message appears: one that is in the page from the start is not announced. For a message that goes away by itself, use a [Snackbar](?path=/docs/components-feedback-snackbar--docs); to ask the user to decide, a [Dialog](?path=/docs/components-feedback-dialog--docs).
+
+## API
+
+<ArgTypes of={AlertStories} />
