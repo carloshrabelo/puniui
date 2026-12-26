@@ -1,0 +1,52 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as TreeStories from './tree.stories'
+
+<Meta of={TreeStories} />
+
+<PageHeader title="Tree" status="beta" description="A hierarchy that opens and closes, like folders." />
+
+<Canvas of={TreeStories.Basic} />
+
+<Controls of={TreeStories.Basic} />
+
+## Nodes
+
+Each node has a unique `key`, a `title`, and optional `children`, `icon` and `disabled`. When the title is not plain text, give a `label` for typeahead and search. Opened nodes are `expandedKeys` (or `defaultExpandedKeys`, with `onExpand`); the caret opens and closes without selecting.
+
+<Source
+  language="tsx"
+  code={"const nodes: TreeNode[] = [\n  {\n    key: 'lisbon',\n    title: 'Lisbon',\n    children: [{ key: 'musicbox', title: 'Musicbox' }],\n  },\n]\n\n<Tree nodes={nodes} label=\"Venues\" defaultExpandedKeys={['lisbon']} onSelect={(keys) => setSelected(keys)} />"}
+/>
+
+## Checkable
+
+With `checkable`, each node has a checkbox. Checking a parent checks its whole branch, and a parent with only some of its branch checked shows a dash (`aria-checked="mixed"`). `onCheck` gets every checked key, parents included; `conductCheck(nodes, keys)` is exported to complete a list of keys the same way. `disableCheckbox` keeps one node out. Turn `selectable` off for a tree that only checks.
+
+<Canvas of={TreeStories.CheckableStory} />
+
+## Multiple selection and lines
+
+`multiple` lets a click toggle each node, and `showLine` draws guides for the nesting.
+
+<Canvas of={TreeStories.Multiple} />
+
+## Icons
+
+<Canvas of={TreeStories.Icons} />
+
+## Loading children
+
+With `loadData`, a node without `children` opens like a folder and calls it the first time; add the children to `nodes` when they arrive. A spinner shows meanwhile (`aria-busy`). `isLeaf` marks nodes that have nothing to load.
+
+<Canvas of={TreeStories.LoadData} />
+
+## Keyboard
+
+The tree is a single Tab stop, following the WAI-ARIA tree pattern: ↑ and ↓ move, → opens a node or goes to its first child, ← closes it or goes to its parent, Home and End jump to the ends, and typing a name jumps to it. Enter selects; Space checks in a checkable tree, and selects otherwise. `*` opens all the siblings of the focused node.
+
+Not provided yet: dragging nodes to reorder them, and virtual scrolling for very large trees.
+
+## API
+
+<ArgTypes of={TreeStories} />
