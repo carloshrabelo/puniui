@@ -1,7 +1,7 @@
 import { MapPinIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Autocomplete, type AutocompleteProps } from '../../../components/ui/autocomplete'
+import { Autocomplete, type SingleAutocompleteProps } from '../../../components/ui/autocomplete'
 
 const venues = [
   'Armazém 16',
@@ -18,7 +18,7 @@ const venues = [
   'Titanic Sur Mer',
 ]
 
-function Venue(props: Partial<AutocompleteProps>) {
+function Venue(props: Partial<SingleAutocompleteProps>) {
   const [value, setValue] = useState<string | null>(props.value ?? null)
   return (
     <div className="flex flex-col gap-2">
@@ -75,6 +75,35 @@ export const Typos: Story = {
   render: () => (
     <div className="min-h-96">
       <Venue value={null} helperText='Try "salao", "filarmonica apolo" or "rigeira".' />
+    </div>
+  ),
+}
+
+function Venues({ freeSolo = false }: { freeSolo?: boolean }) {
+  const [value, setValue] = useState<string[]>(['Damas', 'Musicbox'])
+  return (
+    <div className="flex flex-col gap-2">
+      <Autocomplete
+        multiple
+        freeSolo={freeSolo}
+        label={freeSolo ? 'Venues, or new ones' : 'Venues'}
+        options={venues}
+        placeholder="Type a venue"
+        value={value}
+        onChange={setValue}
+      />
+      <p className="m-0 text-xs text-muted-foreground">
+        Value: <code>{JSON.stringify(value)}</code>
+      </p>
+    </div>
+  )
+}
+
+export const Multiple: Story = {
+  render: () => (
+    <div className="flex min-h-96 flex-wrap items-start gap-6">
+      <Venues />
+      <Venues freeSolo />
     </div>
   ),
 }
