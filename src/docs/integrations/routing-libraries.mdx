@@ -1,6 +1,38 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as snippets from './snippets'
+import * as RoutingStories from './routing-libraries.stories'
 
-<Meta title="Integrations/Routing libraries" tags={['todo']} />
+<Meta of={RoutingStories} />
 
-<PageHeader title="Routing libraries" status="todo" />
+<PageHeader title="Routing libraries" status="beta" description="Rendering the navigation components' links with your router." />
+
+The components that link somewhere render a plain `<a>` by default. To navigate with a router instead of loading a new page, give them your router's link component.
+
+- `BottomNavigation`, `SideNav` and `Breadcrumbs`: `renderLink`.
+- `Pagination`: `renderLink`, with `getHref`.
+- `Link`: `render`.
+
+## renderLink
+
+`renderLink` receives the props of the link (`href`, `className`, `aria-current` and `children`) and returns the element to render. Map `href` to whatever your router expects and pass the rest through, so the styles and the current page keep working.
+
+<Canvas of={RoutingStories.RenderLink} />
+
+The current page is still yours to tell: set `active` on the item that matches the router's location.
+
+## React Router
+
+<Source language="tsx" code={snippets.reactRouter} />
+
+## Next.js
+
+`next/link` takes `href`, so the props pass straight through.
+
+<Source language="tsx" code={snippets.nextLink} />
+
+## Pagination
+
+With `getHref`, Pagination renders links instead of buttons, e.g. to keep the page in the address (`?page=3`), and `renderLink` renders them.
+
+<Source language="tsx" code={snippets.paginationLinks} />

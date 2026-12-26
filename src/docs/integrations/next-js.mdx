@@ -1,6 +1,40 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as snippets from './snippets'
 
-<Meta title="Integrations/Next.js" tags={['todo']} />
+<Meta title="Integrations/Next.js" tags={['beta']} />
 
-<PageHeader title="Next.js" status="todo" />
+<PageHeader title="Next.js" status="beta" description="Using the PuniUI theme and components in a Next.js App Router project." />
+
+PuniUI is plain React and Tailwind CSS 4, so it works in Next.js like any shadcn/ui code: copy the theme and the component files into the project and import them. Nothing is published as a package yet.
+
+## Theme and fonts
+
+Import Tailwind and the theme in the global stylesheet, and that stylesheet in the root layout.
+
+<Source
+  language="css"
+  code={"/* app/globals.css */\n@import 'tailwindcss';\n@import '../styles/theme.css';"}
+/>
+
+The theme expects Nunito (text) and Fredoka (headings). Load them with `next/font` and point the theme's font names at them, or install the Fontsource packages and import them in the layout.
+
+<Source language="tsx" code={snippets.nextLayout} />
+
+Dark mode is the `dark` class on `<html>`, as in shadcn/ui, so `next-themes` with `attribute="class"` works as is.
+
+## Server and client components
+
+The component files do not carry a `'use client'` directive. Components that use state, effects, context or event handlers have to run on the client: when you copy one into the App Router, add `'use client'` at the top of its file (and of the files it imports that also need it).
+
+These have no hooks and no event handlers of their own, so they also render in a server component: `AppBar`, `Badge`, `BottomNavigation`, `Box`, `Card` (with `CardHeader`, `CardMedia`, `CardActions`), `Container`, `Divider`, `Grid`, `Highlight`, the icons, `Link`, `Masonry`, `Paper`, `ProgressBar`, `SideNav`, `Skeleton`, `Spinner`, `Stack`, `Tooltip` and `Typography`.
+
+Everything else needs the client: all the inputs (`Button`, `TextField`, `Select`…), and `Accordion`, `Alert`, `Avatar`, `Chip`, `Dialog`, `Menu`, `Modal`, `Popover`, `Snackbar`, `Tabs`, `Fab`, `SpeedDial`, the transitions and the rest. A server component can still render them: only the file of the component needs the directive. Functions cannot cross from a server component into a client one, so a handler such as `onClick` or a `renderLink` that is a function has to be written inside a client component.
+
+`Portal`, and the components that render through it (`Popper`, `Popover`, `Snackbar`), need `document`: they render nothing on the server and show after hydration. `NoSsr` does the same for any content.
+
+## Links
+
+Pass `next/link` to the navigation components through `renderLink` (or `render` on `Link`). See [Routing libraries](?path=/docs/integrations-routing-libraries--docs).
+
+<Source language="tsx" code={snippets.nextNav} />

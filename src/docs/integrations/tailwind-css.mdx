@@ -1,6 +1,43 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as snippets from './snippets'
+import * as TokensStories from './tailwind-css.stories'
 
-<Meta title="Integrations/Tailwind CSS" tags={['todo']} />
+<Meta of={TokensStories} />
 
-<PageHeader title="Tailwind CSS" status="todo" />
+<PageHeader title="Tailwind CSS" status="beta" description="PuniUI is styled with Tailwind CSS 4; the theme's tokens become utilities." />
+
+## Setup
+
+PuniUI needs Tailwind CSS 4. With Vite, add the plugin:
+
+<Source language="ts" code={snippets.viteConfig} />
+
+Then import Tailwind and the theme in the global stylesheet. If the components live outside the folders Tailwind scans, add an `@source` for them.
+
+<Source
+  language="css"
+  code={"@import 'tailwindcss';\n@import './styles/theme.css';\n\n@source '../src';"}
+/>
+
+There is no `tailwind.config.js`: Tailwind 4 reads the theme from CSS.
+
+## Utilities from the theme
+
+The theme's `@theme inline` block turns every colour token into utilities: `bg-primary`, `text-primary-ink`, `border-primary-shadow`, `bg-success`, `text-warning-ink`, `ring-ring` and so on. It also sets `font-sans` (Nunito) and `font-display` (Fredoka).
+
+<Canvas of={TokensStories.Utilities} />
+
+It adds animations used by the components, available as `animate-*`: `animate-pop-in`, `animate-bounce-in`, `animate-slide-up`, `animate-month-next`, `animate-month-previous` and `animate-progress-indeterminate`.
+
+The `dark:` variant follows the `dark` class on `<html>`.
+
+## Write classes in full
+
+Tailwind finds classes by reading the source as text, so it only generates classes that appear whole. Do not build them from pieces:
+
+<Source language="tsx" code={snippets.fullClasses} />
+
+## tailwind-merge
+
+`cn` runs `tailwind-merge`, so a `className` passed to a component wins over its defaults (`p-6` replaces `p-4`). tailwind-merge does not know which arbitrary values are colours: write `text-[color:var(--btn-fg)]` rather than `text-[var(--btn-fg)]`, or it may treat it as a font size and drop a real one.

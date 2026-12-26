@@ -1,6 +1,47 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as snippets from './snippets'
+import * as ShadcnStories from './shadcn-ui.stories'
 
-<Meta title="Integrations/shadcn∕ui" tags={['todo']} />
+<Meta of={ShadcnStories} />
 
-<PageHeader title="shadcn/ui" status="todo" />
+<PageHeader
+  title="shadcn/ui"
+  status="beta"
+  description="PuniUI is a theme and a set of components for shadcn/ui, and works next to the stock ones."
+/>
+
+PuniUI follows the shadcn/ui model: the theme is a stylesheet and the components are source files that you copy into your project and own. There is no package and no runtime to install.
+
+## Tokens
+
+`theme.css` defines the shadcn/ui tokens with the same names, so stock shadcn/ui components pick up the PuniUI colours, in light and dark mode, without changes:
+
+`--background`, `--foreground`, `--card`, `--popover`, `--primary`, `--secondary`, `--muted`, `--accent`, `--destructive`, each with its `-foreground`, and `--border`, `--input`, `--ring` and `--radius` (1rem).
+
+Below, a stock shadcn/ui button and a PuniUI one, on the same tokens:
+
+<Canvas of={ShadcnStories.SideBySide} />
+
+PuniUI adds tokens that shadcn/ui does not have:
+
+- `--primary-shadow` and `--destructive-shadow`: the darker base under the 3D buttons.
+- `--primary-ink` and `--destructive-ink`: the colour for text in that hue on the page background, readable at AA.
+- `--success`, `--warning` and `--info`, each with `-foreground`, `-shadow` and `-ink`.
+- `--neutral` (with `-foreground`): the default chip colour, and `--badge` (with `-foreground`): the badge pink.
+
+The theme does not define the `--chart-*` and `--sidebar-*` tokens, so the stock Chart and Sidebar components need those added. `--radius` is set, but the `--radius-*` scale comes from the `@theme inline` block in your shadcn/ui stylesheet; keep it.
+
+## Mixing both
+
+Use the PuniUI component where there is one (Button, Select, Dialog…), and stock shadcn/ui for the rest: they share the tokens, so they sit together. Stock components are flatter (1px borders, no 3D base); give them `border-2` and `rounded-2xl` if a screen needs them to match.
+
+Dark mode is the `dark` class on `<html>`, as in shadcn/ui.
+
+## The cn helper
+
+`cn` is the same as shadcn/ui's: `clsx` plus `tailwind-merge`. If your project already has `lib/utils.ts` from shadcn/ui, point the PuniUI imports at it.
+
+<Source language="ts" code={snippets.cnHelper} />
+
+Like shadcn/ui, PuniUI uses `class-variance-authority` for variants, and every component takes a `className` that overrides its defaults.
