@@ -1,6 +1,35 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as AutocompleteStories from './autocomplete.stories'
 
-<Meta title="Components/Inputs/Autocomplete" tags={['todo']} />
+<Meta of={AutocompleteStories} />
 
-<PageHeader title="Autocomplete" status="todo" />
+<PageHeader title="Autocomplete" status="beta" description="A text input that suggests options as you type." />
+
+<Canvas of={AutocompleteStories.Basic} />
+
+<Controls of={AutocompleteStories.Basic} />
+
+## Picking an option
+
+Focus or click the field to see the options; typing narrows them and [highlights](?path=/docs/components-data-display-highlight--docs) the matching parts. ↑ and ↓ move through the list, Enter picks, Esc closes it, and the × button clears the value. Leaving the field without picking puts back the chosen value.
+
+## Free text
+
+With `freeSolo`, whatever is typed is the value, and the options are only suggestions, e.g. for a venue that is not in the list yet.
+
+<Canvas of={AutocompleteStories.FreeSolo} />
+
+## Accents and typos
+
+The default filter finds every word of the text in any order, ignoring case and accents, with one typo allowed in longer words. Pass your own `filter(options, text)` to change it; the default is exported as `filterOptions`.
+
+<Canvas of={AutocompleteStories.Typos} />
+
+## Accessibility
+
+The input is a `combobox` that controls a `listbox`. The active option is announced through `aria-activedescendant`, so the focus stays in the input while moving through the list.
+
+## API
+
+<ArgTypes of={AutocompleteStories} />
