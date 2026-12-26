@@ -1,0 +1,33 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as AnchorStories from './anchor.stories'
+
+<Meta of={AnchorStories} />
+
+<PageHeader title="Anchor" status="beta" description="A table of contents that follows the section in view." />
+
+<Canvas of={AnchorStories.Basic} />
+
+<Controls of={AnchorStories.Basic} />
+
+## Items
+
+Each item links to a section by its id (`href: '#venue'`), and `children` adds indented sub-sections. As the page scrolls, the section that crosses the top half of the view is marked, and `onChange` gets its `href`.
+
+## Scrolling
+
+A click scrolls to the section, smoothly unless the user asked for less motion, updates the address and moves the focus there, so the next Tab continues in that section. With a sticky header, set `offset` to its height so sections stop just below it. When the sections scroll inside an element instead of the page, pass it as `container`.
+
+## Horizontal
+
+`direction="horizontal"` lays the links in a row, with a line under the current one, e.g. at the top of a long page on phones. It shows one level.
+
+<Canvas of={AnchorStories.Horizontal} />
+
+## Accessibility
+
+It is a `<nav>` named "On this page" (`label`), with a list of links; the current one has `aria-current="location"`. For pages that switch content rather than scroll, use [Tabs](?path=/docs/components-navigation-tabs--docs).
+
+## API
+
+<ArgTypes of={AnchorStories} />
