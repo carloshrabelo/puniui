@@ -1,6 +1,47 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as StepperStories from './stepper.stories'
 
-<Meta title="Components/Navigation/Stepper" tags={['todo']} />
+<Meta of={StepperStories} />
 
-<PageHeader title="Stepper" status="todo" />
+<PageHeader title="Stepper" status="beta" description="The steps of a process, with the current one highlighted." />
+
+<Canvas of={StepperStories.Basic} />
+
+<Controls of={StepperStories.Basic} />
+
+## Moving through the steps
+
+`activeStep` (from 0) is the current step: it gets a primary ring and `aria-current="step"`. Steps before it are done, with a check; `activeStep={steps.length}` marks them all done. The stepper only shows where you are; the buttons are yours.
+
+<Canvas of={StepperStories.Flow} />
+
+## Labels below
+
+<Canvas of={StepperStories.AlternativeLabel} />
+
+## Optional steps and errors
+
+`optional` adds "Optional" under the label (or your own text). `error` turns the step red with a "!", and `description` explains it.
+
+<Canvas of={StepperStories.Error} />
+
+## Non-linear
+
+With `onStepClick`, the steps are buttons that go to any step.
+
+<Canvas of={StepperStories.NonLinear} />
+
+## Vertical
+
+Vertically, the active step shows its `content` under its label: good for phones and long forms.
+
+<Canvas of={StepperStories.Vertical} />
+
+## Accessibility
+
+The steps are an ordered list named "Progress" (`label`). Finished steps are read with "(completed)", which `completedText` translates.
+
+## API
+
+<ArgTypes of={StepperStories} />
