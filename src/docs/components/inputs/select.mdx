@@ -10,9 +10,23 @@ import * as SelectStories from './select.stories'
 
 <Controls of={SelectStories.Basic} />
 
-## Native on purpose
+## Menu list
 
-It is a native `<select>` in the [Text Field](?path=/docs/components-inputs-text-field--docs) box. Phones open their own picker, typing a letter jumps to an option, and screen readers know it well. `placeholder` is shown while `value` is `''` and cannot be chosen back. Options can be `disabled`.
+The field has the [Text Field](?path=/docs/components-inputs-text-field--docs) box and opens a `MenuList` under it, the same list as [Autocomplete](?path=/docs/components-inputs-autocomplete--docs). The keyboard works as in a native select: ↑ and ↓ open the list and move through it, Home and End jump to the ends, typing a name jumps to it, Enter or Space picks and Esc closes. `placeholder` is shown while `value` is `''` and cannot be chosen back. Options can be `disabled`. With `name`, the value goes in a hidden input, for forms.
+
+## Options with icons
+
+<Canvas of={SelectStories.WithIcons} />
+
+## Native
+
+With `native`, the browser's own `<select>`: phones open their own picker, but options have no icons and the open list has the browser's look.
+
+<Canvas of={SelectStories.Native} />
+
+## Building other menus
+
+`MenuList` and `MenuItem` are exported from `menu-list.tsx`: a floating `listbox` and its options (active, chosen with a check, disabled, with an icon).
 
 ## Adornment
 

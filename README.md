@@ -45,11 +45,11 @@ Reimplemented from the `ai` project, or built in its style for the rest of the M
 | `SideNav`                                     | `src/components/ui/side-nav.tsx`                                  | Components/Navigation/Drawer             |
 | `ButtonGroup`                                 | `src/components/ui/button-group.tsx`                              | Components/Inputs/Button Group           |
 | `Checkbox`                                    | `src/components/ui/checkbox.tsx`                                  | Components/Inputs/Checkbox               |
-| `Fab`                                         | `src/components/ui/fab.tsx`                                       | Components/Inputs/Floating Action Button |
+| `Fab`, `FabBar`                               | `src/components/ui/fab.tsx`, `src/components/ui/fab-bar.tsx`      | Components/Inputs/Floating Action Button |
 | `NumberField`                                 | `src/components/ui/number-field.tsx`                              | Components/Inputs/Number Field           |
 | `RadioGroup`, `Radio`                         | `src/components/ui/radio-group.tsx`                               | Components/Inputs/Radio Group            |
 | `Rating`                                      | `src/components/ui/rating.tsx`                                    | Components/Inputs/Rating                 |
-| `Select`                                      | `src/components/ui/select.tsx`                                    | Components/Inputs/Select                 |
+| `Select`, `MenuList`, `MenuItem`              | `src/components/ui/select.tsx`, `src/components/ui/menu-list.tsx` | Components/Inputs/Select                 |
 | `Slider`                                      | `src/components/ui/slider.tsx`                                    | Components/Inputs/Slider                 |
 | `TextField`, `Field`                          | `src/components/ui/text-field.tsx`, `src/components/ui/field.tsx` | Components/Inputs/Text Field             |
 | `TransferList`                                | `src/components/ui/transfer-list.tsx`                             | Components/Inputs/Transfer List          |

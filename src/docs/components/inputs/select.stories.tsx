@@ -1,4 +1,4 @@
-import { MapPinIcon } from '@phosphor-icons/react'
+import { MapPinIcon, MoonStarsIcon, SunHorizonIcon, SunIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Select, type SelectProps } from '../../../components/ui/select'
@@ -32,15 +32,17 @@ const meta = {
   },
   argTypes: { size: { control: 'inline-radio', options: ['small', 'medium'] } },
   render: ({ label, placeholder, size, error, disabled, helperText, required }) => (
-    <City
-      label={label}
-      placeholder={placeholder}
-      size={size}
-      error={error}
-      disabled={disabled}
-      helperText={helperText}
-      required={required}
-    />
+    <div className="min-h-80">
+      <City
+        label={label}
+        placeholder={placeholder}
+        size={size}
+        error={error}
+        disabled={disabled}
+        helperText={helperText}
+        required={required}
+      />
+    </div>
   ),
 } satisfies Meta<typeof Select<string>>
 
@@ -70,4 +72,23 @@ export const Sizes: Story = {
       <City label="Medium" value="faro" />
     </div>
   ),
+}
+
+const times = [
+  { value: 'morning', label: 'Morning', icon: <SunHorizonIcon weight="duotone" className="size-5" /> },
+  { value: 'afternoon', label: 'Afternoon', icon: <SunIcon weight="duotone" className="size-5" /> },
+  { value: 'night', label: 'Night', icon: <MoonStarsIcon weight="duotone" className="size-5" /> },
+]
+
+export const WithIcons: Story = {
+  name: 'Options with icons',
+  render: () => (
+    <div className="min-h-64">
+      <City label="Time of day" options={times} placeholder="Any time" value="night" />
+    </div>
+  ),
+}
+
+export const Native: Story = {
+  render: () => <City native value="porto" helperText="The browser's own select." />,
 }

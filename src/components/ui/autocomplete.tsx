@@ -1,10 +1,10 @@
 import { type KeyboardEvent, type ReactNode, useId, useState } from 'react'
 import { matchRanges } from '../../lib/match-ranges'
-import { cn } from '../../lib/utils'
 import { IconButton } from './button'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { Highlight } from './highlight'
-import { CheckIcon, XIcon } from './icons'
+import { XIcon } from './icons'
+import { MenuItem, MenuList } from './menu-list'
 
 /** Default filter: the options with every word of the text (ignoring case and accents, one typo in longer words). */
 export const filterOptions = (options: readonly string[], text: string) =>
@@ -161,39 +161,24 @@ export function Autocomplete({
             )}
           </div>
           {listed && (
-            <ul
-              id={listId}
-              role="listbox"
-              aria-label={typeof label === 'string' ? label : undefined}
-              hidden={matches.length === 0 && !query}
-              className="absolute top-full left-0 z-30 m-0 mt-1 max-h-72 w-full list-none overflow-y-auto rounded-xl border-2 border-border bg-popover p-1 text-popover-foreground shadow-md"
-            >
+            <MenuList id={listId} aria-label={typeof label === 'string' ? label : undefined} hidden={matches.length === 0 && !query}>
               {matches.length === 0 ? (
                 <li className="px-2 py-1.5 text-sm text-muted-foreground">{noOptionsText}</li>
               ) : (
                 matches.map((option, index) => (
-                  <li
+                  <MenuItem
                     key={option}
                     id={`${listId}-${index}`}
-                    role="option"
-                    aria-selected={index === active}
-                    // mousedown would take the focus from the input and close the list before the click.
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => pick(option)}
+                    active={index === active}
+                    chosen={option === value}
+                    onSelect={() => pick(option)}
                     onMouseEnter={() => setActive(index)}
-                    className={cn(
-                      'flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm aria-selected:bg-accent',
-                      option === value && 'font-bold text-primary-ink',
-                    )}
                   >
-                    <span className="min-w-0 flex-1 truncate">
-                      <Highlight text={option} query={query} />
-                    </span>
-                    {option === value && <CheckIcon className="size-4 shrink-0" />}
-                  </li>
+                    <Highlight text={option} query={query} />
+                  </MenuItem>
                 ))
               )}
-            </ul>
+            </MenuList>
           )}
         </div>
       )}
