@@ -1,6 +1,41 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as GridStories from './grid.stories'
 
-<Meta title="Components/Layout/Grid" tags={['todo']} />
+<Meta of={GridStories} />
 
-<PageHeader title="Grid" status="todo" />
+<PageHeader title="Grid" status="beta" description="A grid of columns that adapts to the screen size." />
+
+<Canvas of={GridStories.Basic} />
+
+<Controls of={GridStories.Basic} />
+
+## Sizes
+
+The grid has 12 columns by default. Each `GridItem` takes `size` columns (one by default, or `full`); items that do not fit move to the next row. Space between items comes from `spacing`, in Tailwind's scale (4 = 16px).
+
+## Per breakpoint
+
+`size`, `offset`, `columns` and `spacing` take an object with values from each breakpoint up. Here, one item per row on phones, two from `sm` and four from `lg`; make the window narrower to see it change.
+
+<Canvas of={GridStories.Responsive} />
+
+## Offset
+
+`offset` leaves columns empty before the item.
+
+<Canvas of={GridStories.Offset} />
+
+## Columns
+
+`columns` changes the number of columns, e.g. two on phones and four from `md`.
+
+<Canvas of={GridStories.Columns} />
+
+## How it differs from MUI
+
+It is a CSS grid, not flexbox, so items line up in both directions. For a single row or column, a [Stack](?path=/docs/components-layout-stack--docs) is simpler.
+
+## API
+
+<ArgTypes of={GridStories} />
