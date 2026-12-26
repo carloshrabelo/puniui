@@ -1,6 +1,25 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ContainerStories from './container.stories'
 
-<Meta title="Components/Layout/Container" tags={['todo']} />
+<Meta of={ContainerStories} />
 
-<PageHeader title="Container" status="todo" />
+<PageHeader title="Container" status="beta" description="Centres the content and keeps it at a readable width." />
+
+<Canvas of={ContainerStories.Basic} />
+
+<Controls of={ContainerStories.Basic} />
+
+## Widths
+
+`maxWidth` is the widest the content gets: `xs` 448px, `sm` 640px, `md` 768px, `lg` 1024px (default), `xl` 1280px, or `false` for no limit. Narrower screens use their full width.
+
+<Canvas of={ContainerStories.Widths} />
+
+## Gutters
+
+The side padding follows the app's pages: 16px, 24px from `md` and 32px from `xl`. `disableGutters` removes it, e.g. for a full-bleed image.
+
+## API
+
+<ArgTypes of={ContainerStories} />
