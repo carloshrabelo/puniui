@@ -1,0 +1,40 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as CarouselStories from './carousel.stories'
+
+<Meta of={CarouselStories} />
+
+<PageHeader title="Carousel" status="beta" description="Slides shown one at a time, to swipe, step through or jump to." />
+
+<Canvas of={CarouselStories.Basic} />
+
+<Controls of={CarouselStories.Basic} />
+
+## Usage
+
+Each child is a slide. The slides scroll with CSS scroll snap, so they follow the finger on touch screens and the trackpad on laptops; the arrows step through them, and the dots jump to one. `loop` goes from the last slide back to the first; without it, the arrow at each end hides. `onChange` tells the current slide, and `defaultIndex` sets the first one.
+
+## Autoplay
+
+`autoplay` moves to the next slide on its own (`true`: every 5 seconds, or a number of ms). It stops while the pointer or the focus is inside, and a pause button comes first in the tab order, as the WAI-ARIA carousel pattern asks. With the reduced motion setting, autoplay starts paused and slides change without the scroll animation.
+
+<Canvas of={CarouselStories.Autoplay} />
+
+## Any content
+
+Slides can hold anything: cards, text, a form step. Leave room at the sides for the arrows, or turn them off with `arrows={false}`.
+
+<Canvas of={CarouselStories.Cards} />
+
+## Accessibility
+
+- The carousel is a `section` named by `label`, announced as a carousel; each slide is a group named "2 of 5" (`getSlideLabel`).
+- Only the current slide can be reached by the keyboard and screen readers; the others are `inert`.
+- The slide area is focusable, and ← and → move between slides. Changes are announced (`aria-live="polite"`) only while autoplay is not running.
+- All the texts (`previousText`, `nextText`, `pauseText`, `playText`, `getDotLabel`) can be translated.
+
+Carousels hide content: put the most important slide first, and do not hide anything essential in the later ones.
+
+## API
+
+<ArgTypes of={CarouselStories} />
