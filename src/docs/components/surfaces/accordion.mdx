@@ -1,6 +1,43 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as AccordionStories from './accordion.stories'
 
-<Meta title="Components/Surfaces/Accordion" tags={['todo']} />
+<Meta of={AccordionStories} />
 
-<PageHeader title="Accordion" status="todo" />
+<PageHeader title="Accordion" status="beta" description="A header that shows and hides a panel of content." />
+
+<Canvas of={AccordionStories.Basic} />
+
+<Controls of={AccordionStories.Basic} />
+
+## Group
+
+`AccordionGroup` joins accordions in one [Card](?path=/docs/components-surfaces-card--docs) frame, with a line between them.
+
+<Canvas of={AccordionStories.Group} />
+
+## Only one open
+
+With `exclusive`, opening a panel closes the others. Single accordions can do the same by sharing a `name`.
+
+<Canvas of={AccordionStories.Exclusive} />
+
+## Secondary text and disabled
+
+`secondary` adds text at the end of the header, such as a count. A `disabled` accordion cannot be opened.
+
+<Canvas of={AccordionStories.Secondary} />
+
+## Controlled
+
+`defaultExpanded` sets how it starts; `expanded` and `onChange` keep the state outside.
+
+<Canvas of={AccordionStories.Controlled} />
+
+## Accessibility
+
+It is a native `<details>` with a `<summary>`: the header is a button that screen readers announce as expanded or collapsed, Enter and Space toggle it, and the browser's find-in-page opens a closed panel that contains the text.
+
+## API
+
+<ArgTypes of={AccordionStories} />
