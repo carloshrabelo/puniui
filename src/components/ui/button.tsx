@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ComponentProps, createContext, type ReactNode, useContext } from 'react'
+import { type ComponentProps, createContext, type ReactNode, useContext } from 'react'
 import { cn } from '../../lib/utils'
 import { Spinner } from './spinner'
 
@@ -89,8 +89,8 @@ type ButtonOwnProps = VariantProps<typeof buttonVariants> & {
   children?: ReactNode
 }
 
-type NativeButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color' | keyof ButtonOwnProps> & { href?: undefined }
-type NativeLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'color' | keyof ButtonOwnProps> & {
+type NativeButtonProps = Omit<ComponentProps<'button'>, 'color' | keyof ButtonOwnProps> & { href?: undefined }
+type NativeLinkProps = Omit<ComponentProps<'a'>, 'color' | keyof ButtonOwnProps> & {
   /** Renders a link (`<a>`) that looks like the button. */
   href: string
 }
