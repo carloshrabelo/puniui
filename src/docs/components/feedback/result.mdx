@@ -1,0 +1,37 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as ResultStories from './result.stories'
+
+<Meta of={ResultStories} />
+
+<PageHeader title="Result" status="beta" description="The outcome of a task or the state of a page: an icon, a title, a line of explanation and what to do next." />
+
+<Canvas of={ResultStories.Basic} />
+
+<Controls of={ResultStories.Basic} />
+
+## Statuses
+
+`status` picks the icon and its colour: `success`, `error`, `warning` or `info` (the default). Say in the `subtitle` what happened and what to do next, and put the way forward in `extra`.
+
+<Canvas of={ResultStories.Statuses} />
+
+## Error pages
+
+`403`, `404` and `500` show the code with a small drawing, for whole pages such as "not found". `icon` replaces the icon or drawing with your own.
+
+<Canvas of={ResultStories.ErrorPages} />
+
+## Details
+
+Children go under the actions, e.g. the rows that failed.
+
+<Canvas of={ResultStories.WithDetails} />
+
+## Accessibility
+
+The title is an `h2` by default; `titleAs` changes it to fit the page outline (an `h1` for a whole error page). The icon is decorative: the title says the outcome. When the result replaces a form after it is sent, move the focus to the title or announce it, so screen readers know the page changed.
+
+## API
+
+<ArgTypes of={ResultStories} />
