@@ -1,6 +1,45 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as DialogStories from './dialog.stories'
 
-<Meta title="Components/Feedback/Dialog" tags={['todo']} />
+<Meta of={DialogStories} />
 
-<PageHeader title="Dialog" status="todo" />
+<PageHeader title="Dialog" status="beta" description="A window over the page, to finish a task or confirm a choice." />
+
+<Canvas of={DialogStories.Basic} />
+
+<Controls of={DialogStories.Basic} />
+
+## Usage
+
+`Dialog` puts a `title`, an optional `description`, the `children` and the `actions` on the card surface, in a [Modal](?path=/docs/components-utils-modal--docs): the focus moves inside and cannot leave, the page behind cannot be reached, and Esc or a click on the backdrop calls `onClose` with the reason. It opens and closes with `open`, with a short fade.
+
+Put the main action last, on the right; a destructive one in red. Keep the text short: say what will happen, and name the buttons after it ("Leave", not "OK").
+
+## Forms
+
+`showCloseButton` adds an ✕ in the corner; `maxWidth` widens the window (`xs`, `sm`, `md` or `lg`).
+
+<Canvas of={DialogStories.Form} />
+
+## Alert dialog
+
+With `alert`, the dialog asks to confirm something important: screen readers announce it as an `alertdialog`, and a click on the backdrop does not close it.
+
+<Canvas of={DialogStories.Alert} />
+
+## Long content
+
+The content scrolls inside the window, while the title and the actions stay in place.
+
+<Canvas of={DialogStories.Scrolling} />
+
+## Full screen
+
+<Canvas of={DialogStories.FullScreen} />
+
+On phones, a [bottom sheet](?path=/docs/components-navigation-drawer--docs) is often easier to reach with the thumb.
+
+## API
+
+<ArgTypes of={DialogStories} />
