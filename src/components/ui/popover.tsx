@@ -35,13 +35,22 @@ export function Popover({ open, onClose, anchorEl, placement = 'bottom-start', o
       if (event.key === 'Escape') onCloseRef.current()
     }
     document.addEventListener('keydown', onKey)
-    // The focus goes to the first field or button inside, or to the panel itself.
-    const frame = requestAnimationFrame(() => {
+    // The focus goes to the first field or button inside, or to the panel itself. The Popper's portal can still be
+    // empty in the first frame, so it tries again for a few frames.
+    let frame = 0
+    let tries = 0
+    const focusInside = () => {
       const panel = panelRef.current
-      if (!panel || panel.contains(document.activeElement)) return
+      if (!panel) {
+        if (++tries < 10) frame = requestAnimationFrame(focusInside)
+        return
+      }
+      if (panel.contains(document.activeElement)) return
       const first = panel.querySelector<HTMLElement>('input, select, textarea, button, [href], [tabindex]:not([tabindex="-1"])')
-      ;(first ?? panel).focus()
-    })
+      const target = first ?? panel.querySelector<HTMLElement>('[tabindex="-1"]') ?? panel
+      target.focus()
+    }
+    frame = requestAnimationFrame(focusInside)
     return () => {
       document.removeEventListener('keydown', onKey)
       cancelAnimationFrame(frame)
