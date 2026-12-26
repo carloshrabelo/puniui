@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as ImageStories from './image.stories'
+
+<Meta of={ImageStories} />
+
+<PageHeader title="Image" status="beta" description="A picture with a loading placeholder, a fallback and a large preview." />
+
+<Canvas of={ImageStories.Basic} />
+
+<Controls of={ImageStories.Basic} />
+
+## Preview
+
+A click opens the picture large in a [Modal](?path=/docs/components-utils-modal--docs): zoom with the buttons, the wheel or `+` and `-`, rotate in steps of 90°, and close with ✕, Esc or a click around the picture. `preview={{ src }}` previews a larger file than the thumbnail; `preview={false}` turns it off. Size the frame with `className` (e.g. `w-72 aspect-[4/3]`); the picture fills it with `object-cover`, or `imgClassName="object-contain"`.
+
+## Preview group
+
+Images inside an `ImagePreviewGroup` share one preview, with previous and next (the buttons or ← and →) and a counter. [Image List](?path=/docs/components-layout-image-list--docs) does the same with `preview`.
+
+<Canvas of={ImageStories.Group} />
+
+## Fallback and placeholder
+
+While the picture loads, a pulsing block stands in (`placeholder`, or your own node, such as a tiny blurred version). When it fails, `fallback` loads instead; without one, a muted box with an image icon keeps the space, and keeps the alt text.
+
+<Canvas of={ImageStories.Fallback} />
+
+## Accessibility
+
+`alt` is required: it names the picture, the preview button and the preview dialog. The preview is a modal dialog, so the focus stays inside and goes back to the picture on close. Every control text can be translated (`closeText`, `zoomInText`, `previousText`…).
+
+## API
+
+<ArgTypes of={ImageStories} />

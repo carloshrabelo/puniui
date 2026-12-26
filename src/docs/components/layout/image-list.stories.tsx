@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Image } from '../../../components/ui/image'
 import { ImageList, ImageListItem, ImageListItemBar } from '../../../components/ui/image-list'
+import { photo, photoAlts } from '../data-display/photos'
 import { events, Picture } from './placeholder'
 
 const HeartIcon = () => (
@@ -93,5 +95,17 @@ export const WithTitles: Story = {
         ))}
       </ImageList>
     </div>
+  ),
+}
+
+export const Preview: Story = {
+  render: () => (
+    <ImageList cols={3} rowHeight={120} gap={2} preview className="max-w-xl">
+      {photoAlts.map((alt, i) => (
+        <ImageListItem key={alt}>
+          <Image src={photo(i, 400, 300)} preview={{ src: photo(i, 1200, 900) }} alt={alt} />
+        </ImageListItem>
+      ))}
+    </ImageList>
   ),
 }

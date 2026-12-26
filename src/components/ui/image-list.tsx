@@ -1,5 +1,6 @@
 import { createContext, type CSSProperties, type HTMLAttributes, type ReactNode, useContext } from 'react'
 import { cn } from '../../lib/utils'
+import { ImagePreviewGroup } from './image'
 
 const colClasses = { 1: 'grid-cols-1', 2: 'grid-cols-2', 3: 'grid-cols-3', 4: 'grid-cols-4', 5: 'grid-cols-5', 6: 'grid-cols-6' }
 const masonryColClasses = { 1: 'columns-1', 2: 'columns-2', 3: 'columns-3', 4: 'columns-4', 5: 'columns-5', 6: 'columns-6' }
@@ -21,12 +22,23 @@ export type ImageListProps = HTMLAttributes<HTMLUListElement> & {
   gap?: Gap
   /** Height of a row in px (standard and quilted). */
   rowHeight?: number
+  /** Shares one preview between the Images inside, with previous and next (an ImagePreviewGroup). */
+  preview?: boolean
 }
 
 /** A grid of images, e.g. photos of past events. */
-export function ImageList({ variant = 'standard', cols = 3, gap = 1, rowHeight = 164, className, style, ...props }: ImageListProps) {
+export function ImageList({
+  variant = 'standard',
+  cols = 3,
+  gap = 1,
+  rowHeight = 164,
+  preview = false,
+  className,
+  style,
+  ...props
+}: ImageListProps) {
   const masonry = variant === 'masonry'
-  return (
+  const list = (
     <ImageListContext value={{ variant, gap }}>
       <ul
         className={cn('m-0 list-none p-0', masonry ? masonryColClasses[cols] : ['grid', colClasses[cols]], gapClasses[gap], className)}
@@ -35,6 +47,7 @@ export function ImageList({ variant = 'standard', cols = 3, gap = 1, rowHeight =
       />
     </ImageListContext>
   )
+  return preview ? <ImagePreviewGroup>{list}</ImagePreviewGroup> : list
 }
 
 export type ImageListItemProps = HTMLAttributes<HTMLLIElement> & {
@@ -45,14 +58,16 @@ export type ImageListItemProps = HTMLAttributes<HTMLLIElement> & {
   children: ReactNode
 }
 
-/** One image of the list (an `<img>`, or any element), optionally with an ImageListItemBar. */
+/** One image of the list (an `<img>`, an Image, or any element), optionally with an ImageListItemBar. */
 export function ImageListItem({ cols = 1, rows = 1, className, children, ...props }: ImageListItemProps) {
   const { variant, gap } = useContext(ImageListContext)
   return (
     <li
       className={cn(
-        'relative overflow-hidden rounded-xl [&>img]:block [&>img]:w-full [&>img]:object-cover',
-        variant === 'masonry' ? ['break-inside-avoid', masonryItemGap[gap]] : ['h-full [&>img]:h-full', spanCol[cols], spanRow[rows]],
+        'relative overflow-hidden rounded-xl [&>img]:block [&>img]:w-full [&>img]:object-cover [&>[data-image]]:block [&>[data-image]]:w-full [&>[data-image]]:rounded-none',
+        variant === 'masonry'
+          ? ['break-inside-avoid', masonryItemGap[gap]]
+          : ['h-full [&>img]:h-full [&>[data-image]]:h-full', spanCol[cols], spanRow[rows]],
         className,
       )}
       {...props}
