@@ -3,22 +3,18 @@ import { matchesAll } from '../../lib/match-ranges'
 import { cn } from '../../lib/utils'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { Highlight } from './highlight'
+import { Chip } from './chip'
 import { CaretDownIcon, MagnifyingGlassIcon } from './icons'
 import { MenuItem, MenuList } from './menu-list'
 
 export type SelectOption<T extends string> = { value: T; label: string; disabled?: boolean; icon?: ReactNode }
 
-export type SelectProps<T extends string> = FieldOwnProps & {
+type SelectBaseProps<T extends string> = FieldOwnProps & {
   options: readonly SelectOption<T>[]
-  /** `''` shows the placeholder. */
-  value: T | ''
-  onChange: (value: T) => void
   /** Text shown while nothing is chosen. It cannot be chosen back. */
   placeholder?: string
   size?: 'small' | 'medium'
   startAdornment?: ReactNode
-  /** The browser's own `<select>` instead of the menu list: the phone's picker, no option icons, no search. */
-  native?: boolean
   /**
    * A search field at the top of the list, and typing on the closed select opens it with what was typed. `auto`
    * (default) shows it from 9 options up.
@@ -35,13 +31,34 @@ export type SelectProps<T extends string> = FieldOwnProps & {
   className?: string
 }
 
+export type SingleSelectProps<T extends string> = SelectBaseProps<T> & {
+  multiple?: false
+  /** `''` shows the placeholder. */
+  value: T | ''
+  onChange: (value: T) => void
+  /** The browser's own `<select>` instead of the menu list: the phone's picker, no option icons, no search. */
+  native?: boolean
+}
+
+export type MultipleSelectProps<T extends string> = SelectBaseProps<T> & {
+  /** Several choices: they show as tags in the field, and the list stays open while you pick. */
+  multiple: true
+  value: readonly T[]
+  onChange: (value: T[]) => void
+  /** At most this many tags; the rest show as "+N". */
+  maxTagCount?: number
+  native?: false
+}
+
+export type SelectProps<T extends string> = SingleSelectProps<T> | MultipleSelectProps<T>
+
 /** How long typed letters add up to one search ("sa" finds "Salsa" before "Samba"). */
 const TYPEAHEAD_MS = 600
 
 /**
- * One choice from a list. Opens a MenuList under the field, like Autocomplete, with the keyboard of a native select:
- * ↑/↓ open and move, Home/End, typing a name jumps to it, Enter or Space picks, Esc closes. Long lists get a search
- * field (`searchable`). With `native`, the browser's own `<select>`.
+ * One choice from a list, or several with `multiple`. Opens a MenuList under the field, like Autocomplete, with the
+ * keyboard of a native select: ↑/↓ open and move, Home/End, typing a name jumps to it, Enter or Space picks, Esc
+ * closes. Long lists get a search field (`searchable`). With `native`, the browser's own `<select>`.
  */
 export function Select<T extends string>(props: SelectProps<T>) {
   const { label, hideLabel, helperText, error = false, required, fullWidth, id, className } = props
@@ -56,7 +73,7 @@ export function Select<T extends string>(props: SelectProps<T>) {
       fullWidth={fullWidth}
       className={className}
     >
-      {(ids) => (props.native ? <NativeSelect {...props} {...ids} /> : <MenuSelect {...props} {...ids} />)}
+      {(ids) => (props.native && !props.multiple ? <NativeSelect {...props} {...ids} /> : <MenuSelect {...props} {...ids} />)}
     </Field>
   )
 }
@@ -76,7 +93,7 @@ function NativeSelect<T extends string>({
   disabled,
   id,
   describedBy,
-}: SelectProps<T> & Ids) {
+}: SingleSelectProps<T> & Ids) {
   return (
     <div className={inputBoxVariants({ size, error })}>
       {startAdornment && <span className="inline-flex shrink-0 items-center text-muted-foreground">{startAdornment}</span>}
@@ -110,24 +127,27 @@ function NativeSelect<T extends string>({
 /** From how many options `searchable="auto"` shows the search field. */
 const SEARCH_FROM = 9
 
-function MenuSelect<T extends string>({
-  options,
-  value,
-  onChange,
-  placeholder,
-  size = 'medium',
-  error = false,
-  required,
-  startAdornment,
-  name,
-  disabled,
-  searchable = 'auto',
-  searchLabel = 'Search',
-  noOptionsText = 'No options',
-  id,
-  labelId,
-  describedBy,
-}: SelectProps<T> & Ids) {
+function MenuSelect<T extends string>(props: SelectProps<T> & Ids) {
+  const {
+    options,
+    placeholder,
+    size = 'medium',
+    error = false,
+    required,
+    startAdornment,
+    name,
+    disabled,
+    searchable = 'auto',
+    searchLabel = 'Search',
+    noOptionsText = 'No options',
+    id,
+    labelId,
+    describedBy,
+  } = props
+  const multiple = props.multiple === true
+  // The chosen values, one at most without `multiple`.
+  const values: readonly T[] = props.multiple ? props.value : props.value ? [props.value] : []
+  const maxTagCount = props.multiple ? props.maxTagCount : undefined
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(-1)
   const [query, setQuery] = useState('')
@@ -137,8 +157,9 @@ function MenuSelect<T extends string>({
   const searchRef = useRef<HTMLInputElement>(null)
   const listId = `${id}-list`
   const search = searchable === true || (searchable === 'auto' && options.length >= SEARCH_FROM)
-  const chosenIndex = options.findIndex((option) => option.value === value)
-  const chosen = options[chosenIndex]
+  const chosenIndex = options.findIndex((option) => values.includes(option.value))
+  const chosen = multiple ? undefined : options[chosenIndex]
+  const chosenOptions = values.flatMap((v) => options.filter((option) => option.value === v))
 
   // Indexes (into `options`) of the options shown, and of those that can be picked, in order.
   const shown = options.flatMap((option, index) => (!search || !query.trim() || matchesAll(option.label, query) ? [index] : []))
@@ -170,8 +191,25 @@ function MenuSelect<T extends string>({
   }
   const pick = (index: number) => {
     if (index < 0 || options[index]?.disabled) return
-    onChange(options[index].value)
+    const picked = options[index].value
+    if (props.multiple) {
+      // Toggles the option and keeps the list open; the search starts over.
+      props.onChange(values.includes(picked) ? values.filter((v) => v !== picked) : [...values, picked])
+      if (query) type('')
+      return
+    }
+    props.onChange(picked)
     close(true)
+  }
+  const remove = (removed: T) => {
+    if (props.multiple) props.onChange(values.filter((v) => v !== removed))
+  }
+  /** Backspace in the field (or the empty search) removes the last tag. */
+  const removeLast = (event: KeyboardEvent) => {
+    if (!props.multiple || values.length === 0) return false
+    event.preventDefault()
+    props.onChange(values.slice(0, -1))
+    return true
   }
   const type = (text: string) => {
     setQuery(text)
@@ -196,6 +234,7 @@ function MenuSelect<T extends string>({
     if (key === 'Enter' || (!inSearch && key === ' ')) return (handled(), pick(active), true)
     if (key === 'Escape') return (handled(), close(true), true)
     if (key === 'Tab') return (close(false), true)
+    if (key === 'Backspace' && (!inSearch || query === '')) return removeLast(event)
     return false
   }
 
@@ -203,6 +242,7 @@ function MenuSelect<T extends string>({
     const key = event.key
     const handled = () => event.preventDefault()
     if (!open) {
+      if (key === 'Backspace') return void removeLast(event)
       const from = chosenIndex >= 0 ? chosenIndex : -1
       if (key === 'ArrowDown' || key === 'Enter' || key === ' ') return (handled(), show(from >= 0 ? from : first))
       if (key === 'ArrowUp') return (handled(), show(from >= 0 ? from : last))
@@ -230,7 +270,8 @@ function MenuSelect<T extends string>({
         key={option.value}
         id={`${listId}-${index}`}
         active={index === active}
-        chosen={option.value === value}
+        chosen={values.includes(option.value)}
+        multiple={multiple}
         disabled={option.disabled}
         icon={option.icon}
         onSelect={() => pick(index)}
@@ -245,8 +286,38 @@ function MenuSelect<T extends string>({
   return (
     <div ref={rootRef} className="relative">
       {/* A disabled button does not dim the box by itself (the box only reacts to disabled inputs). */}
-      <div className={cn(inputBoxVariants({ size, error }), disabled && 'cursor-not-allowed opacity-60')}>
+      <div
+        className={cn(inputBoxVariants({ size, error }), multiple && 'flex-wrap gap-1.5 py-1', disabled && 'cursor-not-allowed opacity-60')}
+        // With tags, a click on the free space of the box (not on a tag's ✕) opens the list too.
+        onMouseDown={(event) => {
+          if (!multiple || disabled || event.target !== event.currentTarget) return
+          event.preventDefault()
+          buttonRef.current?.focus()
+          if (open) setOpen(false)
+          else show(chosenIndex >= 0 ? chosenIndex : first)
+        }}
+      >
         {startAdornment && <span className="inline-flex shrink-0 items-center text-muted-foreground">{startAdornment}</span>}
+        {multiple && chosenOptions.length > 0 && (
+          <ul className="contents m-0 list-none p-0">
+            {chosenOptions.slice(0, maxTagCount ?? chosenOptions.length).map((option) => (
+              <li key={option.value} className="contents">
+                <Chip size="small" closeFocusable={false} icon={option.icon} onClose={disabled ? undefined : () => remove(option.value)}>
+                  {option.label}
+                </Chip>
+              </li>
+            ))}
+            {maxTagCount !== undefined && chosenOptions.length > maxTagCount && (
+              <li className="contents">
+                <Chip
+                  size="small"
+                  closeFocusable={false}
+                  className="text-muted-foreground"
+                >{`+${chosenOptions.length - maxTagCount}`}</Chip>
+              </li>
+            )}
+          </ul>
+        )}
         <button
           ref={buttonRef}
           id={id}
@@ -264,17 +335,27 @@ function MenuSelect<T extends string>({
           onClick={() => (open ? setOpen(false) : show(chosenIndex >= 0 ? chosenIndex : first))}
           onKeyDown={onButtonKeyDown}
           onBlur={onBlur}
-          className={cn(bareInput, 'flex cursor-pointer items-center gap-2 pr-7 text-left')}
+          className={cn(bareInput, 'flex cursor-pointer items-center gap-2 pr-7 text-left', multiple && 'min-w-16 py-1.5')}
         >
           {chosen?.icon && <span className="inline-flex shrink-0">{chosen.icon}</span>}
-          <span className={cn('min-w-0 flex-1 truncate', !chosen && 'text-muted-foreground')}>
-            {chosen?.label ?? placeholder ?? '\u00a0'}
-          </span>
+          {multiple ? (
+            chosenOptions.length > 0 ? (
+              // The tags are outside the button: their names, for screen readers.
+              <span className="sr-only">{chosenOptions.map((option) => option.label).join(', ')}</span>
+            ) : (
+              <span className="min-w-0 flex-1 truncate text-muted-foreground">{placeholder ?? '\u00a0'}</span>
+            )
+          ) : (
+            <span className={cn('min-w-0 flex-1 truncate', !chosen && 'text-muted-foreground')}>
+              {chosen?.label ?? placeholder ?? '\u00a0'}
+            </span>
+          )}
         </button>
         <CaretDownIcon
           className={cn('pointer-events-none absolute right-3 size-4 text-muted-foreground transition-transform', open && 'rotate-180')}
         />
-        {name !== undefined && <input type="hidden" name={name} value={value} />}
+        {name !== undefined && values.map((v) => <input key={v} type="hidden" name={name} value={v} />)}
+        {name !== undefined && values.length === 0 && <input type="hidden" name={name} value="" />}
       </div>
       {open &&
         (search ? (
@@ -305,6 +386,7 @@ function MenuSelect<T extends string>({
             <MenuList
               id={listId}
               aria-labelledby={labelId}
+              aria-multiselectable={multiple || undefined}
               floating={false}
               className="max-h-64 rounded-none border-0 p-0 pt-1 shadow-none"
             >
@@ -312,7 +394,7 @@ function MenuSelect<T extends string>({
             </MenuList>
           </div>
         ) : (
-          <MenuList id={listId} aria-labelledby={labelId}>
+          <MenuList id={listId} aria-labelledby={labelId} aria-multiselectable={multiple || undefined}>
             {items}
           </MenuList>
         ))}

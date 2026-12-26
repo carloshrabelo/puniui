@@ -1,7 +1,7 @@
 import { MapPinIcon, MoonStarsIcon, SunHorizonIcon, SunIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Select, type SelectProps } from '../../../components/ui/select'
+import { Select, type SingleSelectProps } from '../../../components/ui/select'
 
 const cities = [
   { value: 'lisbon', label: 'Lisbon' },
@@ -11,7 +11,7 @@ const cities = [
   { value: 'braga', label: 'Braga (soon)', disabled: true },
 ]
 
-function City(props: Partial<SelectProps<string>>) {
+function City(props: Partial<SingleSelectProps<string>>) {
   const [value, setValue] = useState(props.value ?? '')
   return <Select label="City" options={cities} placeholder="Choose a city" {...props} value={value} onChange={setValue} />
 }
@@ -127,6 +127,32 @@ export const Searchable: Story = {
         placeholder="Choose a style"
         helperText={`${styles.length} styles: the list has a search field.`}
       />
+    </div>
+  ),
+}
+
+function Styles({ maxTagCount }: { maxTagCount?: number }) {
+  const [value, setValue] = useState<string[]>(['salsa-cubana', 'kizomba'])
+  return (
+    <Select
+      multiple
+      label="Dance styles"
+      options={styles}
+      placeholder="Choose styles"
+      value={value}
+      onChange={setValue}
+      maxTagCount={maxTagCount}
+      helperText={`${value.length} chosen`}
+      name="styles"
+    />
+  )
+}
+
+export const Multiple: Story = {
+  render: () => (
+    <div className="flex min-h-96 flex-wrap items-start gap-6">
+      <Styles />
+      <Styles maxTagCount={2} />
     </div>
   ),
 }

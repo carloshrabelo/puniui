@@ -26,12 +26,17 @@ export function MenuList({ floating = true, className, ...props }: MenuListProps
 }
 
 export type MenuItemProps = Omit<LiHTMLAttributes<HTMLLIElement>, 'onSelect'> & {
-  /** Under the pointer or the arrow keys (`aria-selected`). */
+  /** Under the pointer or the arrow keys (`aria-selected`, or only highlighted with `multiple`). */
   active?: boolean
   /** The current value: bold, in primary, with a check. */
   chosen?: boolean
   disabled?: boolean
   icon?: ReactNode
+  /**
+   * In a multi-select list (`aria-multiselectable`), `aria-selected` tells the chosen options instead of the active
+   * one, and the chosen ones get a checkbox.
+   */
+  multiple?: boolean
   onSelect?: () => void
 }
 
@@ -41,6 +46,7 @@ export function MenuItem({
   chosen = false,
   disabled = false,
   icon,
+  multiple = false,
   onSelect,
   className,
   children,
@@ -49,22 +55,34 @@ export function MenuItem({
   return (
     <li
       role="option"
-      aria-selected={active}
+      aria-selected={multiple ? chosen : active}
+      data-active={active || undefined}
       aria-disabled={disabled || undefined}
       data-chosen={chosen || undefined}
       onMouseDown={(event) => event.preventDefault()}
       onClick={() => !disabled && onSelect?.()}
       className={cn(
-        'flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm aria-selected:bg-accent',
+        'flex cursor-pointer items-center gap-2 rounded-lg px-2 py-2 text-sm data-active:bg-accent',
         chosen && 'font-bold text-primary-ink',
         disabled && 'cursor-not-allowed opacity-50',
         className,
       )}
       {...props}
     >
+      {multiple && (
+        <span
+          aria-hidden="true"
+          className={cn(
+            'inline-flex size-4 shrink-0 items-center justify-center rounded-md border-2',
+            chosen ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card',
+          )}
+        >
+          {chosen && <CheckIcon className="size-3" />}
+        </span>
+      )}
       {icon && <span className="inline-flex shrink-0">{icon}</span>}
       <span className="min-w-0 flex-1 truncate">{children}</span>
-      {chosen && <CheckIcon className="size-4 shrink-0" />}
+      {chosen && !multiple && <CheckIcon className="size-4 shrink-0" />}
     </li>
   )
 }

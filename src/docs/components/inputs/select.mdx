@@ -20,6 +20,12 @@ From 9 options up, the list opens with a search field at the top (`searchable="a
 
 <Canvas of={SelectStories.Searchable} />
 
+## Multiple selection
+
+With `multiple`, `value` is an array: the chosen options show as tags in the field, each with an ✕, and the list stays open while you pick, with a checkbox on each option. Enter or Space toggles the active option, and Backspace removes the last tag. `maxTagCount` keeps the field short: the tags past it show as "+N". The list is `aria-multiselectable`, and the field reads the chosen names to screen readers. With `name`, each value goes in its own hidden input. `native` does not apply.
+
+<Canvas of={SelectStories.Multiple} />
+
 ## Options with icons
 
 <Canvas of={SelectStories.WithIcons} />
@@ -32,7 +38,7 @@ With `native`, the browser's own `<select>`: phones open their own picker, but o
 
 ## Building other menus
 
-`MenuList` and `MenuItem` are exported from `menu-list.tsx`: a floating `listbox` and its options (active, chosen with a check, disabled, with an icon).
+`MenuList` and `MenuItem` are exported from `menu-list.tsx`: a floating `listbox` and its options (active, chosen with a check, disabled, with an icon, and `multiple` for multi-select lists).
 
 ## Adornment
 
