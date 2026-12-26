@@ -1,6 +1,43 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as AvatarStories from './avatar.stories'
 
-<Meta title="Components/Data display/Avatar" tags={['todo']} />
+<Meta of={AvatarStories} />
 
-<PageHeader title="Avatar" status="todo" />
+<PageHeader title="Avatar" status="beta" description="A picture of a person or a place, or their initials." />
+
+<Canvas of={AvatarStories.Basic} />
+
+<Controls of={AvatarStories.Basic} />
+
+## Image
+
+With `src`, the picture, with `name` as its alt text. When the picture fails to load, the initials take its place.
+
+<Canvas of={AvatarStories.Image} />
+
+## Initials
+
+Without a picture, up to two initials from `name` (first and last word), on a colour picked from the name, so the same person always has the same colour.
+
+<Canvas of={AvatarStories.Initials} />
+
+## Sizes
+
+<Canvas of={AvatarStories.Sizes} />
+
+## Variants
+
+`circular` for people, `rounded` or `square` for places and things. Children replace the initials, e.g. an icon.
+
+<Canvas of={AvatarStories.Variants} />
+
+## Group
+
+`AvatarGroup` overlaps the avatars and turns the rest into "+N". `max` sets how many show; `total` counts people that are not in the children.
+
+<Canvas of={AvatarStories.Group} />
+
+## API
+
+<ArgTypes of={AvatarStories} />
