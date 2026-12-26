@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 import * as CardStories from './card.stories'
 
@@ -12,15 +12,41 @@ import * as CardStories from './card.stories'
 
 <Canvas of={CardStories.Basic} />
 
-## Panel
+<Controls of={CardStories.Basic} />
 
-The `panel` variant is for floating surfaces such as popovers. It is the only place the theme uses a shadow.
+## Variants
 
-<Canvas of={CardStories.Panel} />
+`card` is the default. `outlined` has a flat border, for dense lists and cards inside other surfaces; `filled` has no border, on the muted background; `panel` is for floating surfaces such as popovers, the only place the theme uses a shadow.
+
+<Canvas of={CardStories.Variants} />
+
+## Header and actions
+
+`CardHeader` lays out an `avatar`, the `title` with a `subheader`, and an `action` on the right. `CardActions` holds the buttons at the bottom. The card already has padding, so the content goes straight in.
+
+<Canvas of={CardStories.HeaderAndActions} />
+
+## Media
+
+`CardMedia` bleeds a picture to the card's edges: as the first child it fills the top, as the last the bottom, rounded like the card. Give it a height with `className`, and an `alt` text unless the picture only decorates.
+
+<Canvas of={CardStories.Media} />
+
+## Clickable cards
+
+`CardActionArea` makes the whole card clickable, as in the event feed: wrap the text that names the destination, usually the title. It is a button, or a link with `href`. Screen readers read only that text, while the pointer can click anywhere on the card; the header action and `CardActions` stay on top and keep working. The border darkens on hover, and the 3D border presses down on click.
+
+<Canvas of={CardStories.Clickable} />
+
+## Selected
+
+`selected` draws a primary ring, e.g. for the card that matches the pin chosen on a map. Say it in the markup too, for example with `aria-current` on the action area.
+
+<Canvas of={CardStories.Selected} />
 
 ## Element
 
-Render it as an `article`, `section`, `div` or `form` with `as`.
+Render it as an `article`, `section`, `div`, `form` or `li` with `as`. A list of cards reads best as a `<ul>` of `li` cards.
 
 ## API
 
