@@ -1,7 +1,6 @@
-import { EyeIcon, EyeSlashIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { MagnifyingGlassIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { IconButton } from '../../../components/ui/button'
 import { TextField } from '../../../components/ui/text-field'
 
 const meta = {
@@ -28,27 +27,32 @@ export const HelperAndError: Story = {
 }
 
 export const Adornments: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <TextField label="Search" hideLabel placeholder="Search events" startAdornment={<MagnifyingGlassIcon className="size-5" />} />
+      <TextField label="Price" inputMode="decimal" defaultValue="12" startAdornment="€" endAdornment="per person" />
+    </div>
+  ),
+}
+
+export const Password: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <TextField label="Password" type="password" autoComplete="current-password" defaultValue="bachata" />
+      <TextField label="PIN" type="password" inputMode="numeric" passwordToggle={false} defaultValue="1234" />
+    </div>
+  ),
+}
+
+export const Search: Story = {
   render: function Render() {
-    const [visible, setVisible] = useState(false)
+    const [searched, setSearched] = useState('nothing yet')
     return (
-      <div className="flex flex-col gap-4">
-        <TextField label="Search" hideLabel placeholder="Search events" startAdornment={<MagnifyingGlassIcon className="size-5" />} />
-        <TextField label="Price" inputMode="decimal" defaultValue="12" startAdornment="€" endAdornment="per person" />
-        <TextField
-          label="Password"
-          type={visible ? 'text' : 'password'}
-          defaultValue="bachata"
-          endAdornment={
-            <IconButton
-              size="small"
-              edge="end"
-              label={visible ? 'Hide password' : 'Show password'}
-              icon={visible ? <EyeSlashIcon className="size-5" /> : <EyeIcon className="size-5" />}
-              onClick={() => setVisible(!visible)}
-              className="size-8"
-            />
-          }
-        />
+      <div className="flex flex-col gap-3">
+        <TextField label="Search events" hideLabel placeholder="Search events" onSearch={(value) => setSearched(value || '(empty)')} />
+        <p className="m-0 text-sm text-muted-foreground">
+          Searched: <strong className="text-foreground">{searched}</strong>
+        </p>
       </div>
     )
   },

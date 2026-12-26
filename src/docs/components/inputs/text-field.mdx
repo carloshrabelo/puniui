@@ -22,6 +22,20 @@ import * as TextFieldStories from './text-field.stories'
 
 <Canvas of={TextFieldStories.Adornments} />
 
+## Password
+
+A field with `type="password"` gets a button that shows the password: it is a toggle button (`aria-pressed`) named "Show password" (`showPasswordText`), so the name stays the same while it is pressed. Turn it off with `passwordToggle={false}`, e.g. for a short PIN. Give the field `autoComplete="current-password"` or `"new-password"`, so password managers fill it.
+
+<Canvas of={TextFieldStories.Password} />
+
+## Search
+
+With `onSearch`, a search field: Enter and the button at the end call it with the text. The input becomes `type="search"`, so phones show a search key and the browser adds a clear button. Name the button with `searchText` when the page is not in English.
+
+<Canvas of={TextFieldStories.Search} />
+
+For a field joined to a separate button or a select, see [Compact](?path=/docs/components-layout-stack--docs#compact). For one-time codes, use the [OTP Field](?path=/docs/components-inputs-otp-field--docs).
+
 ## Sizes
 
 <Canvas of={TextFieldStories.Sizes} />
