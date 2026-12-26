@@ -1,6 +1,21 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as BackdropStories from './backdrop.stories'
 
-<Meta title="Components/Feedback/Backdrop" tags={['todo']} />
+<Meta of={BackdropStories} />
 
-<PageHeader title="Backdrop" status="todo" />
+<PageHeader title="Backdrop" status="beta" description="Dims the screen and blocks clicks while something happens on top." />
+
+<Canvas of={BackdropStories.Basic} />
+
+## Usage
+
+The backdrop covers the whole screen and fades in and out. Its `children` are centered, for example a [spinner](?path=/docs/components-feedback-progress--docs) while a page loads. `onClick` receives clicks on it; `invisible` keeps it transparent while still blocking clicks.
+
+## When to use it
+
+The backdrop only blocks the pointer: the keyboard and screen readers can still reach the page behind. To show something that needs the user's attention, use a [Modal](?path=/docs/components-utils-modal--docs) or a [Dialog](?path=/docs/components-feedback-dialog--docs), which have their own backdrop and keep the focus inside.
+
+## API
+
+<ArgTypes of={BackdropStories} />
