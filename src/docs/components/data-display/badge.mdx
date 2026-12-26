@@ -1,6 +1,43 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as BadgeStories from './badge.stories'
 
-<Meta title="Components/Data display/Badge" tags={['todo']} />
+<Meta of={BadgeStories} />
 
-<PageHeader title="Badge" status="todo" />
+<PageHeader title="Badge" status="beta" description="A counter or a dot on the corner of an element." />
+
+<Canvas of={BadgeStories.Basic} />
+
+<Controls of={BadgeStories.Basic} />
+
+## Colours
+
+`default` is the logo pink of the theme's `--badge` token, as on the [floating action button](?path=/docs/components-inputs-floating-action-button--docs).
+
+<Canvas of={BadgeStories.Colors} />
+
+## Maximum and zero
+
+Numbers above `max` (99) show as "99+". At 0 the badge hides, unless `showZero`.
+
+<Canvas of={BadgeStories.Max} />
+
+## Dot
+
+`variant="dot"` marks something new without a number. `anchor` moves it to another corner, e.g. an online status on an [Avatar](?path=/docs/components-data-display-avatar--docs).
+
+<Canvas of={BadgeStories.Dot} />
+
+## Showing and hiding
+
+The badge shrinks away when it hides (at 0 or with `invisible`), and comes back when it shows.
+
+<Canvas of={BadgeStories.Toggle} />
+
+## Accessibility
+
+The badge is decorative (`aria-hidden`): screen readers do not see it. Say the same in the element's accessible name, e.g. "Notifications (4 new)".
+
+## API
+
+<ArgTypes of={BadgeStories} />
