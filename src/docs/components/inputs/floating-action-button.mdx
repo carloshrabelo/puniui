@@ -40,14 +40,6 @@ With `variant="extended"`, the label shows next to the icon. A round button uses
 
 To offer a few related actions from one button, use a [Speed Dial](?path=/docs/components-navigation-speed-dial--docs): it opens a column of smaller floating buttons, each with its label.
 
-## Opens a bar
-
-`FabBar` is a bar stuck to the bottom of its scroll area, with filters or tools. Its arrow hides it and it turns into a floating button, with a counter if you give it one; the button brings the bar back. The focus follows to the button that appears. Scroll the list, hide the bar and bring it back:
-
-<Canvas of={FabStories.OpensABar} />
-
-It keeps its own state, or takes `open` and `onOpenChange`, for example to remember the choice in `localStorage`. Above a bottom navigation, move both up with `className` (the bar) and `fabClassName` (the button), e.g. `bottom-16` and `bottom-20`.
-
 ## Position
 
 `Fab` does not place itself: give it `fixed` or `absolute` classes. On phones, keep it above the [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs). Use one per screen, for its main action.
