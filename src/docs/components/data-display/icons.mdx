@@ -1,6 +1,36 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as IconsStories from './icons.stories'
 
-<Meta title="Components/Data display/Icons" tags={['todo']} />
+<Meta of={IconsStories} />
 
-<PageHeader title="Icons" status="todo" />
+<PageHeader title="Icons" status="beta" description="The few icons the components draw themselves, and Phosphor for everything else." />
+
+## Built-in icons
+
+The components need a handful of icons (carets, check, ✕, star…) and draw them in `icons.tsx`, so they do not depend on an icon library. They are exported, for the same look elsewhere. Each one is an `<svg>` that takes any SVG prop, and is hidden from screen readers (`aria-hidden`).
+
+<Canvas of={IconsStories.BuiltIn} />
+
+## Size and colour
+
+Icons have no size of their own: give them one with `size-*`. They draw with `currentColor`, so they take the text colour, or a `text-*` class.
+
+<Canvas of={IconsStories.Sizing} />
+
+## Phosphor
+
+For any other icon, use [Phosphor](https://phosphoricons.com) (`@phosphor-icons/react`), as these docs and the `ai` app do. The theme's look is `duotone` for decoration and navigation, and `bold` for small icons in buttons.
+
+<Source
+  language="tsx"
+  code={`import { SneakerMoveIcon } from '@phosphor-icons/react'
+
+<SneakerMoveIcon weight="duotone" className="size-6 text-primary-ink" />`}
+/>
+
+<Canvas of={IconsStories.Phosphor} />
+
+## Accessibility
+
+An icon next to text is decorative. An icon alone needs a name: in a button, give the button the name, as [IconButton](?path=/docs/components-inputs-button--docs) does with `label`. Phosphor icons are `aria-hidden` unless you give them an `aria-label`.
