@@ -1,6 +1,95 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="How-to guides/Composition" tags={['todo']} />
+<Meta title="How-to guides/Composition" tags={['beta']} />
 
-<PageHeader title="Composition" status="todo" />
+<PageHeader title="Composition" status="beta" description="How to wrap, restyle and combine PuniUI components with your own code." />
+
+PuniUI components are plain React function components, copied into your project the shadcn/ui way. There is no styling engine and no hidden context: what you pass is what renders, so composing them is mostly ordinary React.
+
+## Overriding classes
+
+Every component takes a `className`. It is merged with `cn` (clsx plus tailwind-merge), so a class you pass replaces the default class it conflicts with instead of fighting it on specificity:
+
+<Source
+  language="tsx"
+  code={"<Button className=\"rounded-full px-8\">Join</Button>\n// \"rounded-full\" replaces the default \"rounded-2xl\"; \"px-8\" replaces \"px-4\"."}
+/>
+
+tailwind-merge only knows Tailwind's own groups. When an arbitrary value is ambiguous, add a type hint so it is merged correctly, as the components do internally: `text-[color:var(--brand)]` rather than `text-[var(--brand)]`.
+
+The class lists are exported too (`buttonVariants`, `cardVariants`, `typographyVariants`, `inputBoxVariants`…), for elements that are not the component but should look like it:
+
+<Source
+  language="tsx"
+  code={"import { buttonVariants } from './components/ui/button'\n\n<label className={buttonVariants({ variant: 'secondary', size: 'small' })}>\n  Upload <input type=\"file\" className=\"sr-only\" />\n</label>"}
+/>
+
+## Changing the element
+
+Layout and surface components take `as` to pick the element, so the markup says what the content is: `Box`, `Stack`, `Container`, `Paper`, `Card` and `Typography`.
+
+<Source
+  language="tsx"
+  code={"<Stack as=\"ul\" spacing={2}>…</Stack>\n<Typography variant=\"h4\" as=\"h2\">Section heading</Typography>"}
+/>
+
+## Routing
+
+Components that render links do not depend on a router. They render a plain `<a>`, and you swap in your router's link:
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Prop</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`BottomNavigation`, `SideNav`, `Breadcrumbs`, `Pagination`</td>
+      <td>`renderLink`</td>
+    </tr>
+    <tr>
+      <td>`Link`</td>
+      <td>`render`</td>
+    </tr>
+    <tr>
+      <td>`Button`</td>
+      <td>`href` renders an `<a>` styled as a button</td>
+    </tr>
+  </tbody>
+</table>
+
+<Source
+  language="tsx"
+  code={"import { Link as RouterLink } from 'react-router'\n\n<BottomNavigation label=\"Main\" items={items} renderLink={({ href, ...props }) => <RouterLink to={href} {...props} />} />"}
+/>
+
+Spread every prop you receive: the class, `aria-current` and children come in those props.
+
+## Wrapping a component
+
+To make your own variant, write a small component that fixes some props and passes the rest on. The props types are exported with each component.
+
+<Source
+  language="tsx"
+  code={"import { Button, type ButtonProps } from './components/ui/button'\n\nexport function DangerButton(props: ButtonProps) {\n  return <Button color=\"error\" {...props} />\n}"}
+/>
+
+### Refs
+
+With React 19, `ref` is an ordinary prop. Components that render a single native element (`Button`, `IconButton`, `Fab`…) pass their remaining props, `ref` included, to that element, so a wrapper that spreads its props forwards the ref with no `forwardRef`. This is what `Popover` and `Popper` need from their anchor:
+
+<Source
+  language="tsx"
+  code={"const anchor = useRef<HTMLButtonElement>(null)\n<Button ref={anchor} onClick={() => setOpen(true)}>Filters</Button>\n<Popover anchorEl={anchor.current} open={open} onClose={() => setOpen(false)}>…</Popover>"}
+/>
+
+## Slots
+
+Instead of `slots` and `slotProps`, components take the pieces as props or children: `startAdornment` and `endAdornment` on `TextField`, `icon` and `action` on `Alert`, `avatar` and `action` on `CardHeader`, `actions` on `Dialog`. Because you own the source, you can also edit the component directly when a prop is not enough.
+
+## Clickable areas over other controls
+
+`CardActionArea` stretches a button or link over a card while other controls stay clickable on top. Use the same idea for your own composite rows: one element with `after:absolute after:inset-0` names the destination, and the other controls get `relative z-10`.

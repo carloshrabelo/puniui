@@ -1,6 +1,131 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import { Stack } from '../../components/ui/stack'
+import { useMediaQuery, XL_QUERY } from '../../hooks/use-media-query'
 
-<Meta title="How-to guides/Responsive UI" tags={['todo']} />
+<Meta title="How-to guides/Responsive UI" tags={['beta']} />
 
-<PageHeader title="Responsive UI" status="todo" />
+<PageHeader
+  title="Responsive UI"
+  status="beta"
+  description="Adapting layouts to the screen with Tailwind breakpoints, responsive props and media queries."
+/>
+
+PuniUI is mobile first: components are sized for touch (44px controls by default) and grow into larger screens.
+
+## Breakpoints
+
+PuniUI uses Tailwind's breakpoints, which apply from their width up:
+
+<table>
+  <thead>
+    <tr>
+      <th>Breakpoint</th>
+      <th>Min width</th>
+      <th>Tailwind prefix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>base</td>
+      <td>0</td>
+      <td>(none)</td>
+    </tr>
+    <tr>
+      <td>sm</td>
+      <td>640px (40rem)</td>
+      <td>`sm:`</td>
+    </tr>
+    <tr>
+      <td>md</td>
+      <td>768px (48rem)</td>
+      <td>`md:`</td>
+    </tr>
+    <tr>
+      <td>lg</td>
+      <td>1024px (64rem)</td>
+      <td>`lg:`</td>
+    </tr>
+    <tr>
+      <td>xl</td>
+      <td>1280px (80rem)</td>
+      <td>`xl:`</td>
+    </tr>
+  </tbody>
+</table>
+
+In classes, write the phone style first and override it from a breakpoint up: `flex-col md:flex-row`. To change the breakpoints, set `--breakpoint-*` in your `@theme` (see Tailwind's docs).
+
+## Responsive props
+
+`Stack`, `Grid`, `GridItem` and `Masonry` take values per breakpoint as an object, from the smallest up. Missing breakpoints keep the value below them.
+
+export const ResponsiveDemo = () => (
+  <Stack direction={{ base: 'column', md: 'row' }} spacing={{ base: 2, md: 4 }}>
+    {['Agenda', 'Map', 'Community'].map((item) => (
+      <div key={item} className="flex-1 rounded-xl border-2 border-border bg-card px-4 py-3 text-sm font-bold">
+        {item}
+      </div>
+    ))}
+  </Stack>
+)
+
+<Unstyled>
+  <div className="my-6 rounded-2xl border-2 border-border bg-background p-6">
+    <ResponsiveDemo />
+  </div>
+</Unstyled>
+
+<Source
+  language="tsx"
+  code={"<Stack direction={{ base: 'column', md: 'row' }} spacing={{ base: 2, md: 4 }}>…</Stack>\n<Grid columns={{ base: 4, md: 12 }}>\n  <GridItem size={{ base: 4, md: 8 }}>…</GridItem>\n</Grid>\n<Masonry columns={{ base: 1, sm: 2, lg: 3 }}>…</Masonry>"}
+/>
+
+These props map to Tailwind classes written out in full, so they need no runtime and work with server rendering.
+
+## Media queries in JavaScript
+
+When the components themselves change, not just their layout, use `useMediaQuery`. It returns whether a query matches and re-renders when that changes. `XL_QUERY` is the `xl` breakpoint.
+
+export const MediaQueryDemo = () => {
+  const wide = useMediaQuery(XL_QUERY)
+  return (
+    <p className="m-0 text-sm font-bold">
+      This window is {wide ? 'at least' : 'narrower than'} the xl breakpoint (1280px): a {wide ? 'side navigation' : 'bottom navigation'}{' '}
+      fits.
+    </p>
+  )
+}
+
+<Unstyled>
+  <div className="my-6 rounded-2xl border-2 border-border bg-background p-6">
+    <MediaQueryDemo />
+  </div>
+</Unstyled>
+
+<Source
+  language="tsx"
+  code={"const wide = useMediaQuery(XL_QUERY)\nreturn wide ? <Popover … /> : <BottomSheet … />"}
+/>
+
+Prefer CSS when it is enough: CSS works before JavaScript loads and on the server, where `useMediaQuery` has no value (see [Server rendering](?path=/docs/how-to-guides-server-rendering--docs)).
+
+## Navigation: phone and desktop
+
+The navigation components are built for one size each:
+
+- On phones, `BottomNavigation`: up to five destinations within thumb reach, fixed to the bottom, with room for the safe area.
+- On large screens, `SideNav`: a column of destinations next to the content.
+
+Render both from the same `items` and show one per breakpoint:
+
+<Source
+  language="tsx"
+  code={"<SideNav label=\"Main\" items={items} className=\"hidden xl:block\" />\n<main>…</main>\n<BottomNavigation label=\"Main\" items={items} className=\"xl:hidden\" />"}
+/>
+
+The same goes for overlays: a `BottomSheet` on phones, a `Popover` or `Dialog` on desktop. The [Drawer](?path=/docs/components-navigation-drawer--docs) page shows both.
+
+## Containers
+
+`Container` centres the content with a maximum width (`maxWidth`) and side padding that grows with the screen. Inside a component whose width does not follow the window (a card in a sidebar), use Tailwind's container queries (`@container` and `@md:`) instead of breakpoints.

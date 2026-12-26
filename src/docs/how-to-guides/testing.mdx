@@ -1,6 +1,123 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="How-to guides/Testing" tags={['todo']} />
+<Meta title="How-to guides/Testing" tags={['beta']} />
 
-<PageHeader title="Testing" status="todo" />
+<PageHeader title="Testing" status="beta" description="Testing screens built with PuniUI the way users use them: by role and name." />
+
+PuniUI does not ship a test setup yet. The recommended stack is [Vitest](https://vitest.dev) with [Testing Library](https://testing-library.com) for components, and [Playwright](https://playwright.dev) for flows in a real browser.
+
+## Query by role
+
+The components render native elements or follow the WAI-ARIA patterns, so they can be found by role and accessible name, the way screen reader users find them. Avoid test ids and class names: classes are styling and change often.
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Role</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`Button`, `IconButton`, `Fab`, `CardActionArea`</td>
+      <td>`button` (`link` with `href`); an IconButton is named by its `label`</td>
+    </tr>
+    <tr>
+      <td>`Switch`</td>
+      <td>`switch`</td>
+    </tr>
+    <tr>
+      <td>`Checkbox`, `Radio`, `RadioGroup`</td>
+      <td>`checkbox`, `radio` (native inputs)</td>
+    </tr>
+    <tr>
+      <td>`Segmented`</td>
+      <td>`radiogroup` with `radio` options</td>
+    </tr>
+    <tr>
+      <td>`TextField`, `NumberField`</td>
+      <td>`textbox`, `spinbutton`, named by the `label`</td>
+    </tr>
+    <tr>
+      <td>`Slider`</td>
+      <td>`slider` (native range input)</td>
+    </tr>
+    <tr>
+      <td>`Select`</td>
+      <td>`combobox` that opens a `listbox` of `option`s</td>
+    </tr>
+    <tr>
+      <td>`Autocomplete`</td>
+      <td>`combobox` with a `listbox`</td>
+    </tr>
+    <tr>
+      <td>`Menu`, `Menubar`</td>
+      <td>`menu`, `menubar`, `menuitem`, `menuitemcheckbox`</td>
+    </tr>
+    <tr>
+      <td>`Tabs`</td>
+      <td>`tablist`, `tab`, `tabpanel`</td>
+    </tr>
+    <tr>
+      <td>`Dialog`, `Modal`</td>
+      <td>`dialog`, or `alertdialog` with `alert`</td>
+    </tr>
+    <tr>
+      <td>`Alert`, `Snackbar`</td>
+      <td>`alert` for errors and warnings, `status` for the rest</td>
+    </tr>
+    <tr>
+      <td>`ProgressBar`</td>
+      <td>`progressbar`</td>
+    </tr>
+    <tr>
+      <td>`Spinner`</td>
+      <td>`status` with its `label`</td>
+    </tr>
+    <tr>
+      <td>`BottomNavigation`, `SideNav`, `Breadcrumbs`, `Pagination`</td>
+      <td>`navigation` named by `label`; the current page has `aria-current="page"`</td>
+    </tr>
+    <tr>
+      <td>`Table`</td>
+      <td>`table`, `columnheader`, `row`, `cell`</td>
+    </tr>
+    <tr>
+      <td>`List`</td>
+      <td>`list`, `listitem`</td>
+    </tr>
+  </tbody>
+</table>
+
+<Source
+  language="tsx"
+  code={"import { render, screen } from '@testing-library/react'\nimport userEvent from '@testing-library/user-event'\n\ntest('picks a style', async () => {\n  const user = userEvent.setup()\n  render(<StyleFilter />)\n  await user.click(screen.getByRole('combobox', { name: 'Style' }))\n  await user.click(screen.getByRole('option', { name: 'Bachata' }))\n  expect(screen.getByRole('combobox', { name: 'Style' })).toHaveTextContent('Bachata')\n})"}
+/>
+
+## Animations and timers
+
+Floating layers and dialogs stay mounted while they fade out (about 200 ms): wait for them with `waitForElementToBeRemoved`, or use fake timers. `Snackbar` closes after `autoHideDuration`, also a timer.
+
+The transitions check the reduced motion setting with `window.matchMedia`, which jsdom does not have: define it in the test setup (returning `matches: true` also skips the waits).
+
+## What jsdom lacks
+
+Some components rely on browser features jsdom does not fully implement:
+
+- `Modal` and `Dialog` use `HTMLDialogElement.showModal()`. Test the focus trap and the backdrop in a real browser.
+- `Popper` measures layout with `getBoundingClientRect`, which is all zeros in jsdom: test what the layer contains, not where it is.
+- `Accordion` animates with `::details-content` and `interpolate-size`, which only real browsers apply.
+
+For those, use Playwright or Vitest's browser mode.
+
+## Testing in the browser
+
+The documentation itself is checked with Playwright against the static Storybook build: each page is opened, errors in the console fail the run, screenshots are reviewed, and the interactive components are driven with the keyboard and the mouse (open, arrow keys, Esc, a click outside, focus back on the trigger).
+
+<Source
+  language="ts"
+  code={"await page.goto('/iframe.html?id=components-feedback-dialog--basic&viewMode=story')\nawait page.getByRole('button', { name: 'Open dialog' }).click()\nawait page.keyboard.press('Escape')\nawait expect(page.getByRole('button', { name: 'Open dialog' })).toBeFocused()"}
+/>
+
+Adding [axe-core](https://github.com/dequelabs/axe-core) to those runs catches contrast and naming problems automatically.

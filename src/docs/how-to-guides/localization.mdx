@@ -1,6 +1,105 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="How-to guides/Localization" tags={['todo']} />
+<Meta title="How-to guides/Localization" tags={['beta']} />
 
-<PageHeader title="Localization" status="todo" />
+<PageHeader title="Localization" status="beta" description="Translating the built-in texts and formatting dates for another language." />
+
+PuniUI has no locale provider. Every text a component shows or reads to screen readers is a prop with an English default, so you translate it with the i18n library your app already uses, and dates are formatted with the browser's `Intl`.
+
+## Built-in texts
+
+Most visible text is already yours (labels, titles, options, children). These are the texts the components bring themselves:
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Props (default)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`Alert`, `Dialog`</td>
+      <td>`closeText` ("Close")</td>
+    </tr>
+    <tr>
+      <td>`Autocomplete`</td>
+      <td>`noOptionsText` ("No options"), `clearText` ("Clear")</td>
+    </tr>
+    <tr>
+      <td>`Select`</td>
+      <td>`searchLabel` ("Search"), `noOptionsText` ("No options")</td>
+    </tr>
+    <tr>
+      <td>`NumberField`</td>
+      <td>`decrementLabel` ("Decrease"), `incrementLabel` ("Increase")</td>
+    </tr>
+    <tr>
+      <td>`Rating`</td>
+      <td>`label` ("Rating")</td>
+    </tr>
+    <tr>
+      <td>`TransferList`</td>
+      <td>
+        `leftTitle` ("Choices"), `rightTitle` ("Chosen"), `labels` (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`, `selectAll`)
+      </td>
+    </tr>
+    <tr>
+      <td>`CalendarPicker`</td>
+      <td>`locale` ("en"), `weekStartsOn` (1, Monday), `previousMonthLabel`, `nextMonthLabel`</td>
+    </tr>
+    <tr>
+      <td>`DateField`, `RangeFields`</td>
+      <td>`label` ("Choose a date"), `fromLabel` ("From"), `toLabel` ("To"), and the CalendarPicker props</td>
+    </tr>
+    <tr>
+      <td>`FabBar`</td>
+      <td>`closeLabel` ("Hide")</td>
+    </tr>
+    <tr>
+      <td>`Breadcrumbs`</td>
+      <td>`label` ("Breadcrumb"), `expandText` ("Show the whole path")</td>
+    </tr>
+    <tr>
+      <td>`Pagination`</td>
+      <td>`label` ("Pagination"), `getItemLabel(type, page, selected)` ("Go to page 3", "Go to next page")</td>
+    </tr>
+    <tr>
+      <td>`Stepper`</td>
+      <td>`label` ("Progress"), `completedText` ("(completed)"), `optionalText` ("Optional")</td>
+    </tr>
+    <tr>
+      <td>`Link`</td>
+      <td>`externalText` ("(opens in a new tab)")</td>
+    </tr>
+  </tbody>
+</table>
+
+Components whose name depends entirely on your content take it as a required prop instead of a default: `label` on `BottomNavigation`, `SideNav`, `Tabs`, `BottomSheet`, `SpeedDial` and `IconButton`, `name` on `Avatar`.
+
+A thin wrapper keeps the translations in one place:
+
+<Source
+  language="tsx"
+  code={"import { Pagination, type PaginationProps } from './components/ui/pagination'\nimport { useTranslation } from 'react-i18next'\n\nexport function AppPagination(props: PaginationProps) {\n  const { t } = useTranslation()\n  return (\n    <Pagination\n      label={t('pagination.label')}\n      getItemLabel={(type, page, selected) =>\n        type === 'page' ? t(selected ? 'pagination.page' : 'pagination.goToPage', { page }) : t(`pagination.${type}`)\n      }\n      {...props}\n    />\n  )\n}"}
+/>
+
+## Dates
+
+`src/lib/dates.ts` works with calendar days as `YYYY-MM-DD` strings (`IsoDate`), with no time or time zone, so a day never shifts when it is formatted. Its formatters take a [BCP 47](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl#locales_argument) locale and use `Intl.DateTimeFormat`, so month and weekday names come from the browser in any language:
+
+<Source
+  language="tsx"
+  code={"<CalendarPicker locale=\"pt-PT\" weekStartsOn={1} previousMonthLabel=\"Mês anterior\" nextMonthLabel=\"Mês seguinte\" … />\n\nformatFullDate('2026-12-26', 'pt-PT') // \"Sábado, 26 de dezembro de 2026\""}
+/>
+
+`weekStartsOn` is separate from the locale (0 = Sunday … 6 = Saturday): set it to what your users expect.
+
+## Numbers and search
+
+Format numbers you show (prices, counts in a `Badge`) with `Intl.NumberFormat` before passing them. The search in `Select`, `Autocomplete` and `Highlight` ignores case and accents (`matchRanges` folds "São" to "sao"), so it works for Portuguese, Spanish or French text without configuration.
+
+## Right-to-left
+
+The components use physical classes in places (`left`, `pl-`, `ml-`), so right-to-left layouts are not supported yet.

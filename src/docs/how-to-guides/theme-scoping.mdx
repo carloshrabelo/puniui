@@ -1,6 +1,85 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import { Button } from '../../components/ui/button'
+import { Card } from '../../components/ui/card'
+import { useState } from 'react'
+import { Switch } from '../../components/ui/switch'
 
-<Meta title="How-to guides/Theme scoping" tags={['todo']} />
+<Meta title="How-to guides/Theme scoping" tags={['beta']} />
 
-<PageHeader title="Theme scoping" status="todo" />
+<PageHeader
+  title="Theme scoping"
+  status="beta"
+  description="Giving one part of the page different theme values, or dark mode, without touching the rest."
+/>
+
+The theme is a set of CSS variables (`--primary`, `--card`, `--border`…) set on `:root` and `.dark`. Tailwind's colour utilities read them where they are used (the theme maps them with `@theme inline`), so redefining a variable on an element changes every component inside it, and nothing outside.
+
+## Overriding variables in one area
+
+Set the variables on a wrapper, with a class in your stylesheet or with Tailwind's arbitrary properties:
+
+export const Scoped = () => {
+  const [on, setOn] = useState(true)
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <Button>Default</Button>
+      <div className="flex items-center gap-4 [--primary:#2b7a3b] [--primary-shadow:#1d5428] [--primary-ink:#2b7a3b] [--ring:#2b7a3b]">
+        <Button>Scoped</Button>
+        <Switch label="Notifications" checked={on} onChange={setOn} />
+      </div>
+    </div>
+  )
+}
+
+<Unstyled>
+  <div className="my-6 rounded-2xl border-2 border-border bg-background p-6">
+    <Scoped />
+  </div>
+</Unstyled>
+
+<Source
+  language="css"
+  code={"/* A green area, e.g. for the organiser's tools */\n.organiser {\n  --primary: #2b7a3b;\n  --primary-shadow: #1d5428;\n  --primary-ink: #2b7a3b;\n  --ring: #2b7a3b;\n}"}
+/>
+
+Change the related variables together: the `-shadow` under 3D controls, the `-ink` used for text, the `-foreground` on top, and `--ring` for the focus outline. Check the contrast of each pair (the theme keeps text at 4.5:1 or more).
+
+## Dark mode in one area
+
+Dark mode is the `dark` class, and it works on any element, not only `<html>`: inside it, the variables take their dark values and Tailwind's `dark:` variant applies. Give the wrapper the background and text colours, since `body` sets them only for the page:
+
+export const DarkIsland = () => (
+  <div className="dark rounded-2xl bg-background p-6 text-foreground">
+    <Card className="flex max-w-sm flex-col gap-3">
+      <h3 className="m-0 text-lg font-semibold">Night mode preview</h3>
+      <p className="m-0 text-sm text-muted-foreground">Everything inside the dark wrapper uses the dark theme.</p>
+      <Button>Show events</Button>
+    </Card>
+  </div>
+)
+
+<Unstyled>
+  <div className="my-6">
+    <DarkIsland />
+  </div>
+</Unstyled>
+
+<Source
+  language="tsx"
+  code={"<section className=\"dark bg-background text-foreground\">\n  <Card>…</Card>\n</section>"}
+/>
+
+Add `[color-scheme:dark]` too if the area has native controls or scroll bars; `.dark` already sets it.
+
+### A light area inside a dark page
+
+The theme has no `light` class: `dark:` matches every element inside a `.dark` ancestor, however deep. To show a light area on a dark page, copy the `:root` values into a class of your own; components that use `dark:` classes (`Alert`, `Highlight`) would still look dark there.
+
+## Floating layers
+
+`Popper` (and `Popover`, which uses it) and `Snackbar` render through `Portal`, at the end of `<body>`, outside your wrapper. Put the same class (`dark`, or your variables) on their `className` so they match the area; `Popper` can also stay in place with `disablePortal`. Menus, the select list and tooltips render in place and follow the wrapper.
+
+## Several themes
+
+To offer whole alternative themes, define each one as a class (`.theme-ocean`, `.theme-ocean.dark`) with the full set of variables from `theme.css`, and put the class on `<html>` or on any part of the page.

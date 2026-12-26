@@ -1,6 +1,41 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="How-to guides/Server rendering" tags={['todo']} />
+<Meta title="How-to guides/Server rendering" tags={['beta']} />
 
-<PageHeader title="Server rendering" status="todo" />
+<PageHeader title="Server rendering" status="beta" description="Using PuniUI with server-side rendering and hydration." />
+
+PuniUI needs no server setup. Styles come from a static stylesheet built by Tailwind, not from a CSS-in-JS runtime, so there is nothing to collect on the server and nothing to inject into the HTML: render, send the stylesheet, hydrate.
+
+## Browser APIs
+
+Components read `window` and `document` only in effects and event handlers, which do not run on the server. That covers listening for Esc and presses outside (`Popover`, `Menu`, `SpeedDial`, `Snackbar`, `ClickAwayListener`, the date pickers), positioning floating layers (`Popper`), opening the native dialog (`Modal`) and checking the reduced motion setting (`usePresence`).
+
+Components that render elsewhere in the page wait for the browser:
+
+- `Portal` renders nothing on the server and in the first browser render, then moves its children to `document.body`. The markup matches, and the layer appears right after hydration. `Popper` and `Snackbar` render through it.
+- `Modal` and `Dialog` render nothing while closed. If one is open in the first render, it opens with `showModal()` after hydration.
+
+## Content that differs on the server
+
+Anything that depends on the browser (the current time, the window size, `localStorage`) renders differently on the server and makes React warn about a hydration mismatch. Wrap it in `NoSsr`, which renders a `fallback` on the server and its children in the browser:
+
+<Source
+  language="tsx"
+  code={"<NoSsr fallback={<Skeleton className=\"h-6 w-32\" />}>\n  <LocalTime />\n</NoSsr>"}
+/>
+
+`todayIso()` from `lib/dates.ts` is one of those values: the server's day may not be the user's. Pass `today` to `CalendarPicker` and the date fields from the browser, or render them in `NoSsr`.
+
+## useMediaQuery
+
+`useMediaQuery` reads `window.matchMedia` through `useSyncExternalStore` and has no server value, so it throws when rendered on the server. Use it only in components that render in the browser (inside `NoSsr`, or in a client-only route), or prefer CSS breakpoints, which work everywhere:
+
+<Source
+  language="tsx"
+  code={"// Works on the server: both render, CSS shows one.\n<BottomNavigation className=\"xl:hidden\" … />\n<SideNav className=\"hidden xl:block\" … />"}
+/>
+
+## React Server Components
+
+The components use state, effects or event handlers, so in a framework with Server Components (such as Next.js App Router) they render in Client Components: add `'use client'` at the top of the component files you copy, or of the files that import them. Pure layout components without hooks (`Box`, `Stack`, `Grid`, `Container`, `Paper`, `Card`, `Typography`) also work in Server Components.

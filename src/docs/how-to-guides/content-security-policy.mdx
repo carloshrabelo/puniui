@@ -1,6 +1,78 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="How-to guides/Content Security Policy" tags={['todo']} />
+<Meta title="How-to guides/Content Security Policy" tags={['beta']} />
 
-<PageHeader title="Content Security Policy" status="todo" />
+<PageHeader title="Content Security Policy" status="beta" description="What a CSP must allow for PuniUI to work." />
+
+A [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP) limits where scripts, styles and other resources can come from. PuniUI is CSP-friendly by design: there is no CSS-in-JS runtime, so no `<style>` tags are injected and no nonce has to be passed to a styling engine.
+
+## Scripts
+
+The components use no `eval`, `new Function` or inline event handler strings. A strict `script-src 'self'` (or nonce- or hash-based, as your framework does it) is enough.
+
+## Styles
+
+All styles come from the stylesheet Tailwind builds, served as a file, so `style-src 'self'` covers them.
+
+A few components also set the `style` attribute from React for values computed at run time. React sets these through the DOM (`element.style`), which CSP does not block, so they do not need `'unsafe-inline'`:
+
+<table>
+  <thead>
+    <tr>
+      <th>Component</th>
+      <th>Inline style</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`Slider`</td>
+      <td>Thumb, track and mark positions, the thumb size variable.</td>
+    </tr>
+    <tr>
+      <td>`ProgressBar`</td>
+      <td>The width of a determinate bar.</td>
+    </tr>
+    <tr>
+      <td>`Rating`</td>
+      <td>The width of a partly filled star.</td>
+    </tr>
+    <tr>
+      <td>`Popper`, `Popover`</td>
+      <td>The computed position of the floating layer.</td>
+    </tr>
+    <tr>
+      <td>`SpeedDial`</td>
+      <td>The cascade delay of each action.</td>
+    </tr>
+    <tr>
+      <td>`ImageList`</td>
+      <td>The row height.</td>
+    </tr>
+    <tr>
+      <td>`TextareaAutosize`</td>
+      <td>The row limits.</td>
+    </tr>
+    <tr>
+      <td>`Fade`, `Grow`, `Slide`, `Collapse`</td>
+      <td>The `style` you pass, and the transform origin.</td>
+    </tr>
+  </tbody>
+</table>
+
+Only server-rendered markup is different: an inline `style="…"` attribute in the HTML is blocked by a policy without `'unsafe-inline'` (or `'unsafe-hashes'`) in `style-src-attr`. Of the components above, most render their styled parts only after interaction; if you server-render a Slider, ProgressBar or Rating, allow inline style attributes, or render them in the browser with `NoSsr`.
+
+## Fonts and images
+
+The theme expects the Nunito and Fredoka variable fonts. Installed from `@fontsource-variable`, they are bundled and served from your own origin (`font-src 'self'`). If you load them from a CDN, add its origin to `font-src` and `style-src`.
+
+No component loads images by itself; `Avatar`, `CardMedia` and `ImageList` show the URLs you give them, so `img-src` follows your content.
+
+## Example policy
+
+<Source
+  language="text"
+  code={"default-src 'self';\nscript-src 'self';\nstyle-src 'self';\nfont-src 'self';\nimg-src 'self' data: https:;\nobject-src 'none';\nbase-uri 'self'"}
+/>
+
+In development, Vite injects styles and uses hot module replacement, so test the policy against the production build.

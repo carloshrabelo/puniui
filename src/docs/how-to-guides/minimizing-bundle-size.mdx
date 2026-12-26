@@ -1,6 +1,44 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="How-to guides/Minimizing bundle size" tags={['todo']} />
+<Meta title="How-to guides/Minimizing bundle size" tags={['beta']} />
 
-<PageHeader title="Minimizing bundle size" status="todo" />
+<PageHeader title="Minimizing bundle size" status="beta" description="Why PuniUI adds little to a bundle, and how to keep it that way." />
+
+## One file per component
+
+Each component lives in its own file under `src/components/ui/`, and there is no barrel file (`index.ts`) that re-exports them all. Import from the component's file:
+
+<Source
+  language="tsx"
+  code={"import { Button } from './components/ui/button'\nimport { Dialog } from './components/ui/dialog'"}
+/>
+
+Only the files you import, and the few files they import (`button.tsx`, `presence.ts`, `field.tsx`…), end up in the bundle. Because the code is copied into your project, you can also delete the components you do not use.
+
+If you add your own barrel file for convenience, keep the bundler's tree shaking working: the files have no side effects at import time, so mark them that way (`"sideEffects": ["*.css"]` in `package.json`) or import directly from the files in code that matters.
+
+## CSS
+
+Tailwind scans your sources and emits only the classes they use, so the CSS grows with the classes you write, not with the number of components available. The components write their classes out in full (never `bg-${color}`), which is what lets Tailwind find them; do the same in your code.
+
+The theme itself is a few kilobytes of CSS variables, keyframes and base styles.
+
+## Dependencies
+
+The components depend only on React, `class-variance-authority`, `clsx` and `tailwind-merge`. They draw their own SVG icons (`icons.tsx`), so no icon library is required; if you use one (the docs use Phosphor), import icons one by one so unused icons are dropped.
+
+There is no positioning library: `Popper`, `Popover`, `Menu` and the pickers place themselves with a small function (`computePosition`), and `Modal`, `Dialog` and `Accordion` use the browser's own `<dialog>` and `<details>`.
+
+## Splitting heavy screens
+
+For parts of a page that are not needed at first (a dialog with a long form, a calendar), split them with `React.lazy` and load them when they are opened:
+
+<Source
+  language="tsx"
+  code={"const SuggestVenue = lazy(() => import('./SuggestVenue'))\n\n{\n  open && (\n    <Suspense fallback={null}>\n      <SuggestVenue onClose={() => setOpen(false)} />\n    </Suspense>\n  )\n}"}
+/>
+
+## Measuring
+
+Measure before optimizing: a bundle visualizer such as `rollup-plugin-visualizer` on the production build shows which modules take the space.
