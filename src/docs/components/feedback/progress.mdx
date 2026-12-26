@@ -4,7 +4,7 @@ import * as ProgressStories from './progress.stories'
 
 <Meta of={ProgressStories} />
 
-<PageHeader title="Progress" status="beta" description="A progress bar for work with a known size, and a spinner for the rest." />
+<PageHeader title="Progress" status="beta" description="Progress bars and circles for work with a known size, and a spinner for the rest." />
 
 <Canvas of={ProgressStories.Bar} />
 
@@ -25,6 +25,18 @@ Without `value`, a segment runs along the bar. With reduced motion it stands sti
 ## Colours
 
 <Canvas of={ProgressStories.Colors} />
+
+## Steps
+
+`steps` splits the bar into segments that fill one by one, e.g. the pages of a form: with `value={2}`, `max={4}` and `steps={4}`, two of four are full.
+
+<Canvas of={ProgressStories.Steps} />
+
+## Circle
+
+`ProgressCircle` is the same progress as a ring that fills clockwise, in `small`, `medium` or `large`. `showValue` writes the percentage in the middle, and children replace it (e.g. "42/48"); `thickness` sets the ring's width. Without `value` an arc turns, and stands still with reduced motion.
+
+<Canvas of={ProgressStories.Circle} />
 
 ## Spinner
 
