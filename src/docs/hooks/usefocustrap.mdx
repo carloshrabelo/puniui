@@ -1,0 +1,35 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usefocustrap.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useFocusTrap" status="beta" description="Keep the keyboard focus inside a custom overlay." />
+
+<Canvas of={Stories.Live} />
+
+Open the panel and press Tab: the focus cycles through its fields and buttons and does not leave. Esc closes it and the focus goes back to the button.
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useFocusTrap } from './hooks/use-focus-trap'\n\nconst panelRef = useRef<HTMLDivElement>(null)\nuseFocusTrap(panelRef, open, { initialFocus: nameFieldRef })"}
+/>
+
+While `active`, Tab and Shift+Tab wrap around inside the element, and a focus that escapes (a click outside, a script) comes back. On start the focus moves in: to `initialFocus`, or the first focusable element. When it ends, the focus returns to where it was.
+
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ref` | `RefObject<HTMLElement>` | - | The element that keeps the focus. |
+| `active` | `boolean` | `true` | Whether the trap is on. |
+| `options.initialFocus` | `RefObject<HTMLElement>` | first focusable | Where the focus goes on start. |
+| `options.returnFocus` | `boolean` | `true` | Give the focus back when it ends. |
+
+`focusableIn(element)` is also exported: the elements Tab can reach inside an element, in order.
+
+## When to use it
+
+Prefer the native `<dialog>` (PuniUI's Modal, Dialog and Drawer): the browser traps the focus and makes the rest of the page inert. Use the hook for overlays that cannot be a dialog. Always offer a way out (Esc and a close button), and make the rest of the page `inert` if the overlay is modal.

@@ -1,0 +1,38 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usehotkey.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useHotkey" status="beta" description="Keyboard shortcuts, with Cmd on a Mac and Ctrl elsewhere." />
+
+<Canvas of={Stories.Live} />
+
+Click the demo's frame, then press the shortcuts.
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { formatHotkey, useHotkey } from './hooks/use-hotkey'\n\nuseHotkey('mod+k', () => setSearchOpen(true))\nuseHotkey('mod+s', saveDraft, { enableInFields: true })\n\n<Button>Search <kbd>{formatHotkey('mod+k')}</kbd></Button>"}
+/>
+
+A combo is modifiers and a key joined by `+`: `mod` (Cmd on a Mac, Ctrl elsewhere), `ctrl`, `meta`/`cmd`, `alt`/`option`, `shift`, then a key such as `k`, `escape`, `arrowdown`, `space` or `?`. Pass a list for several combos. Letters also match by their key position, so shortcuts work with Alt held and on other keyboard layouts.
+
+By default shortcuts do not fire while typing in a field, and the browser's own action (e.g. bookmarking on Cmd+D) is prevented.
+
+## API
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `enabled` | `boolean` | `true` | Turns the shortcut off. |
+| `enableInFields` | `boolean` | `false` | Also fire while typing in inputs and editors. |
+| `preventDefault` | `boolean` | `true` | Stop the browser's action for the keys. |
+
+`formatHotkey(combo)` returns how the combo reads on this computer: "⌘K" on a Mac, "Ctrl+K" elsewhere.
+
+## Accessibility
+
+- Single-key shortcuts (like `J`) clash with screen readers and speech input. WCAG 2.1.4 asks for a way to turn them off or remap them, or to make them work only while a component has the focus.
+- Show shortcuts in the interface (a tooltip, a help dialog on `?`) and add `aria-keyshortcuts` to the control they trigger.
+- Do not take over shortcuts that browsers and assistive technology use.

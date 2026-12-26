@@ -1,0 +1,31 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './useeventlistener.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useEventListener" status="beta" description="Listen to a DOM event with the latest handler, removed on unmount." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useEventListener } from './hooks/use-event-listener'\n\nuseEventListener('resize', () => setWidth(window.innerWidth)) // window by default\nuseEventListener('visibilitychange', onVisibility, document)\nuseEventListener('scroll', onScroll, listRef, { passive: true })"}
+/>
+
+The target is `window` by default, or a document, an element or a ref. The handler can change on every render without re-adding the listener, and the event type is inferred from the target (`'keydown'` gives a `KeyboardEvent`).
+
+## API
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `type` | `string` | The event name. |
+| `handler` | `(event) => void` | The latest version is called. |
+| `target` | `Window \| Document \| HTMLElement \| RefObject \| null` | Default `window`; `null` adds nothing. |
+| `options` | `{{ capture, passive, once, enabled }}` | `enabled: false` removes the listener. |
+
+## Server rendering
+
+The listener is added in an effect, so the hook is safe on the server (it does nothing there).

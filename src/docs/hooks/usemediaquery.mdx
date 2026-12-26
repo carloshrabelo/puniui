@@ -1,5 +1,5 @@
 import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
-import { PageHeader } from '../../PageHeader'
+import { PageHeader } from '../PageHeader'
 import * as MediaQueryStories from './usemediaquery.stories'
 
 <Meta of={MediaQueryStories} />
@@ -25,6 +25,17 @@ Resize the window, or change the colour scheme or motion setting of your system,
 
 For layout and looks, Tailwind's `md:`, `xl:`, `dark:` and `motion-reduce:` variants need no JavaScript and no re-render. Use the hook when the component tree itself changes, such as a popover on desktop and a bottom sheet on phones.
 
-## In the browser only
+## Server rendering
 
-It reads `window.matchMedia`, so it needs a browser. For a page rendered on the server, wrap the parts that depend on it in [No SSR](?path=/docs/components-utils-no-ssr--docs).
+On the server, and while the page hydrates, the browser cannot be asked, so the hook returns `defaultValue` (`false` unless you pass one); the real value follows right after. Pick the default that matches most visitors, or render the parts that depend on it only in the browser with [No SSR](?path=/docs/components-utils-no-ssr--docs) or [useHydrated](?path=/docs/hooks-usehydrated--docs).
+
+<Source language="tsx" code={"const wide = useMediaQuery(XL_QUERY, { defaultValue: true })"} />
+
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `query` | `string` | - | A CSS media query. |
+| `options.defaultValue` | `boolean` | `false` | The value on the server and during hydration. |
+
+Returns whether the query matches now.

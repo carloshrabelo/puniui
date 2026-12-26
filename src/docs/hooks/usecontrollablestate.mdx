@@ -1,0 +1,34 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usecontrollablestate.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useControllableState" status="beta" description="State that the owner can control, or leave to the component." />
+
+<Canvas of={Stories.Live} />
+
+Every PuniUI input can be used both ways: give it `value` and `onChange` to keep the state yourself, or only `defaultValue` and let it keep its own. This hook is that pattern, for your own components.
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useControllableState } from './hooks/use-controllable-state'\n\ntype RatingProps = { value?: number; defaultValue?: number; onChange?: (value: number) => void }\n\nfunction Rating({ value, defaultValue = 0, onChange }: RatingProps) {\n  const [stars, setStars] = useControllableState({ value, defaultValue, onChange })\n  // setStars(3) or setStars((n) => n + 1), like useState.\n}"}
+/>
+
+The component is controlled while `value` is not `undefined`. `onChange` is called on every change in both modes, and not when the new value equals the current one.
+
+## API
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `value` | `T \| undefined` | The controlled value. |
+| `defaultValue` | `T` | The first value when uncontrolled. |
+| `onChange` | `(value: T) => void` | Called with each new value. |
+
+Returns `[value, setValue]`. `setValue` is stable and takes a value or an updater function.
+
+## Server rendering
+
+No browser APIs: it works the same on the server.

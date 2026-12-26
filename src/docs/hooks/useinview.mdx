@@ -1,0 +1,32 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './useinview.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useInView" status="beta" description="Whether an element is in the viewport, to reveal or load it." />
+
+<Canvas of={Stories.Live} />
+
+Scroll the list: each class fades in once most of it is visible.
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useInView } from './hooks/use-in-view'\n\nconst [ref, inView] = useInView({ rootMargin: '200px', once: true })\n\nreturn <div ref={ref}>{inView ? <VenueMap /> : <Skeleton />}</div>"}
+/>
+
+Returns `[ref, inView]`. It uses an `IntersectionObserver`, so it costs nothing while scrolling.
+
+## API
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `threshold` | `number` | `0` | How much must be visible, from 0 to 1. |
+| `rootMargin` | `string` | - | Grows the viewport, e.g. `'200px'` to load early. |
+| `once` | `boolean` | `false` | Stops watching after it is first seen. |
+
+## Accessibility
+
+Content that appears on scroll is still in the page: do not hide it from screen readers or keyboard users while it is out of view. Keep reveal animations short and drop them with `motion-reduce:`, as in the demo.

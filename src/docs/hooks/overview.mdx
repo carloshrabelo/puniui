@@ -1,0 +1,38 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+
+<Meta title="Hooks/Overview" tags={['beta']} />
+
+<PageHeader title="Hooks" status="beta" description="Small React hooks for the things most interfaces need, used by the PuniUI components and ready for yours." />
+
+Each hook lives in its own file in `src/hooks/`, and `src/hooks/index.ts` exports them all. Copy only the ones you need, like the components.
+
+<Source language="tsx" code={"import { useColorMode, useDebouncedValue, useHotkey } from './hooks'"} />
+
+| Hook | What it does |
+| --- | --- |
+| [useClickAway](?path=/docs/hooks-useclickaway--docs) | React to a press outside an element. |
+| [useClipboard](?path=/docs/hooks-useclipboard--docs) | Copy text and know that it was copied. |
+| [useColorMode](?path=/docs/hooks-usecolormode--docs) | Light, dark or system mode for the page, kept between visits. |
+| [useControllableState](?path=/docs/hooks-usecontrollablestate--docs) | State that the owner can control, or leave to the component. |
+| [useDebouncedValue](?path=/docs/hooks-usedebouncedvalue--docs) | `useDebouncedValue` and `useDebouncedCallback`: wait until typing stops. |
+| [useDisclosure](?path=/docs/hooks-usedisclosure--docs) | `useDisclosure` and `useToggle`: open/close state and booleans. |
+| [useElementSize](?path=/docs/hooks-useelementsize--docs) | The size of an element, as it resizes. |
+| [useEventListener](?path=/docs/hooks-useeventlistener--docs) | A DOM event listener with the latest handler. |
+| [useFocusTrap](?path=/docs/hooks-usefocustrap--docs) | Keep the focus inside a custom overlay. |
+| [useHotkey](?path=/docs/hooks-usehotkey--docs) | Keyboard shortcuts, with Cmd on a Mac and Ctrl elsewhere. |
+| [useHydrated](?path=/docs/hooks-usehydrated--docs) | Whether the page runs in the browser yet. |
+| [useInView](?path=/docs/hooks-useinview--docs) | Whether an element is in the viewport. |
+| [useInterval](?path=/docs/hooks-useinterval--docs) | `useInterval` and `useTimeout`: timers with the latest callback. |
+| [useLocalStorage](?path=/docs/hooks-uselocalstorage--docs) | A value kept in localStorage, synced across tabs. |
+| [useMediaQuery](?path=/docs/hooks-usemediaquery--docs) | Whether a CSS media query matches. |
+| [useNow](?path=/docs/hooks-usenow--docs) | The current time, ticking on a unit. |
+| [usePrevious](?path=/docs/hooks-useprevious--docs) | `usePrevious` and `useLatest`: the value before, and a ref to the latest. |
+| [useScrollLock](?path=/docs/hooks-usescrolllock--docs) | Stop the page from scrolling. |
+
+## Shared rules
+
+- **Server rendering:** no hook reads `window` or `document` while rendering. Values that only the browser knows start from a default you can choose, and the real value follows after hydration.
+- **Fresh callbacks:** callbacks passed to the hooks can be inline. The hooks call the latest version without re-adding listeners or restarting timers.
+- **Clean up:** listeners, observers and timers stop when the component unmounts.
+- **No dependencies:** only React 19 and browser APIs.

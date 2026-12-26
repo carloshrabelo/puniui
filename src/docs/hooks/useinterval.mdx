@@ -1,0 +1,36 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './useinterval.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useInterval" status="beta" description="Timers that always call the latest callback and clean up after themselves." />
+
+<Canvas of={Stories.Live} />
+
+## useInterval
+
+<Source
+  language="tsx"
+  code={"import { useInterval } from './hooks/use-interval'\n\nconst [paused, setPaused] = useState(false)\nuseInterval(() => setSlide((i) => (i + 1) % slides.length), paused ? null : 5000)"}
+/>
+
+Calls the callback every `delay` ms. Pass `null` to pause. The callback can change on every render (it can read fresh state) without restarting the timer; only a new `delay` does.
+
+## useTimeout
+
+<Source
+  language="tsx"
+  code={"import { useTimeout } from './hooks/use-timeout'\n\nuseTimeout(() => setShowHint(true), 3000)"}
+/>
+
+Calls the callback once after `delay` ms. `null` cancels it, and a new `delay` starts it over. Both timers are cleared when the component unmounts.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `callback` | `() => void` | What to run; the latest version is used. |
+| `delay` | `number \| null` | In ms; `null` stops the timer. |
+
+## Accessibility
+
+Anything that moves or changes on its own for more than five seconds needs a way to pause it (WCAG 2.2.2), like the button above. With reduced motion, consider not starting it at all.

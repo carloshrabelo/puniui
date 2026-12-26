@@ -1,0 +1,32 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usenow.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useNow" status="beta" description="The current time, ticking on the second, minute or hour." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useNow } from './hooks/use-now'\n\nfunction EventBadge({ start, end }: { start: number; end: number }) {\n  const now = useNow() // re-renders at the start of every minute\n  if (now >= end) return <Chip>Ended</Chip>\n  if (now >= start) return <Chip colors=\"success\">Now</Chip>\n  return null\n}"}
+/>
+
+`useNow(unit)` returns `Date.now()`, refreshed on each `unit` boundary (60 000 ms by default), so a clock showing minutes changes exactly when the system clock does. All components with the same unit share one timer, which stops when the last one unmounts.
+
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `unit` | `number` | `60000` | How often it ticks, in ms (1000 for seconds, 3 600 000 for hours). |
+
+## Server rendering
+
+On the server it is the time of the render. The browser may hydrate with a slightly later time; for text that would differ, render it only after hydration ([useHydrated](?path=/docs/hooks-usehydrated--docs)) or add `suppressHydrationWarning` to that element.
+
+## Accessibility
+
+Do not put a ticking clock in a live region: it would be announced every tick. For a countdown, announce only the milestones that matter.

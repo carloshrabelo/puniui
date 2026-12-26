@@ -1,0 +1,24 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usescrolllock.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useScrollLock" status="beta" description="Stop the page from scrolling under a custom overlay." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useScrollLock } from './hooks/use-scroll-lock'\n\nfunction Lightbox({ open }: { open: boolean }) {\n  useScrollLock(open)\n  \u2026\n}"}
+/>
+
+While `locked` is true, `<html>` gets `overflow: hidden`, and the scrollbar's width becomes padding so the content does not shift. Locks stack: with a sheet and a dialog open, the page scrolls again only when both close.
+
+PuniUI's Modal, Dialog and Drawer already lock the page; use this hook for overlays you build yourself.
+
+## Server rendering
+
+It only touches the page in an effect, so it is safe on the server.

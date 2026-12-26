@@ -1,0 +1,49 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usecolormode.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useColorMode" status="beta" description="Light, dark or system mode for the whole page, kept between visits." />
+
+<Canvas of={Stories.Live} />
+
+Pick a mode: the box in the demo follows it, and the choice is still there after a reload. In an app, leave `target` out and the class goes on `<html>`, which switches every PuniUI component at once.
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useColorMode } from './hooks/use-color-mode'\n\nfunction ThemeButton() {\n  const { mode, toggle } = useColorMode()\n  return (\n    <IconButton label={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggle}>\n      {mode === 'dark' ? <MoonIcon /> : <SunIcon />}\n    </IconButton>\n  )\n}"}
+/>
+
+The preference is `'light'`, `'dark'` or `'system'` (the default). With `'system'`, the mode follows the operating system and changes with it. The choice is saved in `localStorage`, shared by every component that uses the hook with the same key, and synced across tabs.
+
+## API
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `storageKey` | `string` | `'puniui-color-mode'` | Where the preference is saved. |
+| `target` | `() => HTMLElement \| null` | `<html>` | The element that gets the `dark` class. |
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `mode` | `'light' \| 'dark'` | The mode in use now. |
+| `preference` | `'light' \| 'dark' \| 'system'` | What was chosen. |
+| `setPreference` | `(preference) => void` | Saves a new preference. |
+| `toggle` | `() => void` | Switches to the other mode (and stops following the system). |
+
+## Server rendering and the first paint
+
+On the server the mode is unknown, and the class is set in an effect, after the first paint. To avoid a flash of the light theme, set the class before the page renders with a small inline script in the `<head>`:
+
+<Source
+  language="html"
+  code={"<script>\n  const saved = localStorage.getItem('puniui-color-mode')\n  const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)\n  document.documentElement.classList.toggle('dark', dark)\n</script>"}
+/>
+
+See [Dark mode](?path=/docs/customization-dark-mode--docs) for the theme side.
+
+## Accessibility
+
+Name the toggle by what it does ("Switch to dark mode"), or use a labelled group like the one above. The `color-scheme` in theme.css also switches the browser's own scrollbars and form controls.

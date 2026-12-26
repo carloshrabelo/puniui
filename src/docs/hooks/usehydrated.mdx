@@ -1,0 +1,20 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usehydrated.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useHydrated" status="beta" description="Whether the page has hydrated and runs in the browser." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useHydrated } from './hooks/use-hydrated'\n\nfunction LocalTime({ date }: { date: Date }) {\n  const hydrated = useHydrated()\n  // The server does not know the visitor's time zone: show UTC until the browser takes over.\n  return <time dateTime={date.toISOString()}>{hydrated ? date.toLocaleTimeString() : date.toUTCString()}</time>\n}"}
+/>
+
+`false` on the server and during hydration, `true` after. Because the first browser render matches the server's, React does not warn about a mismatch. Later mounts on the client are `true` straight away.
+
+Use it for values that only the browser knows: the time zone and locale, `localStorage`, the window size. The [No SSR](?path=/docs/components-utils-no-ssr--docs) component wraps the same idea around a whole subtree. See [Server rendering](?path=/docs/how-to-guides-server-rendering--docs).

@@ -1,0 +1,26 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './useelementsize.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useElementSize" status="beta" description="The size of an element, updated as it resizes." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useElementSize } from './hooks/use-element-size'\n\nconst [ref, { width }] = useElementSize()\nconst columns = width > 640 ? 3 : width > 400 ? 2 : 1\n\nreturn <div ref={ref}>\u2026</div>"}
+/>
+
+Returns `[ref, size]`. Pass `ref` to the element; `size` is its border box in CSS pixels, `{ width: 0, height: 0 }` until the first measure. It uses a `ResizeObserver`, so it follows the element itself, not the window.
+
+## Prefer container queries for looks
+
+To change only styles with the element's width, Tailwind's container queries (`@container` and `@md:`) need no JavaScript and no re-render. Use the hook when the size drives logic, such as a chart's scale or how many items fit.
+
+## Server rendering
+
+The size is `0 × 0` on the server and until the browser measures. Design the zero state so it does not jump.

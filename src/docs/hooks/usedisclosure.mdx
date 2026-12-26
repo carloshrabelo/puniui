@@ -1,0 +1,39 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usedisclosure.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useDisclosure" status="beta" description="Open and close state for dialogs, drawers and menus, plus a plain boolean toggle." />
+
+<Canvas of={Stories.Live} />
+
+## useDisclosure
+
+<Source
+  language="tsx"
+  code={"import { useDisclosure } from './hooks/use-disclosure'\n\nconst filters = useDisclosure()\n\n<Button onClick={filters.onOpen}>Filters</Button>\n<Drawer open={filters.open} onClose={filters.onClose} title=\"Filters\">\u2026</Drawer>"}
+/>
+
+The callbacks are stable, so they can go straight to memoised children. Pass `open` and `onOpenChange` to control it from outside, like a PuniUI input (it is built on [useControllableState](?path=/docs/hooks-usecontrollablestate--docs)).
+
+| Option | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `boolean` | - | Controlled open state. |
+| `defaultOpen` | `boolean` | `false` | Open state when uncontrolled. |
+| `onOpenChange` | `(open: boolean) => void` | - | Called when it opens or closes. |
+
+Returns `{ open, onOpen, onClose, onToggle, setOpen }`.
+
+## useToggle
+
+<Source
+  language="tsx"
+  code={"import { useToggle } from './hooks/use-toggle'\n\nconst [expanded, toggleExpanded] = useToggle()\ntoggleExpanded() // flips it\ntoggleExpanded(false) // sets it"}
+/>
+
+`toggle` is stable and also accepts a boolean, so it can be passed straight to a `Switch`'s `onChange`.
+
+## Accessibility
+
+The state is yours to wire: give the button that opens a panel `aria-expanded={open}` and `aria-controls` when the panel is not a dialog. PuniUI's Dialog and Drawer handle the focus themselves.

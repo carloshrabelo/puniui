@@ -1,0 +1,31 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './useclipboard.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useClipboard" status="beta" description="Copy text and show that it was copied." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useClipboard } from './hooks/use-clipboard'\n\nconst { copy, copied } = useClipboard({ timeout: 1500 })\n\n<Button onClick={() => copy(code)}>{copied ? 'Copied' : 'Copy'}</Button>"}
+/>
+
+`copy(text)` returns a promise of `true` or `false`. `copied` stays `true` for `timeout` ms (2000 by default). `error` is set when the browser refuses: the Clipboard API needs a secure page (HTTPS or localhost) and a user action such as a click.
+
+## API
+
+| Returns | Type | Description |
+| --- | --- | --- |
+| `copy` | `(text: string) => Promise<boolean>` | Writes the text to the clipboard. |
+| `copied` | `boolean` | True for a moment after a copy. |
+| `error` | `Error \| null` | Why the last copy failed. |
+| `reset` | `() => void` | Clears `copied` and `error`. |
+
+## Accessibility
+
+A changing button label is not always announced. Also put the result in a `role="status"` element, as in the demo, so screen readers hear "copied".

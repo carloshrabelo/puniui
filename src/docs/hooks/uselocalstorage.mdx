@@ -1,0 +1,37 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './uselocalstorage.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useLocalStorage" status="beta" description="A value kept in localStorage, in sync across components and tabs." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useLocalStorage } from './hooks/use-local-storage'\n\nconst [favourites, setFavourites, removeFavourites] = useLocalStorage<string[]>('favourites', [])\nsetFavourites((list) => [...list, eventId])"}
+/>
+
+Values are saved as JSON. Every component that reads the same key re-renders when it changes, in this tab and in the others (through the `storage` event). A value that cannot be read back counts as missing, and storage that is full or blocked (private mode) never throws: the value is just not kept.
+
+## API
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | The `localStorage` key. |
+| `defaultValue` | `T` | The value while nothing is saved, and on the server. |
+| `options.serialize` | `(value: T) => string` | Default `JSON.stringify`. |
+| `options.deserialize` | `(text: string) => T` | Default `JSON.parse`. |
+
+Returns `[value, setValue, remove]`. `setValue` takes a value or an updater.
+
+## Server rendering
+
+On the server and during hydration the value is `defaultValue`; the saved value appears right after. Keep the default a sensible empty state so the swap does not jump.
+
+## Privacy
+
+`localStorage` is readable by any script on the page and is not cleared when the user signs out. Do not keep tokens or personal data in it.

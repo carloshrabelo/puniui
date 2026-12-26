@@ -1,0 +1,39 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './usedebouncedvalue.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useDebouncedValue" status="beta" description="Wait until a value or a call stops changing, e.g. a search typed in a field." />
+
+<Canvas of={Stories.Live} />
+
+## useDebouncedValue
+
+<Source
+  language="tsx"
+  code={"import { useDebouncedValue } from './hooks/use-debounced-value'\n\nconst [query, setQuery] = useState('')\nconst debouncedQuery = useDebouncedValue(query, 300)\n\nuseEffect(() => {\n  searchEvents(debouncedQuery)\n}, [debouncedQuery])"}
+/>
+
+Returns `value` once it has stayed the same for `delay` ms (300 by default). The field stays responsive; only the slow work waits.
+
+## useDebouncedCallback
+
+<Source
+  language="tsx"
+  code={"import { useDebouncedCallback } from './hooks/use-debounced-callback'\n\nconst saveDraft = useDebouncedCallback((text: string) => api.saveDraft(text), 800)\n\n<TextField label=\"Description\" onChange={(event) => saveDraft(event.target.value)} />\n<Button onClick={saveDraft.flush}>Save now</Button>"}
+/>
+
+A stable function that runs the callback, with the last arguments, once the calls stop for `delay` ms. It always calls the latest callback, so the callback can read fresh state.
+
+| Method | Description |
+| --- | --- |
+| `cancel()` | Drops the pending call. |
+| `flush()` | Runs the pending call now. |
+| `isPending()` | Whether a call is waiting. |
+
+A pending call is dropped when the component unmounts; call `flush()` first (e.g. in a "leave page" handler) if it must be saved.
+
+## Accessibility
+
+When results update as the user types, announce them politely (`aria-live="polite"`, as above) and debounce the announcement too, or screen readers will read every keystroke's results.

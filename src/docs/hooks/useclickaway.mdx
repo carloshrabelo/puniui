@@ -1,0 +1,32 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as Stories from './useclickaway.stories'
+
+<Meta of={Stories} />
+
+<PageHeader title="useClickAway" status="beta" description="React to a press outside an element, e.g. to close a panel." />
+
+<Canvas of={Stories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { useClickAway } from './hooks/use-click-away'\n\nuseClickAway(menuRef, () => setOpen(false), { enabled: open, ignore: [buttonRef.current] })"}
+/>
+
+Presses inside the element, or inside any element in `ignore` (usually the button that toggles it), do not count. By default the press counts when it starts (`pointerdown`); pass `event: 'click'` to wait for its end. It is also exported from the [Click-Away Listener](?path=/docs/components-utils-click-away-listener--docs) component's file, which wraps it as a component.
+
+## API
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `ref` | `RefObject<Element>` | - | The element to watch. |
+| `onClickAway` | `(event: Event) => void` | - | Called on a press outside. |
+| `options.enabled` | `boolean` | `true` | Listen only while open. |
+| `options.event` | `'pointerdown' \| 'pointerup' \| 'click'` | `'pointerdown'` | When the press counts. |
+| `options.ignore` | `(Element \| null)[]` | `[]` | More elements that count as inside. |
+
+## Accessibility
+
+A click outside is not enough on its own: also close the panel on Esc and when the focus leaves it, so keyboard users can get out.

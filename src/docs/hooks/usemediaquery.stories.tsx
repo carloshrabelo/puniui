@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useMediaQuery, XL_QUERY } from '../../../hooks/use-media-query'
-import { cn } from '../../../lib/utils'
+import { useMediaQuery, XL_QUERY } from '../../hooks/use-media-query'
+import { cn } from '../../lib/utils'
 
 const queries = [
   { name: 'sm (640px)', query: '(min-width: 40rem)' },
@@ -45,7 +45,7 @@ function MediaQueries({ extra }: { extra?: string }) {
 }
 
 const meta = {
-  title: 'Components/Utils/useMediaQuery',
+  title: 'Hooks/useMediaQuery',
   component: MediaQueries,
   tags: ['beta'],
   args: { extra: '(orientation: portrait)' },
