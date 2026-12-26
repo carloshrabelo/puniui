@@ -17,7 +17,8 @@ const CHANGE_MS = 650
 
 /**
  * Bottom navigation bar for phones: icon over label, the current page in primary. When the page changes, a highlight
- * slides from the previous item to the new one, like the Toggle Button's, then fades and leaves the coloured icon.
+ * the size of the icon slides from the previous item to the new one, like the Toggle Button's, zooming in on the way,
+ * then fades and leaves the coloured icon.
  */
 export function BottomNavigation({ label, items, renderLink = defaultRenderLink, fixed = true, className }: BottomNavigationProps) {
   const listRef = useRef<HTMLUListElement>(null)
@@ -32,13 +33,19 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
     const highlight = highlightRef.current
     if (!list || !highlight || from === activeIndex || from < 0 || activeIndex < 0) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const slots = list.querySelectorAll<HTMLElement>(':scope > li')
-    const box = (index: number) => ({ transform: `translateX(${slots[index].offsetLeft}px)`, width: `${slots[index].offsetWidth}px` })
+    // The highlight is the size of the icon slot: it leaves the previous icon small, reaches the new one at full size,
+    // then zooms a little further while it fades.
+    const slots = list.querySelectorAll<HTMLElement>('[data-icon-slot]')
+    const origin = list.getBoundingClientRect()
+    const at = (index: number, scale: number) => {
+      const slot = slots[index].getBoundingClientRect()
+      return { transform: `translate(${slot.left - origin.left}px, ${slot.top - origin.top}px) scale(${scale})` }
+    }
     const animation = highlight.animate(
       [
-        { ...box(from), opacity: 1 },
-        { ...box(activeIndex), opacity: 1, offset: 0.5 },
-        { ...box(activeIndex), opacity: 0 },
+        { ...at(from, 0.6), opacity: 1 },
+        { ...at(activeIndex, 1), opacity: 1, offset: 0.5 },
+        { ...at(activeIndex, 1.15), opacity: 0 },
       ],
       { duration: CHANGE_MS, easing: 'ease-out' },
     )
@@ -59,10 +66,10 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
         <span
           ref={highlightRef}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-1.5 left-0 rounded-2xl bg-primary/15 opacity-0"
+          className="pointer-events-none absolute top-0 left-0 h-8 w-14 rounded-full bg-primary/15 opacity-0"
         />
         {items.map(({ href, label: itemLabel, icon: Icon, active, className: itemClassName }) => (
-          <li key={href} className="relative flex-1">
+          <li key={href} className="flex-1">
             {renderLink({
               href,
               'aria-current': active ? 'page' : undefined,
@@ -73,7 +80,7 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
               ),
               children: (
                 <>
-                  <span className="flex h-8 w-14 items-center justify-center">
+                  <span data-icon-slot="" className="flex h-8 w-14 items-center justify-center">
                     {Icon && (
                       <Icon
                         className={cn(
