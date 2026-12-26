@@ -1,6 +1,27 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as BoxStories from './box.stories'
 
-<Meta title="Components/Layout/Box" tags={['todo']} />
+<Meta of={BoxStories} />
 
-<PageHeader title="Box" status="todo" />
+<PageHeader title="Box" status="beta" description="A neutral element for one-off layout and styling." />
+
+<Canvas of={BoxStories.Basic} />
+
+<Controls of={BoxStories.Basic} />
+
+## Styling with classes
+
+MUI styles a Box with the `sx` prop; here the same goes in `className`, with Tailwind classes and the theme tokens (`bg-card`, `text-primary-ink`, `rounded-2xl`…). In most cases a plain `<div className="…">` does the same; Box helps when the element type comes from a prop.
+
+## Element
+
+`as` picks the element: `section`, `span`, `nav` and so on. Choose the one that says what the content is.
+
+<Canvas of={BoxStories.AsElement} />
+
+For common layouts, [Stack](?path=/docs/components-layout-stack--docs), [Grid](?path=/docs/components-layout-grid--docs) and [Container](?path=/docs/components-layout-container--docs) are shorter.
+
+## API
+
+<ArgTypes of={BoxStories} />
