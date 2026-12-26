@@ -1,0 +1,51 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as TimePickerStories from './time-picker.stories'
+
+<Meta of={TimePickerStories} />
+
+<PageHeader
+  title="Time Picker"
+  status="beta"
+  description="A time typed in a field, or picked in columns of hours and minutes. MUI keeps it in MUI X; Ant Design calls it TimePicker."
+/>
+
+<Canvas of={TimePickerStories.Basic} />
+
+<Controls of={TimePickerStories.Basic} />
+
+## Typing and picking
+
+`TimeField` reads what is typed when it loses focus or on Enter: `9`, `930`, `9:30`, `21:30` and `9.30 pm` all work. Text that is not a time puts back the last value, and an empty field sets `null`. The clock button (or Alt + ↓ in the field) opens columns of hours and minutes; picking in a column changes the value at once, **Now** sets the current time, and **OK**, Enter, Esc or a click outside close it.
+
+The value is always `HH:mm` on a 24-hour clock (`HH:mm:ss` with `seconds`), with no date or time zone, whatever the field shows. With `name`, a form submit sends that value too.
+
+## 12-hour clock and language
+
+`hour12` shows the time with AM and PM, and adds a column for them. `locale` sets how the field writes the time.
+
+<Canvas of={TimePickerStories.TwelveHour} />
+
+## Steps and seconds
+
+`minuteStep` limits the minutes offered in the picker, e.g. every 15 minutes; typing still takes any minute. `seconds` adds a column of seconds, with `secondStep`.
+
+<Canvas of={TimePickerStories.Steps} />
+
+## States
+
+Like the other fields: `helperText`, `error`, `disabled` and `required`.
+
+<Canvas of={TimePickerStories.States} />
+
+## Date and time
+
+For a date and a time together, use `DateTimeField` on the [Date Picker](?path=/docs/components-inputs-date-picker--docs) page.
+
+## Keyboard
+
+In the picker, ↑ and ↓ move in a column and pick, Home and End go to the ends, ← and → go to the next column, and Enter or Esc close it and return to the field. Each column is a listbox, so screen readers read "Hours", "Minutes" and the selected option.
+
+## API
+
+<ArgTypes of={TimePickerStories} />
