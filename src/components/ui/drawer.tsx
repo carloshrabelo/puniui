@@ -1,4 +1,4 @@
-import { type HTMLAttributes, type ReactNode, type SyntheticEvent, useId } from 'react'
+import { type ReactNode, useId } from 'react'
 import { cn } from '../../lib/utils'
 import { IconButton } from './button'
 import { Modal, type ModalCloseReason } from './modal'
@@ -11,8 +11,6 @@ const CloseIcon = () => (
 )
 
 // React types `onCancel` only on <dialog>, but any element can catch the bubbling synthetic event.
-const stopCancel = { onCancel: (event: SyntheticEvent) => event.stopPropagation() } as HTMLAttributes<HTMLDivElement>
-
 export type DrawerPlacement = 'left' | 'right' | 'top' | 'bottom'
 export type DrawerSize = 'small' | 'medium' | 'large'
 
@@ -114,10 +112,7 @@ export function Drawer({
             <IconButton label={closeText} icon={<CloseIcon />} size="small" edge="end" onClick={() => onClose('closeButton')} />
           )}
         </header>
-        {/* A drawer opened inside this one: React bubbles its Esc (`cancel`) up to this dialog too, which would close both. */}
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm" {...stopCancel}>
-          {children}
-        </div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm">{children}</div>
         {footer && <footer className="flex flex-wrap items-center justify-end gap-3 border-t-2 border-border px-5 py-3">{footer}</footer>}
       </div>
     </Modal>

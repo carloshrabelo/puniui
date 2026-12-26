@@ -67,6 +67,8 @@ export function Modal({
       aria-labelledby={labelledBy}
       aria-describedby={describedBy}
       onCancel={(event) => {
+        // React bubbles a nested <dialog>'s cancel up to this one: only its own Esc closes this dialog.
+        if (event.target !== event.currentTarget) return
         event.preventDefault() // Esc: the owner decides, and the close is animated.
         onClose?.('escapeKeyDown')
       }}
