@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as StackStories from './stack.stories'
 
-<Meta title="Components/Layout/Stack" tags={['todo']} />
+<Meta of={StackStories} />
 
-<PageHeader title="Stack" status="todo" />
+<PageHeader title="Stack" status="beta" description="Lays out its children in one direction, with even space between them." />
+
+<Canvas of={StackStories.Basic} />
+
+<Controls of={StackStories.Basic} />
+
+## Direction
+
+A column by default; `direction="row"` lines the children up. `alignItems`, `justifyContent` and `wrap` work as in flexbox.
+
+<Canvas of={StackStories.Row} />
+
+## Spacing
+
+`spacing` uses Tailwind's scale: 1 is 4px, 4 is 16px (MUI counts in 8px steps, so its `spacing={2}` is `spacing={4}` here).
+
+## Per breakpoint
+
+`direction` and `spacing` take an object with values from each breakpoint up: `{ base: 'column', sm: 'row' }`. Make the window narrower to see it change.
+
+<Canvas of={StackStories.Responsive} />
+
+## Dividers
+
+`divider` puts an element between every two children.
+
+<Canvas of={StackStories.Divider} />
+
+## API
+
+<ArgTypes of={StackStories} />
