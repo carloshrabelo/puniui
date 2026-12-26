@@ -1,6 +1,336 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Migration/Overview" tags={['todo']} />
+<Meta title="Migration/Overview" tags={['beta']} />
 
-<PageHeader title="Overview" status="todo" />
+<PageHeader title="Overview" status="beta" description="Moving to PuniUI from Material UI, or from the components of the ai project." />
+
+## From Material UI
+
+PuniUI follows MUI's component names and most of its props, so screens port with small changes. The big differences are in styling: there is no theme object and no `sx`, only Tailwind classes and CSS variables.
+
+### Styling
+
+<table>
+  <thead>
+    <tr>
+      <th>MUI</th>
+      <th>PuniUI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`sx={{ mt: 2, color: 'primary.main' }}`</td>
+      <td>`className="mt-4 text-primary"` (Tailwind's scale is 4px: MUI `2` = 16px = `4`)</td>
+    </tr>
+    <tr>
+      <td>`styled(Button)(…)`</td>
+      <td>A wrapper component that passes a `className`, or the exported `buttonVariants`</td>
+    </tr>
+    <tr>
+      <td>`createTheme({ palette, typography, shape })`</td>
+      <td>Edit the CSS variables in `theme.css` (`--primary`, `--radius`…) and the `@theme` block</td>
+    </tr>
+    <tr>
+      <td>`ThemeProvider`</td>
+      <td>Import `theme.css` once; scope with a class (see [Theme scoping](?path=/docs/how-to-guides-theme-scoping--docs))</td>
+    </tr>
+    <tr>
+      <td>`palette.mode: 'dark'`</td>
+      <td>The `dark` class on `<html>`</td>
+    </tr>
+    <tr>
+      <td>`theme.breakpoints.up('md')`</td>
+      <td>Tailwind's `md:` prefix, or `useMediaQuery('(min-width: 48rem)')`</td>
+    </tr>
+    <tr>
+      <td>`CssBaseline`</td>
+      <td>Tailwind's Preflight plus the theme's base layer: nothing to render</td>
+    </tr>
+    <tr>
+      <td>`slots`, `slotProps`</td>
+      <td>Props for the pieces (`startAdornment`, `icon`, `action`, `actions`) or children</td>
+    </tr>
+  </tbody>
+</table>
+
+### Components
+
+<table>
+  <thead>
+    <tr>
+      <th>MUI</th>
+      <th>PuniUI</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`<Button variant="contained">`</td>
+      <td>`<Button>`</td>
+      <td>`variant`: `contained` → `primary` (default), `outlined` → `secondary`, `text` → `ghost`. `color`, `size`, `startIcon`, `endIcon`, `loading`, `fullWidth`, `href` as in MUI.</td>
+    </tr>
+    <tr>
+      <td>`<IconButton aria-label="…">`</td>
+      <td>`<IconButton label="…" icon={…}>`</td>
+      <td>The name is required and doubles as the native tooltip.</td>
+    </tr>
+    <tr>
+      <td>`<TextField>`</td>
+      <td>`<TextField>`</td>
+      <td>`label`, `helperText`, `error`, `required`, `multiline`, `fullWidth`; adornments are `startAdornment` and `endAdornment` props, not `InputProps`.</td>
+    </tr>
+    <tr>
+      <td>`<Select>` + `<MenuItem>`</td>
+      <td>`<Select options={…}>`</td>
+      <td>Options are data (`{ value, label, disabled, icon }`); `onChange` receives the value, not an event. Long lists get a search. `native` uses the browser's select.</td>
+    </tr>
+    <tr>
+      <td>`<Autocomplete>`</td>
+      <td>`<Autocomplete>`</td>
+      <td>`options`, `freeSolo`, `noOptionsText`; matches highlight in the list.</td>
+    </tr>
+    <tr>
+      <td>`<FormControlLabel control={<Checkbox />}>`</td>
+      <td>`<Checkbox label="…">`</td>
+      <td>Same for `Switch` and `Radio`: the label is a prop.</td>
+    </tr>
+    <tr>
+      <td>`<ToggleButtonGroup exclusive>`</td>
+      <td>`<Segmented>` or `<ToggleGroup>`</td>
+      <td>Segmented for one value from a few, ToggleGroup for several.</td>
+    </tr>
+    <tr>
+      <td>`<Typography variant="h4" component="h2">`</td>
+      <td>`<Typography variant="h4" as="h2">`</td>
+      <td>`component` → `as`.</td>
+    </tr>
+    <tr>
+      <td>`<Card>` + `CardHeader`, `CardMedia`, `CardContent`, `CardActions`, `CardActionArea`</td>
+      <td>The same, without `CardContent`</td>
+      <td>The card already has padding. `variant="outlined"` exists; elevation is `Paper`'s.</td>
+    </tr>
+    <tr>
+      <td>`<Dialog>` + `DialogTitle`, `DialogContent`, `DialogActions`</td>
+      <td>`<Dialog title description actions>`</td>
+      <td>One component; `onClose(reason)`; `alert` for an alert dialog.</td>
+    </tr>
+    <tr>
+      <td>`<Alert severity>`</td>
+      <td>`<Alert severity>`</td>
+      <td>`variant`: `standard`, `filled`, `outlined`; `AlertTitle` → `title`.</td>
+    </tr>
+    <tr>
+      <td>`<Snackbar>`</td>
+      <td>`<Snackbar>`</td>
+      <td>`message`, `autoHideDuration`, `anchorOrigin`, `action`, as in MUI.</td>
+    </tr>
+    <tr>
+      <td>`<Tabs>` + `<Tab>` + panels</td>
+      <td>`<Tabs tabs={…} value onChange>`</td>
+      <td>Tabs are data with optional `content`; `onChange` receives the value.</td>
+    </tr>
+    <tr>
+      <td>`<Accordion>` + `AccordionSummary`, `AccordionDetails`</td>
+      <td>`<Accordion summary="…">`</td>
+      <td>Built on `<details>`; `AccordionGroup exclusive` for one open at a time.</td>
+    </tr>
+    <tr>
+      <td>`<Drawer anchor="bottom">`</td>
+      <td>`<BottomSheet>`</td>
+      <td>On large screens, `SideNav` for navigation.</td>
+    </tr>
+    <tr>
+      <td>`<Grid container>` + `<Grid size>`</td>
+      <td>`<Grid>` + `<GridItem size>`</td>
+      <td>Responsive values as `{ base, md }` objects.</td>
+    </tr>
+    <tr>
+      <td>`<Link component={RouterLink}>`</td>
+      <td>`<Link render={…}>`, `renderLink` on navigation</td>
+      <td>See [Composition](?path=/docs/how-to-guides-composition--docs).</td>
+    </tr>
+    <tr>
+      <td>`<CircularProgress>`, `<LinearProgress>`</td>
+      <td>`<Spinner>`, `<ProgressBar>`</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+Components marked To Do in the sidebar have no PuniUI version yet; keep MUI's there or build them with the theme's classes.
+
+### Gradual migration
+
+MUI and PuniUI can live side by side: MUI styles with Emotion, PuniUI with Tailwind, and they do not share state. Migrate screen by screen. Tailwind's Preflight resets some browser styles that MUI's `CssBaseline` also sets; if an MUI screen looks different after adding Tailwind, check those first.
+
+## From the ai project
+
+PuniUI started from the UI components of the `ai` project, so most screens only need new imports and token names.
+
+### Tokens
+
+The theme uses the shadcn/ui names. Replace the classes that use the old tokens:
+
+<table>
+  <thead>
+    <tr>
+      <th>ai</th>
+      <th>PuniUI</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`--bg`, `--fg`</td>
+      <td>`--background`, `--foreground`</td>
+    </tr>
+    <tr>
+      <td>`--surface`</td>
+      <td>`--card`</td>
+    </tr>
+    <tr>
+      <td>`--surface-muted`</td>
+      <td>`--muted` (backgrounds) or `--accent` (hover)</td>
+    </tr>
+    <tr>
+      <td>`--fg-muted`</td>
+      <td>`--muted-foreground`</td>
+    </tr>
+    <tr>
+      <td>`--brand`, `--brand-fg`, `--brand-shadow`, `--brand-ink`</td>
+      <td>`--primary`, `--primary-foreground`, `--primary-shadow`, `--primary-ink`</td>
+    </tr>
+    <tr>
+      <td>`--accent` (cyan)</td>
+      <td>`--secondary-foreground`</td>
+    </tr>
+    <tr>
+      <td>`--genre-neutral`</td>
+      <td>`--neutral`</td>
+    </tr>
+    <tr>
+      <td>`data-theme="dark"`</td>
+      <td>the `dark` class</td>
+    </tr>
+  </tbody>
+</table>
+
+So `bg-surface text-fg-muted` becomes `bg-card text-muted-foreground`.
+
+### Components
+
+<table>
+  <thead>
+    <tr>
+      <th>ai</th>
+      <th>PuniUI</th>
+      <th>Changes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>`Button`, `IconButton`, `buttonClassName`</td>
+      <td>`Button`, `IconButton`, `buttonVariants`</td>
+      <td>
+        `buttonClassName(variant)` → `buttonVariants({variant})`. The amber `internal` variant is gone. `tool` turns purple by itself with
+        `aria-pressed` or `aria-expanded`, without `TOOL_ACTIVE`.
+      </td>
+    </tr>
+    <tr>
+      <td>`Switch`</td>
+      <td>`Switch`</td>
+      <td>Adds `disabled` and `className`.</td>
+    </tr>
+    <tr>
+      <td>`Segmented`</td>
+      <td>`Segmented`</td>
+      <td>No `trackId`: tracking belongs to the app.</td>
+    </tr>
+    <tr>
+      <td>`Chip`, `ToggleChip`</td>
+      <td>`Chip`, `ToggleChip`</td>
+      <td>No `genre`: text in `children`, the emoji in `icon`, colours in `colors`. The `genre` variant is now `default`.</td>
+    </tr>
+    <tr>
+      <td>`Tooltip`, `Card`, `Highlight`, `matchRanges`</td>
+      <td>The same</td>
+      <td>Unchanged; `Card` gained variants and parts.</td>
+    </tr>
+    <tr>
+      <td>`Skeleton`</td>
+      <td>`Skeleton`</td>
+      <td>No `rounded`: corners go in `className`.</td>
+    </tr>
+    <tr>
+      <td>`BottomSheet`, `useModalTransition`</td>
+      <td>The same</td>
+      <td>Adds `className`.</td>
+    </tr>
+    <tr>
+      <td>`ToggleGroup`</td>
+      <td>`ToggleGroup`</td>
+      <td>Colours from the tokens. No `alternate`: for two values use `Switch` or `Segmented`.</td>
+    </tr>
+    <tr>
+      <td>`CalendarPicker`</td>
+      <td>`CalendarPicker`</td>
+      <td>
+        English by default: `locale`, `weekStartsOn`, `previousMonthLabel` and `nextMonthLabel` set the language. Own SVG icons, no
+        Phosphor.
+      </td>
+    </tr>
+    <tr>
+      <td>`DatePickerPopup`, `DateField`, `RangeFields`</td>
+      <td>The same</td>
+      <td>`fromLabel` and `toLabel` ("From", "To"); date helpers in `lib/dates.ts`.</td>
+    </tr>
+    <tr>
+      <td>`Loading`, `SpellingProgress`</td>
+      <td>`Spinner`, `ProgressBar`</td>
+      <td>
+        Generic: `Spinner` with `size`, `color` and `label`; `ProgressBar` with `value`, `max` and `valueText`, indeterminate without
+        `value`.
+      </td>
+    </tr>
+    <tr>
+      <td>`Header`</td>
+      <td>`AppBar`, `AppBarTitle`</td>
+      <td>The content goes in `children`.</td>
+    </tr>
+    <tr>
+      <td>`BottomNav`, `Sidebar`</td>
+      <td>`BottomNavigation`, `SideNav`</td>
+      <td>
+        Router-independent: `items` (`href`, `label`, `icon`, `active`) and `renderLink` for the app's `Link`. The Lab's amber style is a
+        `className` on the item.
+      </td>
+    </tr>
+    <tr>
+      <td>`WeekShotButton`</td>
+      <td>`SpeedDial`</td>
+      <td>The cascade of actions, the hint bubble and the ✕ icon are props.</td>
+    </tr>
+    <tr>
+      <td>`CalendarBar` (Lab)</td>
+      <td>`FabBar`</td>
+      <td>The bar that collapses into a FAB with a counter.</td>
+    </tr>
+    <tr>
+      <td>`VenueInput` (Lab)</td>
+      <td>`Autocomplete`</td>
+      <td>Generalised, with the same `matchRanges` filter.</td>
+    </tr>
+    <tr>
+      <td>The `h-11 rounded-lg border` fields</td>
+      <td>`TextField`, `Select`, `Autocomplete`</td>
+      <td>2px border, label and helper text built in.</td>
+    </tr>
+    <tr>
+      <td>`genreColors`, `socialIcons`</td>
+      <td>—</td>
+      <td>Stay in the app: they depend on its data.</td>
+    </tr>
+  </tbody>
+</table>
+
+All texts are in English by default; pass the Portuguese texts through the props listed in [Localization](?path=/docs/how-to-guides-localization--docs).
