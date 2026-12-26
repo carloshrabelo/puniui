@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TimelineStories from './timeline.stories'
 
-<Meta title="Components/Lab/Timeline" tags={['todo']} />
+<Meta of={TimelineStories} />
 
-<PageHeader title="Timeline" status="todo" />
+<PageHeader title="Timeline" status="beta" description="Events in order along a vertical line, such as the programme of an evening." />
+
+<Canvas of={TimelineStories.Basic} />
+
+<Controls of={TimelineStories.Basic} />
+
+## Opposite content
+
+`opposite` puts text on the other side of the line, such as the time.
+
+<Canvas of={TimelineStories.Opposite} />
+
+## Position
+
+`position` puts the content right of the line (default), left of it, or alternating sides.
+
+<Canvas of={TimelineStories.Alternate} />
+
+## Dots and icons
+
+Each item's dot takes a `color` and a `variant` (`filled` or `outlined`). With `icon`, the dot grows to hold it.
+
+<Canvas of={TimelineStories.Dots} />
+
+## Accessibility
+
+The timeline is an ordered list (`<ol>`), so screen readers announce how many events there are and which one they are on. Dots and the line are decorative; put what matters in the content.
+
+## API
+
+<ArgTypes of={TimelineStories} />
