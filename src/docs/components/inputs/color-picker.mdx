@@ -1,0 +1,51 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as ColorPickerStories from './color-picker.stories'
+
+<Meta of={ColorPickerStories} />
+
+<PageHeader
+  title="Color Picker"
+  status="beta"
+  description="A colour in a field that opens a picker: saturation and brightness, hue, opacity, hex and RGB, and presets. Not part of MUI (Ant Design has ColorPicker)."
+/>
+
+<Canvas of={ColorPickerStories.Basic} />
+
+<Controls of={ColorPickerStories.Basic} />
+
+## Usage
+
+`ColorPicker` shows the colour and its hex in a field; a click opens the picker in a popover, and Esc or a click outside closes it. The value is a hex string, `#rrggbb`, and every change calls `onChange` with the new one. `presets` adds swatches under the picker, for the colours of your theme or brand.
+
+## Panel
+
+`ColorPanel` is the picker on its own, to place in a card, a sidebar or your own popover.
+
+<Canvas of={ColorPickerStories.Panel} />
+
+## Opacity
+
+`alpha` adds an opacity slider over a checkerboard, and the value becomes `#rrggbbaa` while the colour is not opaque.
+
+<Canvas of={ColorPickerStories.Alpha} />
+
+## States
+
+`showText={false}` shows only the swatch (the hex stays for screen readers). `size`, `disabled`, `error` and `helperText` work like on the other fields, and `name` sends the value with a form.
+
+<Canvas of={ColorPickerStories.States} />
+
+## Typing a colour
+
+The **HEX** field takes `#rgb`, `#rrggbb` (and `#rrggbbaa` with `alpha`), with or without `#`, and applies it on Enter or when it loses focus. **R**, **G** and **B** take numbers from 0 to 255.
+
+## Keyboard
+
+- The saturation and brightness area is a slider: ← and → change the saturation, ↑ and ↓ the brightness, with Shift in steps of 10. Screen readers read both, e.g. "Saturation 70%, brightness 85%".
+- Hue and opacity are native range inputs.
+- Presets are toggle buttons named by their hex, with the current one pressed.
+
+## API
+
+<ArgTypes of={ColorPickerStories} />
