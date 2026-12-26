@@ -1,13 +1,15 @@
-import { CopyIcon, DotsThreeVerticalIcon, PencilSimpleIcon, ShareNetworkIcon, TrashIcon } from '@phosphor-icons/react'
+import { CopyIcon, DotsThreeVerticalIcon, FloppyDiskIcon, PencilSimpleIcon, ShareNetworkIcon, TrashIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Menu, type MenuAction } from '../../../components/ui/menu'
+import { SplitButton } from '../../../components/ui/split-button'
 
 const icon = 'size-5'
 
 const meta = {
   title: 'Components/Navigation/Menu',
   component: Menu,
+  subcomponents: { SplitButton },
   tags: ['beta'],
   args: { label: 'Actions', items: [], variant: 'secondary', align: 'start' },
   argTypes: {
@@ -62,6 +64,38 @@ export const Checkable: Story = {
             { label: 'Organizer', checked: shown.organizer, onSelect: () => toggle('organizer') },
           ]}
         />
+      </div>
+    )
+  },
+}
+
+export const Split: Story = {
+  name: 'Split button',
+  render: function Render() {
+    const [last, setLast] = useState('nothing yet')
+    return (
+      <div className="flex min-h-56 flex-col items-start gap-3">
+        <div className="flex flex-wrap gap-4">
+          <SplitButton
+            label="Publish"
+            onClick={() => setLast('Publish')}
+            items={[
+              { label: 'Schedule', onSelect: () => setLast('Schedule') },
+              { label: 'Save as draft', onSelect: () => setLast('Save as draft') },
+            ]}
+          />
+          <SplitButton
+            label="Save"
+            variant="secondary"
+            size="small"
+            icon={<FloppyDiskIcon weight="bold" className="size-4" />}
+            onClick={() => setLast('Save')}
+            items={[{ label: 'Save a copy', onSelect: () => setLast('Save a copy') }]}
+          />
+        </div>
+        <p className="m-0 text-sm text-muted-foreground">
+          Picked: <strong className="text-foreground">{last}</strong>
+        </p>
       </div>
     )
   },

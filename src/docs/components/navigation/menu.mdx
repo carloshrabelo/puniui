@@ -26,6 +26,12 @@ An item with `checked` turns into a check item, with a check while on.
 
 <Canvas of={MenuStories.Checkable} />
 
+## Split button
+
+`SplitButton` is a main action with an arrow beside it that opens related actions, e.g. "Publish" with "Schedule". The two parts are separate buttons in one group: the arrow is named "More options" (`menuLabel`) and opens the menu like Menu does.
+
+<Canvas of={MenuStories.Split} />
+
 ## Keyboard
 
 Enter, Space or ↓ open the menu on the first item, ↑ on the last. Inside it, ↑ and ↓ move (wrapping), Home and End jump to the ends, typing a letter jumps to the next item that starts with it, Enter or Space pick, and Esc closes. A click outside closes it too.
