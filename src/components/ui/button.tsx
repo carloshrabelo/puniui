@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import { type AnchorHTMLAttributes, type ButtonHTMLAttributes, createContext, type ReactNode, useContext } from 'react'
+import { type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ComponentProps, createContext, type ReactNode, useContext } from 'react'
 import { cn } from '../../lib/utils'
 import { Spinner } from './spinner'
 
@@ -160,7 +160,7 @@ export function Button(props: ButtonProps) {
   )
 }
 
-export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'color'> &
+export type IconButtonProps = Omit<ComponentProps<'button'>, 'children' | 'color'> &
   VariantProps<typeof iconButtonVariants> & {
     /** Accessible name and native tooltip: the button only shows the icon. */
     label: string
