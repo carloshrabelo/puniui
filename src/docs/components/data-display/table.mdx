@@ -1,6 +1,41 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TableStories from './table.stories'
 
-<Meta title="Components/Data display/Table" tags={['todo']} />
+<Meta of={TableStories} />
 
-<PageHeader title="Table" status="todo" />
+<PageHeader title="Table" status="beta" description="Rows and columns of data, in a card frame." />
+
+<Canvas of={TableStories.Basic} />
+
+<Controls of={TableStories.Basic} />
+
+## Structure
+
+`Table` is the frame and the `<table>`; write the rows with the native `thead`, `tbody` and `tr`, and the cells with `TableHeadCell` and `TableCell`. `numeric` right-aligns numbers with digits of the same width. The first cell of a row can be a header too (`scope="row"`). On narrow screens, the frame scrolls sideways.
+
+## Small and striped
+
+`size="small"` for dense data; `striped` shades every other row. `caption` names the table for screen readers, and `showCaption` shows it above.
+
+<Canvas of={TableStories.Dense} />
+
+## Sorting
+
+With `onSort`, a header becomes a button, and `sortDirection` shows the direction and tells screen readers (`aria-sort`). The sorting itself is yours.
+
+<Canvas of={TableStories.Sorting} />
+
+## Sticky header
+
+With `stickyHeader` and a height on the frame (`containerClassName`), the header stays visible while the rows scroll.
+
+<Canvas of={TableStories.Sticky} />
+
+## When to use it
+
+For a few fields per item, or on phones, a [List](?path=/docs/components-data-display-list--docs) or [Cards](?path=/docs/components-surfaces-card--docs) read better. A table is for comparing values across rows.
+
+## API
+
+<ArgTypes of={TableStories} />
