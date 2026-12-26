@@ -1,0 +1,73 @@
+import { MapPinIcon } from '@phosphor-icons/react'
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { Select, type SelectProps } from '../../../components/ui/select'
+
+const cities = [
+  { value: 'lisbon', label: 'Lisbon' },
+  { value: 'porto', label: 'Porto' },
+  { value: 'coimbra', label: 'Coimbra' },
+  { value: 'faro', label: 'Faro' },
+  { value: 'braga', label: 'Braga (soon)', disabled: true },
+]
+
+function City(props: Partial<SelectProps<string>>) {
+  const [value, setValue] = useState(props.value ?? '')
+  return <Select label="City" options={cities} placeholder="Choose a city" {...props} value={value} onChange={setValue} />
+}
+
+const meta = {
+  title: 'Components/Inputs/Select',
+  component: Select,
+  tags: ['beta'],
+  args: {
+    label: 'City',
+    options: cities,
+    value: '',
+    onChange: () => {},
+    placeholder: 'Choose a city',
+    size: 'medium',
+    error: false,
+    disabled: false,
+  },
+  argTypes: { size: { control: 'inline-radio', options: ['small', 'medium'] } },
+  render: ({ label, placeholder, size, error, disabled, helperText, required }) => (
+    <City
+      label={label}
+      placeholder={placeholder}
+      size={size}
+      error={error}
+      disabled={disabled}
+      helperText={helperText}
+      required={required}
+    />
+  ),
+} satisfies Meta<typeof Select<string>>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Basic: Story = {}
+
+export const WithAdornment: Story = {
+  render: () => <City value="lisbon" startAdornment={<MapPinIcon weight="duotone" className="size-5 text-primary-ink" />} />,
+}
+
+export const HelperAndError: Story = {
+  name: 'Helper text and errors',
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <City helperText="Events near you come first." value="porto" />
+      <City required error helperText="Choose a city." />
+    </div>
+  ),
+}
+
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <City label="Small" size="small" value="faro" />
+      <City label="Medium" value="faro" />
+    </div>
+  ),
+}

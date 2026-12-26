@@ -1,6 +1,35 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as SelectStories from './select.stories'
 
-<Meta title="Components/Inputs/Select" tags={['todo']} />
+<Meta of={SelectStories} />
 
-<PageHeader title="Select" status="todo" />
+<PageHeader title="Select" status="beta" description="One choice from a list that opens on demand." />
+
+<Canvas of={SelectStories.Basic} />
+
+<Controls of={SelectStories.Basic} />
+
+## Native on purpose
+
+It is a native `<select>` in the [Text Field](?path=/docs/components-inputs-text-field--docs) box. Phones open their own picker, typing a letter jumps to an option, and screen readers know it well. `placeholder` is shown while `value` is `''` and cannot be chosen back. Options can be `disabled`.
+
+## Adornment
+
+<Canvas of={SelectStories.WithAdornment} />
+
+## Helper text and errors
+
+<Canvas of={SelectStories.HelperAndError} />
+
+## Sizes
+
+<Canvas of={SelectStories.Sizes} />
+
+## When to use it
+
+For a long list where people know what they are looking for, an [Autocomplete](?path=/docs/components-inputs-autocomplete--docs) lets them type. For two to five options, a [Radio Group](?path=/docs/components-inputs-radio-group--docs) shows them all.
+
+## API
+
+<ArgTypes of={SelectStories} />
