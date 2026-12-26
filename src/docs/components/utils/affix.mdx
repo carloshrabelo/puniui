@@ -1,0 +1,33 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as AffixStories from './affix.stories'
+
+<Meta of={AffixStories} />
+
+<PageHeader title="Affix" status="beta" description="Keeps an element in view while the page scrolls." />
+
+<Canvas of={AffixStories.Basic} />
+
+<Controls of={AffixStories.Basic} />
+
+## Usage
+
+Wrap a toolbar, a summary or a table of contents in `Affix`: once the page scrolls past it, it stays `offsetTop` pixels from the top. It uses CSS `position: sticky`, so it sticks within its parent: put it in a parent as tall as the area it should stay in. While it sticks it has `data-affixed`, for styling such as `data-affixed:shadow-md`, and `onChange` tells you.
+
+For a header that always stays at the top, `sticky top-0` alone is enough; Affix adds the state and the bottom variant.
+
+## Bottom
+
+`offsetBottom` sticks it to the bottom instead, e.g. a "Buy tickets" button that stays reachable until its place in the page scrolls into view.
+
+<Canvas of={AffixStories.Bottom} />
+
+## Clipped by an ancestor
+
+Sticky stops working when an element between the Affix and the one that scrolls clips its content (`overflow: hidden`, often added for rounded corners). Then pass the scrolling element as `target`: the Affix follows its scrolling with JavaScript, fixed in place, with a placeholder so the content does not jump, and lets go when its parent scrolls past.
+
+<Canvas of={AffixStories.OtherTarget} />
+
+## API
+
+<ArgTypes of={AffixStories} />
