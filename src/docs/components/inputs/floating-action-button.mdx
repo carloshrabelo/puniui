@@ -40,6 +40,18 @@ With `variant="extended"`, the label shows next to the icon. A round button uses
 
 To offer a few related actions from one button, use a [Speed Dial](?path=/docs/components-navigation-speed-dial--docs): it opens a column of smaller floating buttons, each with its label.
 
+## Groups
+
+`FabGroup` keeps a few floating buttons together, e.g. the zoom over a map. `stacked` (default) spaces them out; `joined` puts them in one pill, with a line between them (give those Fabs `color="default"`). It is a `group` named by `label`.
+
+<Canvas of={FabStories.Group} />
+
+## Back to top
+
+`ScrollTopFab` pops in once the page has scrolled past `visibilityHeight` (400px), and scrolls back to the top, smoothly unless the user asked for less motion. It watches the page, or the element in `target`. Place it like any Fab.
+
+<Canvas of={FabStories.BackToTop} />
+
 ## Position
 
 `Fab` does not place itself: give it `fixed` or `absolute` classes. On phones, keep it above the [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs). Use one per screen, for its main action.

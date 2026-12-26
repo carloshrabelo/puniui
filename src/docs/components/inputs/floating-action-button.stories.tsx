@@ -1,10 +1,12 @@
-import { CalendarPlusIcon, FunnelIcon, NavigationArrowIcon, PlusIcon } from '@phosphor-icons/react'
+import { CalendarPlusIcon, CrosshairIcon, FunnelIcon, MinusIcon, NavigationArrowIcon, PlusIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Fab } from '../../../components/ui/fab'
+import { useRef } from 'react'
+import { Fab, FabGroup, ScrollTopFab } from '../../../components/ui/fab'
 
 const meta = {
   title: 'Components/Inputs/Floating Action Button',
   component: Fab,
+  subcomponents: { FabGroup, ScrollTopFab },
   tags: ['beta'],
   args: {
     label: 'Create event',
@@ -75,4 +77,43 @@ export const Badge: Story = {
       <Fab label="Filters (12 on)" badge={12} color="default" icon={<FunnelIcon weight="bold" className="size-6" />} />
     </div>
   ),
+}
+
+export const Group: Story = {
+  render: () => (
+    <div className="flex items-start gap-10">
+      <FabGroup label="Map">
+        <Fab label="Zoom in" color="default" size="small" icon={<PlusIcon weight="bold" className="size-5" />} />
+        <Fab label="Zoom out" color="default" size="small" icon={<MinusIcon weight="bold" className="size-5" />} />
+        <Fab label="Center on me" size="small" icon={<CrosshairIcon weight="bold" className="size-5" />} />
+      </FabGroup>
+      <FabGroup label="Zoom" variant="joined">
+        <Fab label="Zoom in" color="default" size="small" icon={<PlusIcon weight="bold" className="size-5" />} />
+        <Fab label="Zoom out" color="default" size="small" icon={<MinusIcon weight="bold" className="size-5" />} />
+      </FabGroup>
+      <FabGroup label="Zoom" variant="joined" orientation="horizontal">
+        <Fab label="Zoom out" color="default" size="small" icon={<MinusIcon weight="bold" className="size-5" />} />
+        <Fab label="Zoom in" color="default" size="small" icon={<PlusIcon weight="bold" className="size-5" />} />
+      </FabGroup>
+    </div>
+  ),
+}
+
+export const BackToTop: Story = {
+  name: 'Back to top',
+  render: function Render() {
+    const scroller = useRef<HTMLDivElement>(null)
+    return (
+      <div className="relative">
+        <div ref={scroller} className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card p-4">
+          {Array.from({ length: 30 }, (_, index) => (
+            <p key={index} className="m-0 py-2 text-sm">
+              Event {index + 1}: social dance at 22:00
+            </p>
+          ))}
+        </div>
+        <ScrollTopFab target={scroller} visibilityHeight={150} className="absolute right-4 bottom-4" />
+      </div>
+    )
+  },
 }
