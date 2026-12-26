@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as MenuStories from './menu.stories'
 
-<Meta title="Components/Navigation/Menu" tags={['todo']} />
+<Meta of={MenuStories} />
 
-<PageHeader title="Menu" status="todo" />
+<PageHeader title="Menu" status="beta" description="A button that opens a list of actions." />
+
+<Canvas of={MenuStories.Basic} />
+
+<Controls of={MenuStories.Basic} />
+
+## Items
+
+Each item has a `label` and an `onSelect`, and optionally an `icon`, a `shortcut` hint, `disabled` or `danger` (red, for destructive actions). `{ type: 'divider' }` separates groups. Picking an item closes the menu and puts the focus back on the button.
+
+## Icon button
+
+With `iconOnly`, the button shows only the icon, and `label` becomes its accessible name and tooltip. `align="end"` lines the menu up with the right edge of the button, for buttons at the end of a row.
+
+<Canvas of={MenuStories.IconOnly} />
+
+## Check items
+
+An item with `checked` turns into a check item, with a check while on.
+
+<Canvas of={MenuStories.Checkable} />
+
+## Keyboard
+
+Enter, Space or ↓ open the menu on the first item, ↑ on the last. Inside it, ↑ and ↓ move (wrapping), Home and End jump to the ends, typing a letter jumps to the next item that starts with it, Enter or Space pick, and Esc closes. A click outside closes it too.
+
+The menu is for actions. To choose a value, use a [Select](?path=/docs/components-inputs-select--docs); its list is the same `MenuList`. A row of menus is a [Menubar](?path=/docs/components-navigation-menubar--docs).
+
+## API
+
+<ArgTypes of={MenuStories} />
