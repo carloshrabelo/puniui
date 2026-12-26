@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TypographyStories from './typography.stories'
 
-<Meta title="Components/Data display/Typography" tags={['todo']} />
+<Meta of={TypographyStories} />
 
-<PageHeader title="Typography" status="todo" />
+<PageHeader title="Typography" status="beta" description="Text in one of the theme's styles: Fredoka for headings, Nunito for the rest." />
+
+<Canvas of={TypographyStories.Basic} />
+
+<Controls of={TypographyStories.Basic} />
+
+## Variants
+
+The same scale as MUI: six headings in Fredoka, and subtitles, body text, captions and overlines in Nunito.
+
+<Canvas of={TypographyStories.Scale} />
+
+## Colours
+
+`color` uses the theme's text colours, all readable on the background (the `-ink` tokens for the status colours).
+
+<Canvas of={TypographyStories.Colors} />
+
+## Look and element
+
+Each variant renders a fitting element (`h1`–`h6`, `p`, `span`). When the look and the outline of the page differ, keep the outline with `as`: a section heading stays an `h2` even if it looks like `h4`. `gutterBottom` adds a margin under the text and `noWrap` cuts it with an ellipsis.
+
+<Canvas of={TypographyStories.Semantics} />
+
+## Without the component
+
+The classes are exported as `typographyVariants({ variant })`, for elements that are not text components, e.g. a button that should look like a subtitle.
+
+## API
+
+<ArgTypes of={TypographyStories} />
