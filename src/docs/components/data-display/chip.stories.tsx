@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Chip, ToggleChip } from '../../../components/ui/chip'
+import { Chip, TagInput, ToggleChip } from '../../../components/ui/chip'
 
 const meta = {
   title: 'Components/Data display/Chip',
   component: Chip,
+  subcomponents: { ToggleChip, TagInput },
   tags: ['beta'],
   args: { children: 'Salsa', colors: 'bg-red-700 text-white' },
 } satisfies Meta<typeof Chip>
@@ -61,3 +62,55 @@ function Filters() {
 }
 
 export const Toggle: Story = { render: () => <Filters /> }
+
+function ClosableChips() {
+  const [styles, setStyles] = useState(['Salsa', 'Bachata', 'Kizomba', 'Zouk'])
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap gap-2">
+        {styles.map((style) => (
+          <Chip key={style} colors="bg-primary text-primary-foreground" onClose={() => setStyles(styles.filter((s) => s !== style))}>
+            {style}
+          </Chip>
+        ))}
+        {styles.length === 0 && <p className="m-0 text-sm text-muted-foreground">No filters.</p>}
+      </div>
+      <button
+        type="button"
+        className="w-max cursor-pointer text-sm font-bold text-primary-ink underline"
+        onClick={() => setStyles(['Salsa', 'Bachata', 'Kizomba', 'Zouk'])}
+      >
+        Reset
+      </button>
+    </div>
+  )
+}
+
+export const Closable: Story = { render: () => <ClosableChips /> }
+
+function Tags({ email = false }: { email?: boolean }) {
+  const [value, setValue] = useState<string[]>(email ? ['ana@example.com'] : ['beginners', 'outdoor'])
+  return email ? (
+    <TagInput
+      label="Invite"
+      placeholder="Type emails, comma between them"
+      value={value}
+      onChange={setValue}
+      validate={(tag) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(tag)}
+      max={5}
+      helperText="Up to 5 emails; anything else is refused."
+    />
+  ) : (
+    <TagInput label="Tags" placeholder="Add a tag" value={value} onChange={setValue} helperText="Enter or comma adds a tag." />
+  )
+}
+
+export const Editable: Story = {
+  name: 'Editable tags',
+  render: () => (
+    <div className="flex flex-wrap items-start gap-6">
+      <Tags />
+      <Tags email />
+    </div>
+  ),
+}

@@ -1,6 +1,8 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import { type ButtonHTMLAttributes, type ClipboardEvent, type KeyboardEvent, type ReactNode, useState } from 'react'
 import { cn } from '../../lib/utils'
 import { focusRing } from './button'
+import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
+import { XIcon } from './icons'
 
 const base = 'inline-flex shrink-0 items-center px-3 text-xs whitespace-nowrap'
 
@@ -35,13 +37,54 @@ function ChipContent({ icon, children }: Pick<ChipContentProps, 'icon' | 'childr
   )
 }
 
-export type ChipProps = ChipContentProps & { className?: string }
+export type ChipProps = ChipContentProps & {
+  /** Shows an ✕ that calls it: a closable tag. */
+  onClose?: () => void
+  /** Accessible name of the ✕. Default: "Remove" and the chip's text. */
+  closeLabel?: string
+  /**
+   * The ✕ is a Tab stop (default). Fields with tags turn it off: there the focus stays in the input, and Backspace
+   * removes the last tag.
+   */
+  closeFocusable?: boolean
+  /** `small`: 24px, for chips inside a field. */
+  size?: 'small' | 'medium'
+  className?: string
+}
 
-/** Read-only chip, 28px tall. */
-export function Chip({ icon, children, colors, className }: ChipProps) {
+/** Read-only chip, 28px tall (24px small). With `onClose`, a closable tag with an ✕. */
+export function Chip({ icon, children, colors, onClose, closeLabel, closeFocusable = true, size = 'medium', className }: ChipProps) {
+  const name = closeLabel ?? `Remove ${typeof children === 'string' || typeof children === 'number' ? children : ''}`.trim()
   return (
-    <span className={cn(base, 'h-7 rounded-xl font-bold', colors ? depth : depthNeutral, colors ?? neutralColors, className)}>
+    <span
+      className={cn(
+        base,
+        'rounded-xl font-bold',
+        size === 'small' ? 'h-6 px-2' : 'h-7',
+        colors ? depth : depthNeutral,
+        colors ?? neutralColors,
+        onClose && (size === 'small' ? 'pr-0.5' : 'pr-1'),
+        className,
+      )}
+    >
       <ChipContent icon={icon}>{children}</ChipContent>
+      {onClose && (
+        <button
+          type="button"
+          aria-label={name}
+          title={name}
+          tabIndex={closeFocusable ? undefined : -1}
+          // Inside a field, a click on the ✕ leaves the focus in the input.
+          onMouseDown={(event) => !closeFocusable && event.preventDefault()}
+          onClick={(event) => {
+            event.stopPropagation()
+            onClose()
+          }}
+          className="ml-1 inline-flex size-5 cursor-pointer items-center justify-center rounded-full opacity-70 transition hover:bg-black/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+        >
+          <XIcon className="size-3" />
+        </button>
+      )}
     </span>
   )
 }
@@ -77,5 +120,152 @@ export function ToggleChip({ icon, children, colors, pressed, variant = 'default
     >
       <ChipContent icon={icon}>{children}</ChipContent>
     </button>
+  )
+}
+
+export type TagInputProps = FieldOwnProps & {
+  value: readonly string[]
+  onChange: (value: string[]) => void
+  placeholder?: string
+  /** Keys that turn the text into a tag, besides Enter. Pasted text is split on them too. */
+  separators?: readonly string[]
+  /** Return false to refuse a tag (e.g. not an email). */
+  validate?: (tag: string) => boolean
+  /** The same tag twice. */
+  allowDuplicates?: boolean
+  /** At most this many tags; the input hides when it is reached. */
+  max?: number
+  /** Background and text classes of the tags. */
+  colors?: string
+  size?: 'small' | 'medium'
+  disabled?: boolean
+  name?: string
+  id?: string
+  className?: string
+}
+
+/**
+ * An editable list of tags in a field: type and press Enter (or a separator such as a comma) to add one, Backspace in
+ * the empty input removes the last, and each tag has an ✕. Text left in the input becomes a tag when the field loses
+ * the focus.
+ */
+export function TagInput({
+  label,
+  hideLabel,
+  helperText,
+  error = false,
+  required,
+  fullWidth,
+  value,
+  onChange,
+  placeholder,
+  separators = [','],
+  validate,
+  allowDuplicates = false,
+  max,
+  colors,
+  size = 'medium',
+  disabled,
+  name,
+  id,
+  className,
+}: TagInputProps) {
+  const [text, setText] = useState('')
+  const full = max !== undefined && value.length >= max
+
+  const add = (raw: readonly string[]) => {
+    const next = [...value]
+    for (const piece of raw) {
+      const tag = piece.trim()
+      if (!tag || (max !== undefined && next.length >= max)) continue
+      if (!allowDuplicates && next.includes(tag)) continue
+      if (validate && !validate(tag)) continue
+      next.push(tag)
+    }
+    if (next.length !== value.length) onChange(next)
+  }
+  const split = (raw: string) => {
+    let pieces = [raw]
+    for (const separator of separators) pieces = pieces.flatMap((piece) => piece.split(separator))
+    return pieces
+  }
+  const commit = () => {
+    if (!text.trim()) return
+    add([text])
+    setText('')
+  }
+
+  const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.nativeEvent.isComposing) return
+    if (event.key === 'Enter' || separators.includes(event.key)) {
+      if (event.key === 'Enter' && !text.trim()) return
+      event.preventDefault()
+      commit()
+    } else if (event.key === 'Backspace' && text === '' && value.length > 0) {
+      event.preventDefault()
+      onChange(value.slice(0, -1))
+    }
+  }
+  const onPaste = (event: ClipboardEvent<HTMLInputElement>) => {
+    const pasted = event.clipboardData.getData('text')
+    const pieces = split(pasted)
+    if (pieces.length < 2) return
+    event.preventDefault()
+    add(pieces)
+  }
+
+  return (
+    <Field
+      id={id}
+      label={label}
+      hideLabel={hideLabel}
+      helperText={helperText}
+      error={error}
+      required={required}
+      fullWidth={fullWidth}
+      className={className}
+    >
+      {({ id: inputId, describedBy }) => (
+        <div
+          className={cn(inputBoxVariants({ size, error }), 'flex-wrap gap-1.5 py-1', disabled && 'cursor-not-allowed opacity-60')}
+          onMouseDown={(event) => {
+            // A click on the box (not on a tag) puts the focus in the input.
+            if (event.target === event.currentTarget) {
+              event.preventDefault()
+              document.getElementById(inputId)?.focus()
+            }
+          }}
+        >
+          <ul className="contents m-0 list-none p-0">
+            {value.map((tag, index) => (
+              <li key={`${tag}-${index}`} className="contents">
+                <Chip size="small" colors={colors} onClose={disabled ? undefined : () => onChange(value.filter((_, at) => at !== index))}>
+                  {tag}
+                </Chip>
+              </li>
+            ))}
+          </ul>
+          {!full && (
+            <input
+              id={inputId}
+              type="text"
+              aria-describedby={describedBy}
+              aria-invalid={error || undefined}
+              enterKeyHint="enter"
+              autoComplete="off"
+              disabled={disabled}
+              placeholder={value.length === 0 ? placeholder : undefined}
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              onKeyDown={onKeyDown}
+              onPaste={onPaste}
+              onBlur={commit}
+              className={cn(bareInput, 'min-w-24 py-1.5')}
+            />
+          )}
+          {name !== undefined && value.map((tag, index) => <input key={`${tag}-${index}`} type="hidden" name={name} value={tag} />)}
+        </div>
+      )}
+    </Field>
   )
 }
