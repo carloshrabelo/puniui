@@ -1,6 +1,32 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as NoSsrStories from './no-ssr.stories'
 
-<Meta title="Components/Utils/No SSR" tags={['todo']} />
+<Meta of={NoSsrStories} />
 
-<PageHeader title="No SSR" status="todo" />
+<PageHeader title="No SSR" status="beta" description="Renders its children only in the browser." />
+
+<Canvas of={NoSsrStories.Basic} />
+
+## Usage
+
+`NoSsr` renders `fallback` (nothing by default) on the server and in the first render in the browser, then its children. Use it for content that cannot match between the two, such as the local time, `window` sizes or values from `localStorage`, so React does not warn about hydration.
+
+<Source
+  language="tsx"
+  code={`<NoSsr fallback={<Skeleton className="h-4 w-20" />}>
+  <LocalTime />
+</NoSsr>`}
+/>
+
+## Defer
+
+With `defer`, it waits one more frame after mounting, so heavy children do not hold back the first paint.
+
+## When not to use it
+
+In an app rendered only in the browser, like the Storybook preview, the children simply appear after the first render. Prefer rendering the same content on both sides when you can: `NoSsr` adds a step where the fallback shows.
+
+## API
+
+<ArgTypes of={NoSsrStories} />
