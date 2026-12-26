@@ -1,6 +1,35 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as BaselineStories from './css-baseline.stories'
 
-<Meta title="Components/Utils/CSS Baseline" tags={['todo']} />
+<Meta of={BaselineStories} />
 
-<PageHeader title="CSS Baseline" status="todo" />
+<PageHeader title="CSS Baseline" status="beta" description="The few page-wide styles that come with the theme." />
+
+<Canvas of={BaselineStories.Sample} />
+
+## What it does
+
+There is no `CssBaseline` component: Tailwind's Preflight resets the browser styles, and the `@layer base` block of `src/styles/theme.css` adds the theme on top. Importing the theme is enough.
+
+- Every element's border colour is the `border` token, so `border-2` alone draws a theme border.
+- `body` has the `background` and `foreground` colours, Nunito at semibold, and font smoothing.
+- `h1`, `h2` and `h3` use the rounded display font, Fredoka. Sizes and weights still come from classes.
+- With `prefers-reduced-motion: reduce`, every animation and transition finishes at once.
+- Dark mode comes from the `dark` class on an ancestor, which switches the colour tokens.
+
+<Source
+  language="css"
+  code={`@import 'tailwindcss';
+@import './styles/theme.css'; /* the PuniUI theme */`}
+/>
+
+## What it leaves alone
+
+Links, lists and form controls keep Preflight's plain look, so they take their style from components or classes. Fonts are not loaded by the theme: import Nunito and Fredoka, for example from Fontsource, as the Storybook preview does.
+
+## Reduced motion
+
+Components that animate also say so with `motion-safe:` and `motion-reduce:` classes, but the baseline is the safety net for anything that does not.
+
+See [Transitions](?path=/docs/components-utils-transitions--docs) for components that animate in and out.
