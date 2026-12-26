@@ -1,6 +1,45 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TransitionsStories from './transitions.stories'
 
-<Meta title="Components/Utils/Transitions" tags={['todo']} />
+<Meta of={TransitionsStories} />
 
-<PageHeader title="Transitions" status="todo" />
+<PageHeader title="Transitions" status="beta" description="Show and hide content with a short animation." />
+
+Each transition wraps its children in a `div` and animates it when `in` changes. They share their props: `timeout` (200ms by default), `appear` (animate on mount too, on by default), `unmountOnExit` and `onExited`.
+
+## Fade
+
+<Canvas of={TransitionsStories.FadeStory} />
+
+## Grow
+
+Fades in while growing from three quarters of its size. `origin` sets the point it grows from, e.g. the corner of the button that opened it.
+
+<Canvas of={TransitionsStories.GrowStory} />
+
+## Slide
+
+Moves in by its own size; `direction` is where it moves to, so `up` comes from below. In a parent with `overflow-hidden`, it slides in from that edge.
+
+<Canvas of={TransitionsStories.SlideStory} />
+
+## Collapse
+
+Opens vertically and pushes the content under it, to the height of its children, without measuring them.
+
+<Canvas of={TransitionsStories.CollapseStory} />
+
+## Unmount on exit
+
+Hidden content stays in the page, invisible and unreachable (`inert`), so it keeps its state. With `unmountOnExit`, it is removed once the exit ends. `onExited` is called then.
+
+<Canvas of={TransitionsStories.UnmountOnExit} />
+
+## Reduced motion
+
+With `prefers-reduced-motion: reduce`, content shows and hides at once, and `onExited` is called right away.
+
+## API
+
+<ArgTypes of={TransitionsStories} />
