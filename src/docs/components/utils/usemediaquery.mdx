@@ -1,6 +1,33 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as MediaQueryStories from './usemediaquery.stories'
 
-<Meta title="Components/Utils/useMediaQuery" tags={['todo']} />
+<Meta of={MediaQueryStories} />
 
-<PageHeader title="useMediaQuery" status="todo" />
+<PageHeader title="useMediaQuery" status="beta" description="Whether a CSS media query matches, updated as it changes." />
+
+Resize the window, or change the colour scheme or motion setting of your system, to see the results change. Type another query in the control below.
+
+<Canvas of={MediaQueryStories.Live} />
+
+<Controls of={MediaQueryStories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={`import { useMediaQuery, XL_QUERY } from './hooks/use-media-query'
+
+const wide = useMediaQuery(XL_QUERY)
+return wide ? <Popover /> : <BottomSheet />`}
+/>
+
+`useMediaQuery(query)` returns `true` while the query matches and re-renders the component when that changes. It is built on `useSyncExternalStore`, so every component reading the same query agrees. `XL_QUERY` is Tailwind's `xl` breakpoint (1280px), where PuniUI switches from bottom sheets to popovers, as the [Date Picker](?path=/docs/components-inputs-date-picker--docs) does.
+
+## Prefer CSS when you can
+
+For layout and looks, Tailwind's `md:`, `xl:`, `dark:` and `motion-reduce:` variants need no JavaScript and no re-render. Use the hook when the component tree itself changes, such as a popover on desktop and a bottom sheet on phones.
+
+## In the browser only
+
+It reads `window.matchMedia`, so it needs a browser. For a page rendered on the server, wrap the parts that depend on it in [No SSR](?path=/docs/components-utils-no-ssr--docs).
