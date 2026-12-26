@@ -1,6 +1,45 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TabsStories from './tabs.stories'
 
-<Meta title="Components/Navigation/Tabs" tags={['todo']} />
+<Meta of={TabsStories} />
 
-<PageHeader title="Tabs" status="todo" />
+<PageHeader title="Tabs" status="beta" description="Switches between views of the same page." />
+
+<Canvas of={TabsStories.Basic} />
+
+<Controls of={TabsStories.Basic} />
+
+## Tabs and panels
+
+Each tab has a `value`, a `label` and its `content`, shown in a panel under the tabs while the tab is selected. Leave `content` out to show the views yourself, e.g. one route per tab. Tabs can be `disabled`.
+
+## Segmented
+
+`variant="segmented"` uses the [Toggle Button](?path=/docs/components-inputs-toggle-button--docs) card with a sliding pill instead of the line.
+
+<Canvas of={TabsStories.Segmented} />
+
+## Icons
+
+<Canvas of={TabsStories.Icons} />
+
+## Full width
+
+<Canvas of={TabsStories.FullWidth} />
+
+## Many tabs
+
+Tabs that do not fit scroll sideways, and the arrow keys scroll the focused tab into view.
+
+<Canvas of={TabsStories.Scrollable} />
+
+## Keyboard
+
+The tab list is a single Tab stop. ← and → move between tabs (wrapping and skipping disabled ones), Home and End jump to the ends. With `activation="automatic"` (default) the arrow keys also select; with `manual`, they only move the focus and Enter or Space selects, for panels that are slow to show. Tab goes from the selected tab into its panel.
+
+Tabs switch views in place. To pick a value in a form, use [Toggle Button](?path=/docs/components-inputs-toggle-button--docs) or a [Radio Group](?path=/docs/components-inputs-radio-group--docs).
+
+## API
+
+<ArgTypes of={TabsStories} />
