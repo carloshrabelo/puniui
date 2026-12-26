@@ -22,27 +22,38 @@ The theme expects the Nunito and Fredoka variable fonts (for example `@fontsourc
 
 ## Components
 
-Reimplemented from the `ai` project, in shadcn/ui style (`cn`, `cva`, a `className` that overrides the defaults):
+Reimplemented from the `ai` project, or built in its style for the rest of the MUI Inputs, in shadcn/ui style (`cn`, `cva`, a `className` that overrides the defaults):
 
-| Component                                     | File                                      | Docs page                               |
-| --------------------------------------------- | ----------------------------------------- | --------------------------------------- |
-| `Button`, `IconButton`                        | `src/components/ui/button.tsx`            | Components/Inputs/Button                |
-| `Switch`                                      | `src/components/ui/switch.tsx`            | Components/Inputs/Switch                |
-| `Segmented`                                   | `src/components/ui/segmented.tsx`         | Components/Inputs/Toggle Button         |
-| `ToggleGroup`                                 | `src/components/ui/toggle-group.tsx`      | Components/Inputs/Toggle Button         |
-| `CalendarPicker`                              | `src/components/ui/calendar-picker.tsx`   | Components/Inputs/Date Picker           |
-| `DateField`, `RangeFields`, `DatePickerPopup` | `src/components/ui/date-field.tsx`        | Components/Inputs/Date Picker           |
-| `Chip`, `ToggleChip`                          | `src/components/ui/chip.tsx`              | Components/Data display/Chip            |
-| `Tooltip`                                     | `src/components/ui/tooltip.tsx`           | Components/Data display/Tooltip         |
-| `Highlight`                                   | `src/components/ui/highlight.tsx`         | Components/Data display/Highlight       |
-| `Skeleton`                                    | `src/components/ui/skeleton.tsx`          | Components/Feedback/Skeleton            |
-| `ProgressBar`                                 | `src/components/ui/progress-bar.tsx`      | Components/Feedback/Progress            |
-| `Spinner`                                     | `src/components/ui/spinner.tsx`           | Components/Feedback/Progress            |
-| `Card`                                        | `src/components/ui/card.tsx`              | Components/Surfaces/Card                |
-| `AppBar`, `AppBarTitle`                       | `src/components/ui/app-bar.tsx`           | Components/Surfaces/App Bar             |
-| `BottomNavigation`                            | `src/components/ui/bottom-navigation.tsx` | Components/Navigation/Bottom Navigation |
-| `BottomSheet`                                 | `src/components/ui/bottom-sheet.tsx`      | Components/Navigation/Drawer            |
-| `SideNav`                                     | `src/components/ui/side-nav.tsx`          | Components/Navigation/Drawer            |
+| Component                                     | File                                                              | Docs page                                |
+| --------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------- |
+| `Button`, `IconButton`                        | `src/components/ui/button.tsx`                                    | Components/Inputs/Button                 |
+| `Switch`                                      | `src/components/ui/switch.tsx`                                    | Components/Inputs/Switch                 |
+| `Segmented`                                   | `src/components/ui/segmented.tsx`                                 | Components/Inputs/Toggle Button          |
+| `ToggleGroup`                                 | `src/components/ui/toggle-group.tsx`                              | Components/Inputs/Toggle Button          |
+| `CalendarPicker`                              | `src/components/ui/calendar-picker.tsx`                           | Components/Inputs/Date Picker            |
+| `DateField`, `RangeFields`, `DatePickerPopup` | `src/components/ui/date-field.tsx`                                | Components/Inputs/Date Picker            |
+| `Chip`, `ToggleChip`                          | `src/components/ui/chip.tsx`                                      | Components/Data display/Chip             |
+| `Tooltip`                                     | `src/components/ui/tooltip.tsx`                                   | Components/Data display/Tooltip          |
+| `Highlight`                                   | `src/components/ui/highlight.tsx`                                 | Components/Data display/Highlight        |
+| `Skeleton`                                    | `src/components/ui/skeleton.tsx`                                  | Components/Feedback/Skeleton             |
+| `ProgressBar`                                 | `src/components/ui/progress-bar.tsx`                              | Components/Feedback/Progress             |
+| `Spinner`                                     | `src/components/ui/spinner.tsx`                                   | Components/Feedback/Progress             |
+| `Card`                                        | `src/components/ui/card.tsx`                                      | Components/Surfaces/Card                 |
+| `AppBar`, `AppBarTitle`                       | `src/components/ui/app-bar.tsx`                                   | Components/Surfaces/App Bar              |
+| `BottomNavigation`                            | `src/components/ui/bottom-navigation.tsx`                         | Components/Navigation/Bottom Navigation  |
+| `BottomSheet`                                 | `src/components/ui/bottom-sheet.tsx`                              | Components/Navigation/Drawer             |
+| `SideNav`                                     | `src/components/ui/side-nav.tsx`                                  | Components/Navigation/Drawer             |
+| `ButtonGroup`                                 | `src/components/ui/button-group.tsx`                              | Components/Inputs/Button Group           |
+| `Checkbox`                                    | `src/components/ui/checkbox.tsx`                                  | Components/Inputs/Checkbox               |
+| `Fab`                                         | `src/components/ui/fab.tsx`                                       | Components/Inputs/Floating Action Button |
+| `NumberField`                                 | `src/components/ui/number-field.tsx`                              | Components/Inputs/Number Field           |
+| `RadioGroup`, `Radio`                         | `src/components/ui/radio-group.tsx`                               | Components/Inputs/Radio Group            |
+| `Rating`                                      | `src/components/ui/rating.tsx`                                    | Components/Inputs/Rating                 |
+| `Select`                                      | `src/components/ui/select.tsx`                                    | Components/Inputs/Select                 |
+| `Slider`                                      | `src/components/ui/slider.tsx`                                    | Components/Inputs/Slider                 |
+| `TextField`, `Field`                          | `src/components/ui/text-field.tsx`, `src/components/ui/field.tsx` | Components/Inputs/Text Field             |
+| `TransferList`                                | `src/components/ui/transfer-list.tsx`                             | Components/Inputs/Transfer List          |
+| `Autocomplete`                                | `src/components/ui/autocomplete.tsx`                              | Components/Inputs/Autocomplete           |
 
 Use the Theme button in the Storybook toolbar to see the components in dark mode.
 
