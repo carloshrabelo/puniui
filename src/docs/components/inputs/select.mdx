@@ -14,13 +14,19 @@ import * as SelectStories from './select.stories'
 
 The field has the [Text Field](?path=/docs/components-inputs-text-field--docs) box and opens a `MenuList` under it, the same list as [Autocomplete](?path=/docs/components-inputs-autocomplete--docs). The keyboard works as in a native select: ↑ and ↓ open the list and move through it, Home and End jump to the ends, typing a name jumps to it, Enter or Space picks and Esc closes. `placeholder` is shown while `value` is `''` and cannot be chosen back. Options can be `disabled`. With `name`, the value goes in a hidden input, for forms.
 
+## Search
+
+From 9 options up, the list opens with a search field at the top (`searchable="auto"`, the default; `true` or `false` force it). Typing on the closed select opens it already searching for what was typed. The search finds the words in any order, ignoring case and accents, with one typo allowed in longer words, and highlights them, as in [Autocomplete](?path=/docs/components-inputs-autocomplete--docs). The value is still always one of the options; for free text, use Autocomplete with `freeSolo`. ↑ and ↓ move from the search field, Enter picks and Esc closes.
+
+<Canvas of={SelectStories.Searchable} />
+
 ## Options with icons
 
 <Canvas of={SelectStories.WithIcons} />
 
 ## Native
 
-With `native`, the browser's own `<select>`: phones open their own picker, but options have no icons and the open list has the browser's look.
+With `native`, the browser's own `<select>`: phones open their own picker, but options have no icons or search, and the open list has the browser's look.
 
 <Canvas of={SelectStories.Native} />
 

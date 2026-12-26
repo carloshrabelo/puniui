@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useId, useState } from 'react'
-import { matchRanges } from '../../lib/match-ranges'
+import { matchesAll } from '../../lib/match-ranges'
 import { IconButton } from './button'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { Highlight } from './highlight'
@@ -8,7 +8,7 @@ import { MenuItem, MenuList } from './menu-list'
 
 /** Default filter: the options with every word of the text (ignoring case and accents, one typo in longer words). */
 export const filterOptions = (options: readonly string[], text: string) =>
-  text.trim() ? options.filter((option) => matchRanges(option, text).length > 0) : [...options]
+  text.trim() ? options.filter((option) => matchesAll(option, text)) : [...options]
 
 export type AutocompleteProps = FieldOwnProps & {
   options: readonly string[]

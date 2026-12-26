@@ -49,3 +49,9 @@ export function matchRanges(text: string, query: string): [number, number][] {
     return merged
   }, [])
 }
+
+/** Whether `text` matches every word of `query` (in any order), with the rules of `matchRanges`. */
+export function matchesAll(text: string, query: string): boolean {
+  const terms = fold(query).split(WORD_SEPARATOR).filter(Boolean)
+  return terms.every((term) => matchRanges(text, term).length > 0)
+}

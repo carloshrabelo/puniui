@@ -92,3 +92,41 @@ export const WithIcons: Story = {
 export const Native: Story = {
   render: () => <City native value="porto" helperText="The browser's own select." />,
 }
+
+const styles = [
+  'Bachata',
+  'Bachata Sensual',
+  'Blues',
+  'Bolero',
+  'Cha-cha-chá',
+  'Cumbia',
+  'Forró',
+  'Kizomba',
+  'Kuduro',
+  'Lindy Hop',
+  'Mambo',
+  'Merengue',
+  'Rueda de Casino',
+  'Salsa Cubana',
+  'Salsa On2',
+  'Samba de Gafieira',
+  'Semba',
+  'Tango',
+  'Urban Kiz',
+  'West Coast Swing',
+  'Zouk',
+].map((label) => ({ value: label.toLowerCase().replaceAll(' ', '-'), label }))
+
+export const Searchable: Story = {
+  name: 'Search',
+  render: () => (
+    <div className="min-h-96">
+      <City
+        label="Dance style"
+        options={styles}
+        placeholder="Choose a style"
+        helperText={`${styles.length} styles: the list has a search field.`}
+      />
+    </div>
+  ),
+}
