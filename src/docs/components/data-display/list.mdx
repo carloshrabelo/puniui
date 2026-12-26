@@ -1,6 +1,43 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ListStories from './list.stories'
 
-<Meta title="Components/Data display/List" tags={['todo']} />
+<Meta of={ListStories} />
 
-<PageHeader title="List" status="todo" />
+<PageHeader
+  title="List"
+  status="beta"
+  description="A vertical list of items, each with text, an icon or avatar, and something at the end."
+/>
+
+<Canvas of={ListStories.Basic} />
+
+<Controls of={ListStories.Basic} />
+
+## Items
+
+`ListItem` takes `primary` text, an optional `secondary` line, a `start` icon or [Avatar](?path=/docs/components-data-display-avatar--docs) and an `end` element. Long text is cut with an ellipsis. `framed` puts the list in a card.
+
+## Dense
+
+<Canvas of={ListStories.Dense} />
+
+## Clickable items
+
+`ListItemButton` is a whole row that does something when clicked. `selected` marks the current one in light primary (`aria-current`), like the [side navigation](?path=/docs/components-navigation-drawer--docs). `subheader` titles the list.
+
+<Canvas of={ListStories.Selectable} />
+
+## With controls and dividers
+
+A [Switch](?path=/docs/components-inputs-switch--docs) or a button goes in `end`. Put a [Divider](?path=/docs/components-data-display-divider--docs) in an `<li>` between groups.
+
+<Canvas of={ListStories.Settings} />
+
+## Accessibility
+
+The list is a native `<ul>`, so screen readers announce how many items it has. Give it a name with `subheader` or `aria-label`. A control in `end` needs its own name, e.g. pointing at the item's text with `labelledBy`.
+
+## API
+
+<ArgTypes of={ListStories} />
