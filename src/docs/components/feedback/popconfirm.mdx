@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as PopconfirmStories from './popconfirm.stories'
+
+<Meta of={PopconfirmStories} />
+
+<PageHeader title="Popconfirm" status="beta" description="Asks to confirm an action in a small popover next to the button that started it." />
+
+<Canvas of={PopconfirmStories.Basic} />
+
+<Controls of={PopconfirmStories.Basic} />
+
+## Usage
+
+Wrap the button: `Popconfirm` opens on its click, with the `title` as a question, an optional `description`, and Cancel and OK. `onConfirm` runs on OK and `onCancel` on Cancel, Esc or a press outside. It is lighter than a [Dialog](?path=/docs/components-feedback-dialog--docs): use it for actions that are easy to undo or not too serious, and a dialog for the rest.
+
+## Destructive actions
+
+`okColor="error"` paints OK red. Name it after the action ("Delete", not "OK").
+
+<Canvas of={PopconfirmStories.Destructive} />
+
+## Waiting for the result
+
+When `onConfirm` returns a promise, OK shows a spinner until it settles: the popover closes when it resolves and stays open when it fails, so the user can try again. `icon={false}` hides the warning icon.
+
+<Canvas of={PopconfirmStories.Async} />
+
+## Accessibility
+
+The button gets `aria-haspopup="dialog"` and `aria-expanded`. On open the focus goes to Cancel, so a quick Enter does not confirm by accident; on close it returns to the button. The popover is a non-modal dialog named by the title.
+
+## API
+
+<ArgTypes of={PopconfirmStories} />
