@@ -1,6 +1,29 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as ViewerStories from './default-theme-viewer.stories'
 
-<Meta title="Customization/Default theme viewer" tags={['todo']} />
+<Meta of={ViewerStories} />
 
-<PageHeader title="Default theme viewer" status="todo" />
+<PageHeader title="Default theme viewer" status="beta" description="Every token of the PuniUI theme, with its light and dark value." />
+
+The list below is read from `src/styles/theme.css` itself, so it always matches the theme you install. Tokens marked **PuniUI** are extensions; the others have the same name in shadcn/ui.
+
+<Canvas of={ViewerStories.Viewer} sourceState="none" />
+
+## Reading a token
+
+Each token is a CSS variable on `:root`, redefined under `.dark`. The theme also maps the colours into Tailwind with `@theme inline`, so `--primary` is the `bg-primary`, `text-primary` and `border-primary` utilities, and the value follows the mode at run time.
+
+<Source
+  language="css"
+  code={"/* theme.css */\n:root {\n  --primary: #6d3fd9;\n}\n.dark {\n  --primary: #6d3fd9;\n}\n\n@theme inline {\n  --color-primary: var(--primary);\n}"}
+/>
+
+In code, read a value with `getComputedStyle(element).getPropertyValue('--primary')`. There is no JavaScript theme object, unlike MUI's `useTheme()`: the CSS is the source of truth.
+
+## Beyond colours
+
+- `--radius` (1rem) is the shadcn/ui radius token. PuniUI components use Tailwind's `rounded-xl` and `rounded-2xl` directly.
+- Fonts: `--font-sans` (Nunito) and `--font-display` (Fredoka, for headings), as the `font-sans` and `font-display` utilities.
+- Animations: `animate-pop-in`, `animate-slide-up`, `animate-bounce-in`, `animate-month-next`, `animate-month-previous` and `animate-progress-indeterminate`, defined in the theme's `@theme` block.
+- Spacing, breakpoints, shadows and z-index are Tailwind's defaults.

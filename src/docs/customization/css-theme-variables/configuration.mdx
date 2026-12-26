@@ -1,6 +1,49 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 
-<Meta title="Customization/CSS theme variables/Configuration" tags={['todo']} />
+<Meta title="Customization/CSS theme variables/Configuration" tags={['beta']} />
 
-<PageHeader title="Configuration" status="todo" />
+<PageHeader
+  title="Configuration"
+  status="beta"
+  description="Changing the theme's values, adding tokens of your own, and how they reach Tailwind."
+/>
+
+## Installing
+
+Import the theme after Tailwind, in your global stylesheet. It brings the variables, the Tailwind mapping, the `dark` variant, the fonts' names, the animations and a small base layer.
+
+<Source
+  language="css"
+  code={"@import 'tailwindcss';\n@import './theme.css';"}
+/>
+
+The theme names the Nunito and Fredoka variable fonts; install them yourself, e.g. `@fontsource-variable/nunito` and `@fontsource-variable/fredoka`.
+
+## Changing values
+
+Write your values after the import. Keep the same selectors: light on `:root`, dark on `.dark`.
+
+<Source
+  language="css"
+  code={":root {\n  --primary: #0f766e;\n  --primary-shadow: #115e59;\n  --primary-ink: #0f766e;\n  --ring: #0f766e;\n}\n\n.dark {\n  --primary-ink: #5eead4;\n  --ring: #5eead4;\n}"}
+/>
+
+You can also edit your copy of `theme.css` directly: it is a plain stylesheet you own, like shadcn/ui's.
+
+## Adding a token
+
+A variable alone works in arbitrary values (`bg-[var(--brand)]`). To get real utilities (`bg-brand`, `text-brand-ink`), map it in an `@theme inline` block, as the theme does for its own tokens. `inline` keeps the `var()` reference, so the utility follows the mode at run time.
+
+<Source
+  language="css"
+  code={":root {\n  --brand: #ff7a00;\n  --brand-ink: #b45309;\n}\n.dark {\n  --brand-ink: #fdba74;\n}\n\n@theme inline {\n  --color-brand: var(--brand);\n  --color-brand-ink: var(--brand-ink);\n}"}
+/>
+
+## Dark variant
+
+The theme declares `@custom-variant dark (&:is(.dark *))`, so `dark:` utilities work under a `dark` class instead of the system setting. To follow the system with no class, replace it with Tailwind's default (`@custom-variant dark (@media (prefers-color-scheme: dark))`) and put the dark values in the same media query instead of `.dark`.
+
+## Other values
+
+Spacing, breakpoints, shadows and z-index are Tailwind's defaults; change them with Tailwind's own `@theme` variables (`--breakpoint-*`, `--spacing`, …). The radius token `--radius` exists for shadcn/ui components; PuniUI components use `rounded-xl` and `rounded-2xl` directly, so it does not change them.

@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ContainerStories from './container-queries.stories'
 
-<Meta title="Customization/Theme/Container queries" tags={['todo']} />
+<Meta of={ContainerStories} />
 
-<PageHeader title="Container queries" status="todo" />
+<PageHeader
+  title="Container queries"
+  status="beta"
+  description="Styles that respond to the width of a parent element instead of the window, with Tailwind's @container."
+/>
+
+A card in a narrow sidebar and the same card in a wide feed need different layouts, at the same window width. Mark the parent with `@container`, then use `@sm:`, `@md:` and the other container prefixes on the children. Tailwind 4 has them built in; MUI's `theme.containerQueries` does the same in JavaScript.
+
+Move the slider: the card stacks below 24rem (384px), puts the picture beside the text from `@sm`, and shows the price from `@md` (28rem).
+
+<Canvas of={ContainerStories.Basic} />
+
+<Source
+  language="tsx"
+  code={"<div className=\"@container\">\n  <div className=\"flex flex-col gap-3 @sm:flex-row @sm:items-center\">\n    <img className=\"h-24 @sm:size-20\" />\n    <div className=\"flex-1\">…</div>\n    <span className=\"hidden @md:block\">Free</span>\n  </div>\n</div>"}
+/>
+
+## Sizes
+
+Container sizes go from `@3xs` (16rem) to `@7xl` (80rem); `@sm` is 24rem and `@md` 28rem, smaller than the screen breakpoints of the same name. `@max-md:` applies below a size, and `@container/name` with `@md/name:` targets a named ancestor when containers are nested.
+
+Change or add sizes in `@theme`:
+
+<Source
+  language="css"
+  code={"@theme {\n  --container-card: 22rem; /* adds @card: */\n}"}
+/>
+
+## When to use them
+
+Use container queries for components that can sit anywhere (cards, list items, toolbars) and [breakpoints](?path=/docs/customization-theme-breakpoints--docs) for the page layout. PuniUI's own components do not use container queries yet: they fit their container with flexbox and truncation.

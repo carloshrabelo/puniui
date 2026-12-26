@@ -1,6 +1,32 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as SpacingStories from './spacing.stories'
 
-<Meta title="Customization/Theme/Spacing" tags={['todo']} />
+<Meta of={SpacingStories} />
 
-<PageHeader title="Spacing" status="todo" />
+<PageHeader
+  title="Spacing"
+  status="beta"
+  description="Tailwind's spacing scale: one step is 4px (0.25rem), for padding, margins, gaps and sizes."
+/>
+
+MUI multiplies `theme.spacing()` by 8px. PuniUI uses Tailwind's scale unchanged: every number is a multiple of `--spacing` (0.25rem, 4px at the default font size), so `p-4` is 16px, `gap-3` 12px and `h-11` 44px.
+
+<Canvas of={SpacingStories.Scale} />
+
+## In the components
+
+- Cards and panels have `p-4` (16px) inside; lists and stacks use `gap-2` to `gap-4`.
+- Controls are 44px tall (`h-11`) at the `medium` size, the comfortable touch target, and 36px (`h-9`) at `small`. See [Density](?path=/docs/customization-theme-density--docs).
+- Layout components take the same numbers: `<Stack spacing={2}>` is `gap-2`, and [Grid](?path=/docs/components-layout-grid--docs) and [Masonry](?path=/docs/components-lab-masonry--docs) take `spacing` too.
+
+## Custom spacing
+
+Change the base step to scale every spacing at once, after the theme:
+
+<Source
+  language="css"
+  code={"@theme {\n  --spacing: 0.3rem; /* p-4 becomes 1.2rem */\n}"}
+/>
+
+Prefer the scale to arbitrary values such as `p-[13px]`: it keeps the rhythm of the components. Sizes are in `rem`, so they grow with the user's font size.

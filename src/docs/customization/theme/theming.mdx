@@ -1,6 +1,63 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 
-<Meta title="Customization/Theme/Theming" tags={['todo']} />
+<Meta title="Customization/Theme/Theming" tags={['beta']} />
 
-<PageHeader title="Theming" status="todo" />
+<PageHeader
+  title="Theming"
+  status="beta"
+  description="The theme is one CSS file: variables for the colours, Tailwind tokens for the rest, and a small base layer."
+/>
+
+MUI builds a theme object with `createTheme()` and passes it down with `<ThemeProvider>`. PuniUI has neither: the theme is `src/styles/theme.css`, plain CSS for Tailwind 4, so it works in any React setup, with no provider and no runtime cost. The look is soft, playful and rounded: chunky borders, 3D buttons and Fredoka headings.
+
+## What is in the theme
+
+<Source
+  language="css"
+  code={"@custom-variant dark (&:is(.dark *));   /* dark: follows the .dark class */\n\n:root { --primary: #6d3fd9; … } /* light colours */\n.dark { --primary: #6d3fd9; … } /* dark colours */\n\n@theme { --animate-pop-in: …; } /* animations */\n\n@theme inline { /* variables → Tailwind tokens */\n  --font-sans: 'Nunito Variable', …;\n  --color-primary: var(--primary);\n}\n\n@layer base { … } /* border colour, body font, headings, reduced motion */"}
+/>
+
+| Theme part                   | Where it lives                                           | Page                                                                                                                       |
+| ---------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Colours                      | `:root` and `.dark` variables, mapped in `@theme inline` | [Palette](?path=/docs/customization-theme-palette--docs)                                                                   |
+| Fonts and type scale         | `--font-sans`, `--font-display`, the Typography variants | [Typography](?path=/docs/customization-theme-typography--docs)                                                             |
+| Spacing, breakpoints, radius | Tailwind's defaults                                      | [Spacing](?path=/docs/customization-theme-spacing--docs), [Breakpoints](?path=/docs/customization-theme-breakpoints--docs) |
+| Motion                       | `--animate-*` and Tailwind's transition classes          | [Transitions](?path=/docs/customization-theme-transitions--docs)                                                           |
+| Component styles             | `cva` variants in each component file                    | [Components](?path=/docs/customization-theme-components--docs)                                                             |
+
+## Setup
+
+<Source
+  language="css"
+  code={"/* src/index.css */\n@import 'tailwindcss';\n@import './styles/theme.css';"}
+/>
+
+Load the Nunito and Fredoka fonts too (see [Typography](?path=/docs/customization-theme-typography--docs)), and add the `dark` class to `<html>` for [dark mode](?path=/docs/customization-dark-mode--docs).
+
+## Customizing the theme
+
+Override anything after the import. Variables change the colours in both Tailwind classes and components at once; `@theme` changes Tailwind's own tokens.
+
+<Source
+  language="css"
+  code={"@import 'tailwindcss';\n@import './styles/theme.css';\n\n:root {\n  --primary: #0b7f9e;\n  --primary-shadow: #075a70;\n}\n\n@theme {\n  --radius-2xl: 1.25rem; /* rounder cards */\n}"}
+/>
+
+## Reading the theme in JavaScript
+
+There is no theme object to import. Use the classes, or a variable where a value is needed in code:
+
+<Source
+  language="tsx"
+  code={"<div style={{ background: 'var(--primary)' }} />\n\n// The resolved value, e.g. for a canvas or a chart library:\nconst primary = getComputedStyle(document.documentElement).getPropertyValue('--primary')"}
+/>
+
+## Nesting a theme
+
+Variables cascade, so a class that sets them themes only its subtree, like a nested `ThemeProvider`. The `.dark` class works the same way: a dark island on a light page.
+
+<Source
+  language="css"
+  code={".theme-kids {\n  --primary: #e04fd6;\n  --primary-shadow: #a8329f;\n  --primary-ink: #b8259f;\n}"}
+/>

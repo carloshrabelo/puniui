@@ -1,6 +1,54 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TypographyStories from './typography.stories'
 
-<Meta title="Customization/Theme/Typography" tags={['todo']} />
+<Meta of={TypographyStories} />
 
-<PageHeader title="Typography" status="todo" />
+<PageHeader
+  title="Typography"
+  status="beta"
+  description="Two rounded fonts, Fredoka for headings and Nunito for the rest, on Tailwind's type scale."
+/>
+
+## Fonts
+
+`theme.css` sets two font families in `@theme inline`: `--font-display` (Fredoka) and `--font-sans` (Nunito), so the classes are `font-display` and `font-sans`. The base layer puts the body in Nunito at semibold, and `h1`–`h3` in Fredoka.
+
+<Canvas of={TypographyStories.Fonts} />
+
+The theme does not load the fonts. Install the variable versions and import them once, before the theme:
+
+<Source
+  language="tsx"
+  code={"// pnpm add @fontsource-variable/nunito @fontsource-variable/fredoka\nimport '@fontsource-variable/fredoka'\nimport '@fontsource-variable/nunito'\nimport './index.css' // @import 'tailwindcss'; @import './theme.css';"}
+/>
+
+Without them, the text falls back to the system sans-serif font.
+
+## Variants
+
+MUI sets the variants in `theme.typography`. Here they are the `variant` classes of the [Typography](?path=/docs/components-data-display-typography--docs) component (`typographyVariants`): six headings in Fredoka, then subtitles, body text, captions and overlines in Nunito. Sizes are Tailwind's (`text-4xl` for `h1` down to `text-xs`).
+
+<Canvas of={TypographyStories.Scale} />
+
+## Weights
+
+Body text is semibold (600) rather than regular: the rounded fonts look thin at 400 on light grey. Labels, buttons and titles are bold.
+
+<Canvas of={TypographyStories.Weights} />
+
+## Font size
+
+Sizes are in `rem`, so they follow the user's browser font size. Do not set a pixel size on `html`. To change the scale, override Tailwind's text tokens after the theme:
+
+<Source
+  language="css"
+  code={"@theme {\n  --text-base: 1.0625rem;\n  --text-base--line-height: 1.6;\n}"}
+/>
+
+To change a font, override the variable in `@theme inline`:
+
+<Source
+  language="css"
+  code={"@theme inline {\n  --font-display: 'Baloo 2 Variable', ui-sans-serif, system-ui, sans-serif;\n}"}
+/>

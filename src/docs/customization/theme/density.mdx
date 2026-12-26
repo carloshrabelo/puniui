@@ -1,6 +1,36 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as DensityStories from './density.stories'
 
-<Meta title="Customization/Theme/Density" tags={['todo']} />
+<Meta of={DensityStories} />
 
-<PageHeader title="Density" status="todo" />
+<PageHeader
+  title="Density"
+  status="beta"
+  description="Controls are roomy by default, for touch; the size and dense props make them more compact."
+/>
+
+PuniUI is made for phones first: `medium` controls are 44px tall, the comfortable minimum for a finger. MUI changes density through the theme's default props; PuniUI has no theme object, so density is a prop on each component.
+
+## Sizes
+
+| Prop           | Components                                                                                                                          | Values                                                                                                        |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `size`         | Button, IconButton, Fab, TextField, Select, Autocomplete, NumberField, Checkbox, Radio, Slider, Rating, Pagination, Avatar, Spinner | `small` and `medium`, and `large` where it makes sense (buttons, Checkbox, Radio, Rating, Pagination, Avatar) |
+| `size="small"` | Table                                                                                                                               | Less padding in the cells                                                                                     |
+| `dense`        | List                                                                                                                                | Less vertical padding in the items                                                                            |
+
+<Canvas of={DensityStories.Sizes} />
+
+<Canvas of={DensityStories.DenseList} />
+
+## A compact area
+
+[Button Group](?path=/docs/components-inputs-button-group--docs) passes `size` (and `variant`, `color`, `disabled`) to its buttons. For a whole dense screen, such as a desktop admin table, set `size="small"` on the controls of that screen, or wrap them in your own component with the default you want:
+
+<Source
+  language="tsx"
+  code={"import { TextField, type TextFieldProps } from './components/ui/text-field'\n\nexport function CompactField(props: TextFieldProps) {\n  return <TextField size=\"small\" {...props} />\n}"}
+/>
+
+Keep touch screens at `medium`: a 36px `small` control is below the recommended 44px target. Small sizes are for pointer-first screens and dense data.

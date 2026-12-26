@@ -1,6 +1,32 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 
-<Meta title="Customization/CSS theme variables/Overview" tags={['todo']} />
+<Meta title="Customization/CSS theme variables/Overview" tags={['beta']} />
 
-<PageHeader title="Overview" status="todo" />
+<PageHeader
+  title="Overview"
+  status="beta"
+  description="The whole PuniUI theme is a set of CSS variables, and every component reads them."
+/>
+
+MUI turns its JavaScript theme into CSS variables when you opt in. PuniUI starts from the CSS variables: `src/styles/theme.css` declares them, and there is no JavaScript theme object at all.
+
+<Source
+  language="css"
+  code={":root {\n  --background: #f7f7f7;\n  --card: #ffffff;\n  --primary: #6d3fd9;\n  --primary-shadow: #4e2aa6; /* base of 3D primary controls */\n  --primary-ink: #6d3fd9; /* primary as text */\n  /* … */\n}\n\n.dark {\n  --background: #131f24;\n  --primary-ink: #c98af5;\n  /* … */\n}"}
+/>
+
+## Why variables
+
+- **Every component reads them.** Components use Tailwind utilities such as `bg-primary` and `border-border`, which `@theme inline` maps to the variables, so a new value reaches every component at once, with no provider and no re-render.
+- **Dark mode is one class.** `.dark` redefines the variables; nothing else changes. See [Dark mode](?path=/docs/customization-dark-mode--docs).
+- **No flash on load.** The values are in the stylesheet, so the first paint already has the right colours, also with server rendering.
+- **Scopes.** Variables inherit, so part of the page can have its own colours by setting them on an element.
+- **shadcn/ui compatible.** The names are shadcn/ui's (`--primary`, `--muted-foreground`, `--ring`…), so stock shadcn/ui components pick up the PuniUI look too.
+
+## The tokens
+
+- **shadcn/ui tokens:** surfaces (`background`, `card`, `popover`, `muted`, `accent`), each with a `-foreground`, the action colours (`primary`, `secondary`, `destructive`), and `border`, `input`, `ring` and `radius`.
+- **PuniUI extensions:** `-shadow` (the base under 3D controls) and `-ink` (the colour as readable text) for the primary and each status colour; the status colours `success`, `warning` and `info`; `neutral` for chips and skeletons; and `badge` for counters.
+
+The [default theme viewer](?path=/docs/customization-default-theme-viewer--docs) lists every token with its values. Next: [Usage](?path=/docs/customization-css-theme-variables-usage--docs) and [Configuration](?path=/docs/customization-css-theme-variables-configuration--docs).

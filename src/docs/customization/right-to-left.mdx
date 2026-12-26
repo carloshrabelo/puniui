@@ -1,6 +1,47 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as RtlStories from './right-to-left.stories'
 
-<Meta title="Customization/Right-to-left" tags={['todo']} />
+<Meta of={RtlStories} />
 
-<PageHeader title="Right-to-left" status="todo" />
+<PageHeader
+  title="Right-to-left"
+  status="beta"
+  description="How far PuniUI works in right-to-left languages such as Arabic and Hebrew. Short answer: partly."
+/>
+
+PuniUI has **no right-to-left support yet**. Set `dir="rtl"` and most of the layout flips by itself, because it is made of flexbox rows and text that follow the direction. But many components place parts with physical classes (`left-*`, `right-*`, `ml-*`, `pr-*`, `translate-x-*`), which stay where they are, and the keyboard handling does not look at the direction.
+
+## Trying it
+
+Set the direction on `<html>`, or on any element for part of the page:
+
+<Source language="html" code={"<html dir=\"rtl\" lang=\"ar\">"} />
+
+The sample below is inside `dir="rtl"`:
+
+<Canvas of={RtlStories.Sample} sourceState="none" />
+
+## What works
+
+- Text, labels, buttons and button rows, alerts, chips, cards, lists and other flexbox layouts flip.
+- Text fields: the text and the placeholder start on the right.
+- Layout components that use logical classes, such as Grid (`col-start`), and Tailwind's `gap` and `space` utilities.
+
+## What does not
+
+- **Arrows and chevrons** do not mirror: the Breadcrumbs separator, the Pagination and calendar arrows, and the Select caret keep pointing the left-to-right way, and the caret stays on the right.
+- **Switch**: the knob moves to the right when on, where right-to-left expects the left.
+- **Slider**: the native range input flips, but the filled track, the marks and the value label are placed from the left, so they no longer line up with the knob.
+- **Positioned parts**: Snackbar `left`/`right` positions, Badge corners, Tooltip and Popper placement, SpeedDial labels and Timeline sides (`left`/`right`) are physical.
+- **Keyboard**: Tabs, Menubar and the calendar treat ← as "previous" and → as "next" in both directions.
+
+## Making a component direction-aware
+
+Tailwind has what is needed; the components have not been converted yet. When you change your copy of a component:
+
+- use logical classes: `ms-*`/`me-*` instead of `ml-*`/`mr-*`, `ps-*`/`pe-*`, `start-*`/`end-*`, `rounded-s-*`, `border-s`, `text-start`;
+- mirror icons and movement with the `rtl:` variant, e.g. `rtl:-scale-x-100` on a chevron or `rtl:-translate-x-5` on a knob;
+- in key handlers, swap ← and → when `getComputedStyle(element).direction === 'rtl'`.
+
+<Source language="tsx" code={"<CaretRightIcon className=\"size-4 rtl:-scale-x-100\" />"} />

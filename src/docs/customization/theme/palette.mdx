@@ -1,6 +1,60 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as PaletteStories from './palette.stories'
 
-<Meta title="Customization/Theme/Palette" tags={['todo']} />
+<Meta of={PaletteStories} />
 
-<PageHeader title="Palette" status="todo" />
+<PageHeader
+  title="Palette"
+  status="beta"
+  description="The theme's colours: CSS variables with the shadcn/ui names, a 3D base and a text shade for each strong colour."
+/>
+
+MUI keeps the palette in a JavaScript theme object. PuniUI keeps it in CSS: `src/styles/theme.css` defines each colour as a variable on `:root` (light) and `.dark`, and `@theme inline` turns every one into a Tailwind colour, so `--primary` is `bg-primary`, `text-primary`, `border-primary` and so on. The swatches below read the variables live, so they always show the theme as it is.
+
+## Surfaces and lines
+
+Each surface comes with the text colour that goes on it (`card` and `card-foreground`). `muted-foreground` is for secondary text, `border` for every line (the base layer makes it the default border colour), and `ring` for focus outlines.
+
+<Canvas of={PaletteStories.Surfaces} />
+
+## Primary, secondary and neutral
+
+<Canvas of={PaletteStories.Brand} />
+
+Two kinds of tokens are PuniUI's own, on top of shadcn/ui's:
+
+- `-shadow`: a darker shade for the solid base under 3D controls (the bottom of a primary button).
+- `-ink`: the colour as text on the background or a card. The fill is not always readable as text: in dark mode the purple is 2.7:1, so `primary-ink` is a lilac at 5.5:1. Use `text-primary-ink`, not `text-primary`, for coloured text.
+
+`neutral` is for chips and skeletons; `badge` (the logo pink with navy text) for counters.
+
+## Status colours
+
+`destructive` (error), `success`, `warning` and `info`, each with `-foreground`, `-shadow` and `-ink`. Every text pairing is at least 4.5:1 (AA) in both modes; `theme.css` notes the ratios.
+
+<Canvas of={PaletteStories.Status} />
+
+## The color prop
+
+Components with a `color` prop (Button, IconButton, Fab, Checkbox, Radio, Switch, Slider, Badge…) take `primary`, `success`, `error`, `warning` or `info`. Each colour only sets four variables on the element, `--btn`, `--btn-fg`, `--btn-shadow` and `--btn-ink` (`colorVars` in `button.tsx`), and the variants read them, so every variant works in every colour.
+
+<Canvas of={PaletteStories.Colors} />
+
+## Changing the palette
+
+Override the variables after importing the theme. Keep the pairs readable, and set both modes:
+
+<Source
+  language="css"
+  code={"@import 'tailwindcss';\n@import './theme.css';\n\n:root {\n  --primary: #0b7f9e;\n  --primary-shadow: #075a70;\n  --primary-ink: #0b7f9e;\n  --ring: #0b7f9e;\n}\n\n.dark {\n  --primary-ink: #4dd4f5;\n  --ring: #4dd4f5;\n}"}
+/>
+
+To add a colour, declare its variable in both modes and map it in `@theme inline`, as `theme.css` does:
+
+<Source
+  language="css"
+  code={":root {\n  --brand-teal: #0f766e;\n}\n.dark {\n  --brand-teal: #2dd4bf;\n}\n\n@theme inline {\n  --color-brand-teal: var(--brand-teal);\n}\n/* Now bg-brand-teal, text-brand-teal… exist. */"}
+/>
+
+See [Dark mode](?path=/docs/customization-dark-mode--docs) for switching between the two sets.

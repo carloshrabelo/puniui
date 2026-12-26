@@ -1,6 +1,56 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as CustomizeStories from './how-to-customize.stories'
 
-<Meta title="Customization/How to customize" tags={['todo']} />
+<Meta of={CustomizeStories} />
 
-<PageHeader title="How to customize" status="todo" />
+<PageHeader
+  title="How to customize"
+  status="beta"
+  description="From one element to the whole app: the four ways to change how PuniUI looks."
+/>
+
+PuniUI components are shadcn/ui-style: React components styled with Tailwind classes built by `cva`, reading CSS variables from the theme. Pick the narrowest change that does the job.
+
+## 1. One-off customization
+
+Every component takes a `className`. It is merged with `cn` (clsx + tailwind-merge), so a class you pass **replaces** the component's class for the same property instead of fighting it: `rounded-full` drops the button's `rounded-2xl`.
+
+<Canvas of={CustomizeStories.OneOffCustomization} />
+
+This plays the part of MUI's `sx` prop. Components with several parts also take a class for the part that matters (e.g. `containerClassName` on Table, `panelClassName` on Tabs).
+
+## 2. Reusable component
+
+When the same change repeats, wrap the component in one of your own, with fixed props and classes. Keep passing `className` through so the wrapper can still be adjusted.
+
+<Canvas of={CustomizeStories.ReusableComponent} />
+
+The class builders are exported too (`buttonVariants`, `iconButtonVariants`, `cardVariants`, `inputBoxVariants`, `typographyVariants`…), to style an element that is not a PuniUI component, e.g. a router link that should look like a button:
+
+<Source
+  language="tsx"
+  code={"import { buttonVariants } from './components/ui/button'\n\n<RouterLink to=\"/events\" className={buttonVariants({ variant: 'secondary' })}>\n  Events\n</RouterLink>"}
+/>
+
+## 3. Theme variables
+
+Colours live in CSS variables. Override them, and every component that uses them changes: on `:root` for the whole app, or on any element for part of the page.
+
+<Canvas of={CustomizeStories.ThemeVariables} />
+
+<Source
+  language="css"
+  code={"@import 'tailwindcss';\n@import './theme.css';\n\n:root {\n  --primary: #0f766e;\n  --primary-shadow: #115e59;\n  --primary-ink: #0f766e;\n  --ring: #0f766e;\n}"}
+/>
+
+See [CSS theme variables](?path=/docs/customization-css-theme-variables-overview--docs) for the list and the rules.
+
+## 4. Change the source
+
+shadcn/ui components are meant to be copied into your project, and PuniUI's are the same: each one is a single file in `src/components/ui`, with no runtime theme engine behind it. When a component needs a change that props, classes and variables cannot make, edit your copy: add a `cva` variant, a size or a prop.
+
+<Source
+  language="ts"
+  code={"export const cardVariants = cva('…', {\n  variants: {\n    variant: {\n      card: '…',\n      // Your own variant:\n      highlight: 'border-2 border-b-4 border-primary bg-primary/5',\n    },\n  },\n})"}
+/>

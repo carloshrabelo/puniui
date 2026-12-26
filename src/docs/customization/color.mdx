@@ -1,6 +1,44 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as ColorStories from './color.stories'
 
-<Meta title="Customization/Color" tags={['todo']} />
+<Meta of={ColorStories} />
 
-<PageHeader title="Color" status="todo" />
+<PageHeader title="Color" status="beta" description="The theme's colours, what each is for, and how readable they are." />
+
+PuniUI has a small, saturated palette: a purple primary, a cyan secondary text, white cards on a light grey page, and four status colours. Every colour is a CSS variable in `src/styles/theme.css`, with a light and a dark value; the [default theme viewer](?path=/docs/customization-default-theme-viewer--docs) lists them all.
+
+## Main colours
+
+Each surface colour comes with a `-foreground` for the text on it. The ratio on the right is the WCAG contrast, measured from the theme's values.
+
+<Canvas of={ColorStories.Main} sourceState="none" />
+
+The purple primary stays the same in dark mode, so buttons keep their look; only the colours used as text change.
+
+## Status colours
+
+`primary`, `destructive`, `success`, `warning` and `info` each come in four tokens:
+
+- the colour itself, to fill a button, chip or alert, with `-foreground` for the text on it;
+- `-shadow`, the darker base under 3D controls (the thick bottom edge of a button);
+- `-ink`, the colour as **text** on the page or on a card. Use it for coloured text and icons: a fill colour is often too light or too dark to read as text (the warning yellow is about 1.5:1 on white).
+
+<Canvas of={ColorStories.Status} sourceState="none" />
+
+Text reaches AA (4.5:1 or more) in both modes. The badge pink with navy text is 5:1.
+
+## Using a colour
+
+The colours are Tailwind utilities, so use them as classes; they follow the mode by themselves.
+
+<Source
+  language="tsx"
+  code={"<p className=\"text-success-ink\">Saved</p>\n<div className=\"border-2 border-warning bg-warning text-warning-foreground\">Check the date</div>"}
+/>
+
+Components take a `color` prop with the status names (`primary`, `success`, `warning`, `error`, `info`) where it makes sense, e.g. Button, Fab, Badge, Checkbox, Slider and Typography; Alert takes a `severity`. `error` is the MUI name for the `destructive` tokens.
+
+## Changing the palette
+
+Override the variables after importing the theme; see [CSS theme variables](?path=/docs/customization-css-theme-variables-configuration--docs). When you change a colour, check its `-foreground` and `-ink` still read well, in both modes.

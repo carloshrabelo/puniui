@@ -1,6 +1,59 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as UsageStories from './usage.stories'
 
-<Meta title="Customization/CSS theme variables/Usage" tags={['todo']} />
+<Meta of={UsageStories} />
 
-<PageHeader title="Usage" status="todo" />
+<PageHeader
+  title="Usage"
+  status="beta"
+  description="Reading and overriding the theme variables: globally, for part of the page, or at run time."
+/>
+
+## In your own styles
+
+Use the Tailwind utilities, which point at the variables: `bg-card`, `text-muted-foreground`, `border-primary`, `ring-ring`… In plain CSS or an arbitrary value, use the variable itself.
+
+<Source
+  language="tsx"
+  code={"<div className=\"rounded-2xl border-2 bg-card p-4\">…</div>\n<div className=\"shadow-[0_4px_0_var(--primary-shadow)]\">…</div>"}
+/>
+
+<Source
+  language="css"
+  code={".map-pin {\n  fill: var(--primary);\n  stroke: var(--card);\n}"}
+/>
+
+## Globally
+
+Redefine the variable after importing the theme. Put a light value on `:root` and, if it should differ, a dark one on `.dark`.
+
+<Source
+  language="css"
+  code={"@import 'tailwindcss';\n@import './theme.css';\n\n:root {\n  --primary: #c2185b;\n  --primary-shadow: #880e4f;\n  --primary-ink: #c2185b;\n}\n.dark {\n  --primary-ink: #f48fb1;\n}"}
+/>
+
+## For part of the page
+
+Variables inherit, so setting them on an element changes everything inside it: a pink section, a sponsor's colours, a preview of a user's choice.
+
+<Canvas of={UsageStories.ScopedOverride} />
+
+With a class:
+
+<Source
+  language="css"
+  code={".brand-pink {\n  --primary: #c2185b;\n  --primary-shadow: #880e4f;\n  --primary-ink: #c2185b;\n  --ring: #c2185b;\n}"}
+/>
+
+## At run time
+
+Set the variable from JavaScript, with `style` in React or `element.style.setProperty('--primary', value)`. The components do not re-render: the browser repaints them.
+
+<Canvas of={UsageStories.RuntimeChange} />
+
+A colour picked by a user can be unreadable. Check the contrast of the text on it, or derive the related tokens (here `--primary-shadow` is mixed from the chosen colour with `color-mix()`).
+
+## Overriding a group
+
+Change a colour together with its family, or the controls look mismatched: `--primary` goes with `--primary-foreground`, `--primary-shadow`, `--primary-ink` and `--ring`. The same goes for each status colour (`--success`, `--success-foreground`, `--success-shadow`, `--success-ink`).

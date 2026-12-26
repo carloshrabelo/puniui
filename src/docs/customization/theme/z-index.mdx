@@ -1,6 +1,36 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 
-<Meta title="Customization/Theme/z-index" tags={['todo']} />
+<Meta title="Customization/Theme/z-index" tags={['beta']} />
 
-<PageHeader title="z-index" status="todo" />
+<PageHeader
+  title="z-index"
+  status="beta"
+  description="A few fixed layers, from bars to snackbars, with Tailwind's z classes; modals use the browser's top layer."
+/>
+
+MUI keeps its layers in `theme.zIndex` (app bar 1100, drawer 1200, modal 1300, snackbar 1400, tooltip 1500). PuniUI uses Tailwind's `z-*` classes, and the stacking is small, because the modal components do not need a z-index at all.
+
+## The layers
+
+| Class     | Components                                                                                                                                                                                                  |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `z-10`    | Bars and things stuck in place: App Bar, Bottom Navigation, Fab Bar, the sticky Table header. Also raised parts inside a component, such as CardActions over a CardActionArea, the Slider thumb or a Badge. |
+| `z-20`    | Tooltip.                                                                                                                                                                                                    |
+| `z-30`    | Lists that open from a field: Select, Autocomplete, Menu, the desktop date picker popup.                                                                                                                    |
+| `z-40`    | Backdrop.                                                                                                                                                                                                   |
+| `z-50`    | Popper and Popover, and Snackbar.                                                                                                                                                                           |
+| Top layer | Modal, Dialog and Bottom Sheet: they open a native `<dialog>` with `showModal()`, which the browser draws above everything else on the page, whatever the z-index.                                          |
+
+## Your own layers
+
+Pick from the same steps, so your element lands in the right place: a sticky toolbar is `z-10`, a floating panel `z-50`. When something needs to sit over a modal, put it inside the dialog: nothing outside the top layer can cover it.
+
+A `z-*` only competes with its siblings inside the same stacking context. If an element with `isolate`, a `transform`, an `opacity` below 1 or a `filter` wraps your menu, the menu stays inside it. Popper, Popover and Snackbar render through [Portal](?path=/docs/components-utils-portal--docs), at the end of the page, for that reason; the lists of Select, Autocomplete and Menu open in place, so avoid `overflow-hidden` and stacking contexts on their parents.
+
+To give the layers names, add them to the theme:
+
+<Source
+  language="css"
+  code={"@theme {\n  --z-index-toolbar: 10;\n  --z-index-overlay: 50;\n}\n/* z-(--z-index-toolbar) */"}
+/>

@@ -1,6 +1,46 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as DarkStories from './dark-mode.stories'
 
-<Meta title="Customization/Dark mode" tags={['todo']} />
+<Meta of={DarkStories} />
 
-<PageHeader title="Dark mode" status="todo" />
+<PageHeader title="Dark mode" status="beta" description="A dark palette for every component, switched with one class." />
+
+PuniUI follows shadcn/ui: the `dark` class on `<html>` turns the whole page dark. Under `.dark`, `theme.css` gives every token a dark value, and the components read the tokens, so they change with no prop and no re-render.
+
+<Canvas of={DarkStories.LightAndDark} sourceState="none" />
+
+## Turning it on
+
+<Source language="ts" code={"document.documentElement.classList.toggle('dark', isDark)"} />
+
+The class also sets `color-scheme: dark`, so scrollbars, form controls and the browser's own UI turn dark too.
+
+## Following the system
+
+The theme does not read `prefers-color-scheme` by itself: you decide. To follow the system and remember the user's choice, set the class in a small script in the `<head>`, before the page paints, so it does not flash light first:
+
+<Source
+  language="html"
+  code={"<script>\n  const saved = localStorage.getItem('theme') // 'light', 'dark' or null (follow the system)\n  const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches\n  document.documentElement.classList.toggle('dark', dark)\n</script>"}
+/>
+
+## Part of the page
+
+The class works on any element: everything inside it is dark. Storybook's Theme toolbar does this to each story, and it is how this page shows both modes side by side.
+
+<Canvas of={DarkStories.Toggling} />
+
+Set `bg-background text-foreground` on that element too: the page background comes from `body`, outside it.
+
+## Dark styles of your own
+
+Use Tailwind's `dark:` variant. The theme defines it as `@custom-variant dark (&:is(.dark *))`, so it matches elements **inside** a `.dark` element, not the `.dark` element itself.
+
+<Source language="tsx" code={"<img className=\"dark:brightness-90\" src={photo} alt=\"\" />"} />
+
+Prefer the tokens when you can: `text-success-ink` is already readable in both modes, where `text-green-700 dark:text-green-300` needs two classes and a contrast check each.
+
+## Dark palette
+
+The dark palette is a deep blue-grey (`#131f24` page, `#202f36` cards) rather than black. The primary purple keeps its value for fills, while the colours used as text get lighter variants (`--primary-ink` becomes lilac), so text stays at AA contrast. See [Color](?path=/docs/customization-color--docs).

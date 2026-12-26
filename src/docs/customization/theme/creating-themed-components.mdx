@@ -1,6 +1,53 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ThemedStories from './creating-themed-components.stories'
 
-<Meta title="Customization/Theme/Creating themed components" tags={['todo']} />
+<Meta of={ThemedStories} />
 
-<PageHeader title="Creating themed components" status="todo" />
+<PageHeader
+  title="Creating themed components"
+  status="beta"
+  description="Build your own component in the PuniUI style: theme tokens, cva variants, the colour variables and a className."
+/>
+
+MUI creates themed components with `styled()` and theme slots. In PuniUI a component is a function that puts Tailwind classes together, the same way the library's own components are written. This page builds a small `Stat` card.
+
+<Canvas of={ThemedStories.Basic} />
+
+<Controls of={ThemedStories.Basic} />
+
+## 1. Use the tokens
+
+Write colours with the theme's tokens (`bg-card`, `border-border`, `text-muted-foreground`), never fixed colours. The component then follows the palette, custom themes and dark mode with no extra code.
+
+## 2. Variants with cva
+
+`cva` turns props into classes and gives the props their types:
+
+<Source
+  language="tsx"
+  code={"import { cva, type VariantProps } from 'class-variance-authority'\nimport { colorVars } from './button'\n\nconst statVariants = cva('flex flex-col gap-1 rounded-2xl border-2 border-b-4 p-4', {\n  variants: {\n    variant: {\n      outlined: 'border-border bg-card text-card-foreground',\n      filled:\n        'border-[color:var(--btn-shadow,var(--primary-shadow))] bg-[color:var(--btn,var(--primary))] text-[color:var(--btn-fg,var(--primary-foreground))]',\n    },\n    color: colorVars,\n  },\n  defaultVariants: { variant: 'outlined' },\n})"}
+/>
+
+## 3. The color prop
+
+`colorVars` (from `button.tsx`) sets `--btn`, `--btn-fg`, `--btn-shadow` and `--btn-ink` for each colour. Read them with a fallback, `var(--btn, var(--primary))`, so the component has a default look and takes every `color` the other components take. Write the `[color:…]` hint inside arbitrary values, so tailwind-merge knows they are colours.
+
+<Canvas of={ThemedStories.Variants} />
+
+## 4. className last
+
+Spread the other props and merge `className` last with `cn`, so the user's classes win:
+
+<Source
+  language="tsx"
+  code={"type StatProps = HTMLAttributes<HTMLDivElement> & VariantProps<typeof statVariants> & { label: string; value: string }\n\nexport function Stat({ label, value, variant, color, className, ...props }: StatProps) {\n  return (\n    <div className={cn(statVariants({ variant, color }), className)} {...props}>\n      <span className=\"text-xs font-extrabold tracking-widest uppercase\">{label}</span>\n      <span className=\"font-display text-3xl font-bold\">{value}</span>\n    </div>\n  )\n}"}
+/>
+
+## Checklist
+
+- Tokens, not hex values; `-ink` tokens for coloured text.
+- Write every class in full: Tailwind cannot see classes built with template strings.
+- `focus-visible` outline on anything interactive (`focusRing` in `button.tsx`), and native elements where they exist.
+- `motion-reduce:` on any motion.
+- A story for each variant, and a docs page with a status tag.

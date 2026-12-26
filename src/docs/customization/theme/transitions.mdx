@@ -1,6 +1,54 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TransitionsStories from './transitions.stories'
 
-<Meta title="Customization/Theme/Transitions" tags={['todo']} />
+<Meta of={TransitionsStories} />
 
-<PageHeader title="Transitions" status="todo" />
+<PageHeader
+  title="Transitions"
+  status="beta"
+  description="Short, ease-out motion: Tailwind's transition classes, a few keyframe animations in the theme, and transition components."
+/>
+
+MUI keeps durations and easings in `theme.transitions` and creates transitions with `theme.transitions.create()`. PuniUI has no theme object: components use Tailwind's `transition-*`, `duration-*` and `ease-*` classes, and the theme adds keyframe animations as `--animate-*` tokens.
+
+## Durations
+
+| Duration  | Used for                                                                                                                          |
+| --------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| 150–200ms | Most state changes: colours, borders, the Accordion panel, Modal and Dialog fades, the Transitions components' default `timeout`. |
+| 300ms     | Things that travel further: the Tabs, Segmented and Toggle Button indicators, the Bottom Sheet, the Speed Dial.                   |
+| 500ms     | The Progress bar's value.                                                                                                         |
+
+Easing is `ease-out` almost everywhere: motion starts fast and settles, so the interface feels quick.
+
+<Canvas of={TransitionsStories.Utilities} />
+
+## Keyframe animations
+
+`theme.css` defines these in `@theme`, so each is an `animate-*` class:
+
+<Canvas of={TransitionsStories.Keyframes} />
+
+- `animate-pop-in`: something appearing, with a small overshoot (the Speed Dial, FAB badges).
+- `animate-bounce-in`: a bounce without fading, for the current Bottom Navigation icon.
+- `animate-slide-up`: a bar coming up from the bottom (Fab Bar).
+- `animate-month-next` and `animate-month-previous`: the calendar's new month sliding in from its side.
+- `animate-progress-indeterminate`: the progress bar without a value.
+
+Add your own in the same way:
+
+<Source
+  language="css"
+  code={"@theme {\n  --animate-wiggle: wiggle 300ms ease-in-out;\n\n  @keyframes wiggle {\n    25% {\n      rotate: -6deg;\n    }\n    75% {\n      rotate: 6deg;\n    }\n  }\n}"}
+/>
+
+## Transition components
+
+For elements that mount and unmount, [Fade, Grow, Slide and Collapse](?path=/docs/components-utils-transitions--docs) play an enter and an exit transition; `timeout` sets the duration.
+
+<Canvas of={TransitionsStories.TransitionComponents} />
+
+## Reduced motion
+
+With the system's reduced motion setting, the theme's base layer cuts every animation and transition to almost nothing, and the Transitions components skip theirs. Components that loop or travel also add `motion-reduce:` classes. Keep motion decorative: nothing should depend on seeing it.

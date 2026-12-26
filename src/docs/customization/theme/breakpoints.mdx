@@ -1,6 +1,47 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as BreakpointsStories from './breakpoints.stories'
 
-<Meta title="Customization/Theme/Breakpoints" tags={['todo']} />
+<Meta of={BreakpointsStories} />
 
-<PageHeader title="Breakpoints" status="todo" />
+<PageHeader
+  title="Breakpoints"
+  status="beta"
+  description="Tailwind's default breakpoints, mobile first: a prefix applies from that width up."
+/>
+
+PuniUI does not change Tailwind's breakpoints. MUI's are `xs`, `sm` (600px), `md` (900px), `lg` (1200px) and `xl` (1536px); Tailwind's are below, and there is no `xs`: classes without a prefix are the phone layout. Resize the window to see the table change.
+
+<Canvas of={BreakpointsStories.Live} />
+
+## In CSS
+
+Write the phone layout first, then add prefixes for wider screens. `max-*` prefixes (`max-md:`) apply below a width.
+
+<Canvas of={BreakpointsStories.Responsive} />
+
+<Source language="tsx" code={"<div className=\"grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4\">"} />
+
+Layout components take objects per breakpoint, with the same names: `<Stack direction={{ base: 'column', md: 'row' }}>`, and `columns` and `spacing` on Grid and Masonry.
+
+## In JavaScript
+
+`useMediaQuery(query)` (in `src/hooks/use-media-query.ts`) re-renders when a query starts or stops matching. `XL_QUERY` is Tailwind's `xl`, which the date picker uses to switch between a bottom sheet on phones and a popover on desktop.
+
+<Source
+  language="tsx"
+  code={"import { useMediaQuery, XL_QUERY } from './hooks/use-media-query'\n\nconst desktop = useMediaQuery(XL_QUERY)\nconst tablet = useMediaQuery('(min-width: 48rem)')"}
+/>
+
+Prefer CSS when only the look changes; use the hook when the elements change.
+
+## Custom breakpoints
+
+Override or add them in `@theme`, after the theme:
+
+<Source
+  language="css"
+  code={"@theme {\n  --breakpoint-xs: 30rem; /* adds xs: */\n  --breakpoint-2xl: 100rem; /* moves 2xl: */\n}"}
+/>
+
+If you move `xl`, update `XL_QUERY` too. See [Container queries](?path=/docs/customization-theme-container-queries--docs) to respond to the space a component has instead of the window.

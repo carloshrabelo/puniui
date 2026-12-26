@@ -1,6 +1,59 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 
-<Meta title="Customization/Theme/Components" tags={['todo']} />
+<Meta title="Customization/Theme/Components" tags={['beta']} />
 
-<PageHeader title="Components" status="todo" />
+<PageHeader
+  title="Components"
+  status="beta"
+  description="Change a component's default props, styles and variants: with className, a wrapper, or by editing its source."
+/>
+
+MUI customizes components through `theme.components`: `defaultProps`, `styleOverrides` and new `variants`. PuniUI follows shadcn/ui instead: the components are files in your project (`src/components/ui`), styled with Tailwind classes and `cva`, so you change them where they are.
+
+## One instance: className
+
+Every component takes `className`, merged last with `cn` (clsx and tailwind-merge), so your classes win over the defaults:
+
+<Source language="tsx" code={"<Button className=\"rounded-full px-8\">Join</Button>"} />
+
+Some components also take classes for their inner parts, such as `popoverClassName` or `containerClassName`; their API tables list them.
+
+## Default props: a wrapper
+
+To change a default everywhere, wrap the component once and use the wrapper:
+
+<Source
+  language="tsx"
+  code={"import { TextField, type TextFieldProps } from './components/ui/text-field'\n\nexport function AppTextField(props: TextFieldProps) {\n  return <TextField size=\"small\" fullWidth {...props} />\n}"}
+/>
+
+Inside a [Button Group](?path=/docs/components-inputs-button-group--docs), buttons read `variant`, `color`, `size` and `disabled` from the group, which sets defaults for one area.
+
+## Style overrides: edit the variants
+
+The styles are the Tailwind classes in each component file, most of them in a `cva` definition; the shared ones are exported (`buttonVariants`, `cardVariants`, `typographyVariants`, `inputBoxVariants`…). To change the look everywhere, edit those classes:
+
+<Source
+  language="tsx"
+  code={"// src/components/ui/card.tsx\nexport const cardVariants = cva('relative rounded-3xl p-5 …', { … })"}
+/>
+
+The exported classes also style other elements, for example a link that looks like a button:
+
+<Source language="tsx" code={"<a href=\"/join\" className={buttonVariants({ variant: 'secondary', size: 'large' })}>\n  Join\n</a>"} />
+
+## New variants
+
+Add a key to the variant, and its type follows:
+
+<Source
+  language="tsx"
+  code={"variant: {\n  primary: …,\n  secondary: …,\n  ghost: …,\n  // new\n  soft: 'bg-[color:var(--btn,var(--primary))]/15 text-[color:var(--btn-ink,var(--primary-ink))] hover:bg-[color:var(--btn,var(--primary))]/25',\n},"}
+/>
+
+Read the colour variables (`--btn`, `--btn-fg`, `--btn-shadow`, `--btn-ink`) instead of fixed colours, and the new variant works with every `color`. Then add it to the component's stories, so the docs show it.
+
+## Global tokens
+
+To change something across all components, such as the primary colour or the corner radius, change the theme, not each component. See [Theming](?path=/docs/customization-theme-theming--docs).
