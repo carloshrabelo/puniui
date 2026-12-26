@@ -1,6 +1,7 @@
 import type { StorybookConfig } from '@storybook/react-vite'
 import remarkGfm from 'remark-gfm'
 import { navigationOrder } from './navigation.ts'
+import { phosphorIconsCss } from './phosphor-icons.ts'
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
@@ -17,7 +18,8 @@ const config: StorybookConfig = {
   managerHead: (head) => `${head}
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />`,
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <style>${phosphorIconsCss}</style>`,
   storySorts: [{ order: navigationOrder }],
   tags: {
     // HIDE_TODO=true hides the pages that are still To Do from the sidebar.

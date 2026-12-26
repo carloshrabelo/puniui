@@ -1,5 +1,6 @@
 import '@fontsource-variable/fredoka'
 import '@fontsource-variable/nunito'
+import { Moon, Sun } from '@phosphor-icons/react'
 import { createElement, useEffect } from 'react'
 import { Button } from 'storybook/internal/components'
 import { DOCS_RENDERED, STORIES_EXPAND_ALL, STORY_RENDERED } from 'storybook/internal/core-events'
@@ -40,32 +41,6 @@ addons.register('puniui/expand-sidebar', (api) => {
   api.on(STORY_RENDERED, expandOnce)
 })
 
-// Sun and moon, drawn like the PuniUI icons (24px grid, round caps).
-const svg = (children: ReturnType<typeof createElement>[]) =>
-  createElement(
-    'svg',
-    {
-      width: 16,
-      height: 16,
-      viewBox: '0 0 24 24',
-      fill: 'none',
-      stroke: 'currentColor',
-      strokeWidth: 2,
-      strokeLinecap: 'round',
-      'aria-hidden': true,
-    },
-    ...children,
-  )
-const sun = () =>
-  svg([
-    createElement('circle', { key: 'c', cx: 12, cy: 12, r: 4 }),
-    createElement('path', {
-      key: 'r',
-      d: 'M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
-    }),
-  ])
-const moon = () => svg([createElement('path', { key: 'm', d: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z' })])
-
 // One button in the toolbar switches everything: Storybook's UI, the docs pages and the components.
 function ModeToggle() {
   const api = useStorybookApi()
@@ -85,7 +60,7 @@ function ModeToggle() {
   return createElement(
     Button,
     { variant: 'ghost', padding: 'small', ariaLabel: `Switch to ${next} mode`, onClick: () => updateGlobals({ theme: next }) },
-    mode === 'dark' ? moon() : sun(),
+    createElement(mode === 'dark' ? Moon : Sun, { size: 16, weight: 'bold', 'aria-hidden': true }),
   )
 }
 
