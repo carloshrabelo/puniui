@@ -1,6 +1,28 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Discover more/Related projects" tags={['todo']} />
+<Meta title="Discover more/Related projects" tags={['beta']} />
 
-<PageHeader title="Related projects" status="todo" />
+<PageHeader title="Related projects" status="beta" description="The projects PuniUI builds on or takes ideas from." />
+
+## Built on
+
+- [shadcn/ui](https://ui.shadcn.com): the model PuniUI follows, components as source you own, and the token names of the theme.
+- [Tailwind CSS](https://tailwindcss.com): all the styling, and the theme's tokens as utilities.
+- [React](https://react.dev): the components are React 19 function components.
+- [class-variance-authority](https://cva.style): the variants of each component (`variant`, `size`, `color`…).
+- [tailwind-merge](https://github.com/dcastil/tailwind-merge) and [clsx](https://github.com/lukeed/clsx): `cn`, which lets a `className` override the defaults.
+
+## Ideas from
+
+- [MUI](https://mui.com): the component names and props, and the structure of this documentation. No code comes from it.
+
+## Used for the docs
+
+- [Storybook](https://storybook.js.org): this documentation site.
+- [Phosphor Icons](https://phosphoricons.com): the icons in the examples. The components ship their own few inline icons.
+- [Fontsource](https://fontsource.org): the Nunito and Fredoka fonts.
+
+## Not used
+
+PuniUI has no headless library underneath (stock shadcn/ui uses Radix UI). Its components rely on native elements (`<dialog>`, `<details>`, native inputs) and a few small hooks of their own. You can still use Radix-based shadcn/ui components next to them.
