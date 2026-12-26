@@ -1,6 +1,49 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TextFieldStories from './text-field.stories'
 
-<Meta title="Components/Inputs/Text Field" tags={['todo']} />
+<Meta of={TextFieldStories} />
 
-<PageHeader title="Text Field" status="todo" />
+<PageHeader title="Text Field" status="beta" description="A text input with a label, adornments and helper text." />
+
+<Canvas of={TextFieldStories.Basic} />
+
+<Controls of={TextFieldStories.Basic} />
+
+## Helper text and errors
+
+`helperText` goes under the field and is read with it. With `error`, the border and the text turn red and the input gets `aria-invalid`; the message explains how to fix it. `required` adds an asterisk to the label.
+
+<Canvas of={TextFieldStories.HelperAndError} />
+
+## Adornments
+
+`startAdornment` and `endAdornment` put an icon, a unit or a button inside the box. A field whose label is obvious from an icon can keep the label for screen readers only with `hideLabel`.
+
+<Canvas of={TextFieldStories.Adornments} />
+
+## Sizes
+
+<Canvas of={TextFieldStories.Sizes} />
+
+## Multiline
+
+With `multiline`, a textarea that the user can make taller. `rows` sets its starting height.
+
+<Canvas of={TextFieldStories.Multiline} />
+
+## Disabled
+
+<Canvas of={TextFieldStories.Disabled} />
+
+## Width
+
+The field is at most 320px wide; `fullWidth` makes it fill its container. Other input props (`type`, `name`, `autoComplete`, `inputMode`…) go to the `<input>`.
+
+## Building your own field
+
+`Field` (label, helper text and the ids that connect them), `inputBoxVariants` (the box) and `bareInput` (the input inside) are exported from `field.tsx`. Select, Autocomplete and Number Field are built from them.
+
+## API
+
+<ArgTypes of={TextFieldStories} />
