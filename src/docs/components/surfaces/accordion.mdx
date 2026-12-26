@@ -38,6 +38,8 @@ With `exclusive`, opening a panel closes the others. Single accordions can do th
 
 It is a native `<details>` with a `<summary>`: the header is a button that screen readers announce as expanded or collapsed, Enter and Space toggle it, and the browser's find-in-page opens a closed panel that contains the text.
 
+The panel slides open and closed with CSS alone (`::details-content` and `interpolate-size`); browsers without them open it at once, and so does the reduced motion setting.
+
 ## API
 
 <ArgTypes of={AccordionStories} />

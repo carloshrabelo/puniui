@@ -62,6 +62,11 @@ export function Accordion({
       }}
       className={cn(
         'group/accordion bg-card text-card-foreground',
+        // Opening and closing slide the panel's height (0 ↔ auto) and fade it. Where the browser lacks
+        // `interpolate-size` or `::details-content`, the panel just opens and closes at once.
+        '[interpolate-size:allow-keywords] [&::details-content]:h-0 [&::details-content]:overflow-y-clip [&::details-content]:opacity-0',
+        '[&::details-content]:[transition:height_200ms_ease-out,opacity_200ms_ease-out,content-visibility_200ms_allow-discrete]',
+        'open:[&::details-content]:h-auto open:[&::details-content]:opacity-100 motion-reduce:[&::details-content]:transition-none',
         group ? 'not-last:border-b-2 not-last:border-border' : 'rounded-2xl border-2 border-b-4 border-border',
         className,
       )}
