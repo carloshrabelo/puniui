@@ -10,6 +10,7 @@ import {
   shiftMonth,
   todayIso,
   weekdayIndex,
+  weekStart,
 } from '../../lib/dates'
 import { cn } from '../../lib/utils'
 import { IconButton } from './button'
@@ -27,6 +28,8 @@ export type CalendarPickerProps = {
   weekStartsOn?: number
   previousMonthLabel?: string
   nextMonthLabel?: string
+  /** Picks whole weeks: the selected day's week is highlighted, and a click selects the first day of its week. */
+  selectWeek?: boolean
   className?: string
 }
 
@@ -46,8 +49,10 @@ export function CalendarPicker({
   weekStartsOn = 1,
   previousMonthLabel = 'Previous month',
   nextMonthLabel = 'Next month',
+  selectWeek = false,
   className,
 }: CalendarPickerProps) {
+  const selectedWeek = selectWeek ? weekStart(value, weekStartsOn) : null
   const [focused, setFocused] = useState(value)
   /** Direction of the last month change, for the enter animation (-1 previous, 1 next). */
   const [direction, setDirection] = useState<-1 | 0 | 1>(0)
@@ -132,7 +137,8 @@ export function CalendarPicker({
         role="group"
         aria-label={formatMonthYear(month, locale)}
         className={cn(
-          'grid touch-pan-y grid-cols-7 gap-1',
+          'grid touch-pan-y grid-cols-7',
+          selectWeek ? 'gap-y-1' : 'gap-1',
           direction === 1 && 'motion-safe:animate-month-next',
           direction === -1 && 'motion-safe:animate-month-previous',
         )}
@@ -153,8 +159,9 @@ export function CalendarPicker({
           </span>
         ))}
         {cells.map((day) => {
-          const selected = day === value
+          const selected = selectedWeek ? weekStart(day, weekStartsOn) === selectedWeek : day === value
           const outside = monthStart(day) !== month
+          const column = weekdayIndex(day, weekStartsOn)
           return (
             <button
               key={day}
@@ -164,9 +171,12 @@ export function CalendarPicker({
               aria-pressed={selected}
               aria-current={day === today ? 'date' : undefined}
               aria-label={formatFullDate(day, locale)}
-              onClick={() => onSelect(day)}
+              onClick={() => onSelect(selectWeek ? weekStart(day, weekStartsOn) : day)}
               className={cn(
                 'relative flex h-9 cursor-pointer items-center justify-center rounded-xl text-sm font-bold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
+                // A selected week is one band: square inner corners.
+                selectedWeek && selected && column !== 0 && 'rounded-l-none',
+                selectedWeek && selected && column !== 6 && 'rounded-r-none',
                 selected
                   ? 'bg-primary text-primary-foreground'
                   : outside

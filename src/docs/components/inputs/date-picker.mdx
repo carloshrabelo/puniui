@@ -7,7 +7,7 @@ import * as DatePickerStories from './date-picker.stories'
 <PageHeader
   title="Date Picker"
   status="beta"
-  description="A month calendar to pick a day, and date fields that open it. Not part of MUI's core (MUI keeps it in MUI X)."
+  description="A month calendar to pick a day, week, month, quarter or year, and fields that open it, with or without a time. Not part of MUI's core (MUI keeps it in MUI X)."
 />
 
 <Canvas of={DatePickerStories.Calendar} />
@@ -30,11 +30,31 @@ Month and weekday names come from `Intl` in the given `locale`. `weekStartsOn` s
 
 <Canvas of={DatePickerStories.Field} />
 
+Like the other fields, it takes `helperText`, `error`, `required`, `disabled` and `size`, and `name` sends the day with a form.
+
+<Canvas of={DatePickerStories.FieldStates} />
+
 ## Range
 
 `RangeFields` puts a "From" and a "To" field side by side. Rename them with `fromLabel` and `toLabel`.
 
 <Canvas of={DatePickerStories.Range} />
+
+## Week, month, quarter and year
+
+`PeriodField` picks a whole period: `period="week"` shows the calendar with whole weeks, and `month`, `quarter` and `year` show a grid with arrows to change the year (or the 12 years shown). The value is the first day of the period, and the field shows it as "Dec 7 – 13, 2026", "December 2026", "Q4 2026" or "2026".
+
+<Canvas of={DatePickerStories.Periods} />
+
+`PeriodPicker` is the grid on its own; arrow keys move in it. `CalendarPicker` takes `selectWeek` for the week mode.
+
+<Canvas of={DatePickerStories.PeriodGrid} />
+
+## Date and time
+
+`DateTimeField` puts a date field and a [time field](?path=/docs/components-inputs-time-picker--docs) side by side, in a fieldset named by `label`, for one `YYYY-MM-DDTHH:mm` value. `hour12`, `seconds` and `minuteStep` go to the time field.
+
+<Canvas of={DatePickerStories.DateAndTime} />
 
 ## API
 
