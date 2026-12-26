@@ -1,0 +1,37 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as QrCodeStories from './qr-code.stories'
+
+<Meta of={QrCodeStories} />
+
+<PageHeader title="QR Code" status="beta" description="A QR Code drawn as SVG in the theme's colours, for links, tickets and logins." />
+
+<Canvas of={QrCodeStories.Basic} />
+
+<Controls of={QrCodeStories.Basic} />
+
+## Encoding
+
+`value` is encoded as UTF-8 by PuniUI's own encoder (`src/lib/qr.ts`, no dependency): byte mode, versions 1 to 40, picked to fit, with the mask chosen by the standard penalty rules. `errorLevel` sets how much of the code can be damaged or covered and still scan: L 7%, M 15% (default), Q 25%, H 30%. A higher level makes a denser code.
+
+<Canvas of={QrCodeStories.Levels} />
+
+## Colours and icon
+
+`color` and `bgColor` take any CSS colour or theme variable; they default to the foreground and card colours, so the code follows dark mode. Keep a strong contrast, and dark modules on a light background for older scanners. `icon` puts a picture in the middle (about a fifth of the width, or `iconSize`); use `errorLevel="H"` so the covered part can be recovered.
+
+<Canvas of={QrCodeStories.Colours} />
+
+## Status
+
+For codes that expire, such as a login: `loading` shows a spinner, `expired` a message and a refresh button (`onRefresh`), `scanned` a check. The code fades behind the overlay.
+
+<Canvas of={QrCodeStories.Status} />
+
+## Accessibility
+
+The code is an image named "QR code: " followed by `value` (or `label`), so screen reader users get the link too. Next to a code, give the link or the information as text as well: not everyone can scan.
+
+## API
+
+<ArgTypes of={QrCodeStories} />
