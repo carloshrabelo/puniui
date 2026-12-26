@@ -1,6 +1,37 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ImageListStories from './image-list.stories'
 
-<Meta title="Components/Layout/Image List" tags={['todo']} />
+<Meta of={ImageListStories} />
 
-<PageHeader title="Image List" status="todo" />
+<PageHeader title="Image List" status="beta" description="A grid of images, such as photos of past events." />
+
+<Canvas of={ImageListStories.Standard} />
+
+<Controls of={ImageListStories.Standard} />
+
+## Standard
+
+Equal cells: `cols` columns, rows `rowHeight` px tall, `gap` between them. Images (`<img>`) fill their cell and are cropped to fit; give each one an `alt`.
+
+## Quilted
+
+With `variant="quilted"`, an `ImageListItem` can take several columns (`cols`) and rows (`rows`), for a mosaic.
+
+<Canvas of={ImageListStories.Quilted} />
+
+## Masonry
+
+With `variant="masonry"`, images keep their own height and pack into columns. For other content than images, see [Masonry](?path=/docs/components-lab-masonry--docs).
+
+<Canvas of={ImageListStories.MasonryVariant} />
+
+## Titles
+
+`ImageListItemBar` puts a title, a subtitle and an action over the image on a dark gradient (`bottom` or `top`), or under it (`below`).
+
+<Canvas of={ImageListStories.WithTitles} />
+
+## API
+
+<ArgTypes of={ImageListStories} />
