@@ -206,6 +206,13 @@
   --color-info-ink: var(--info-ink);
 }
 
+/* BorderBeam's light: a conic gradient that turns around the element's centre. */
+@keyframes puni-border-beam {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

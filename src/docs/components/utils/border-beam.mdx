@@ -1,0 +1,33 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as BorderBeamStories from './border-beam.stories'
+
+<Meta of={BorderBeamStories} />
+
+<PageHeader title="Border Beam" status="beta" description="A light that travels around the border of an element." />
+
+<Canvas of={BorderBeamStories.Basic} />
+
+<Controls of={BorderBeamStories.Basic} />
+
+## Usage
+
+Wrap the element and give `BorderBeam` the same rounding (`className="rounded-2xl"`). The light runs on the outer `borderWidth` pixels (2, the theme's border), so it travels over the element's own border. `duration` is the seconds for one lap and `length` how much of the lap it covers. Use it sparingly, on one thing at a time: a new feature, a live item.
+
+## Colours
+
+`color` takes a theme colour, so the light follows dark mode and custom themes.
+
+<Canvas of={BorderBeamStories.Colours} />
+
+<Canvas of={BorderBeamStories.OnAButton} />
+
+## Motion and accessibility
+
+The light is decorative and hidden from screen readers. It stops when the user asked for less motion, and with `paused`. It is a spinning conic gradient behind a mask that only shows the border ring, so it needs no JavaScript to animate; a ResizeObserver only keeps the gradient as large as the element.
+
+The `puni-border-beam` keyframes are in `theme.css`, so the component injects no `<style>` and works under a strict [Content Security Policy](?path=/docs/how-to-guides-content-security-policy--docs).
+
+## API
+
+<ArgTypes of={BorderBeamStories} />
