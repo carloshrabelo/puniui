@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from 'class-variance-authority'
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react'
+import { type AnchorHTMLAttributes, type ButtonHTMLAttributes, createContext, type ReactNode, useContext } from 'react'
 import { cn } from '../../lib/utils'
 import { Spinner } from './spinner'
 
@@ -8,7 +8,8 @@ export const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2
 // Each colour sets the button's own variables; the variants read them and fall back to the default look when no colour
 // is chosen (primary fill, cyan secondary text, grey ghost text).
 //   --btn: fill   --btn-fg: text on the fill   --btn-shadow: 3D base   --btn-ink: the colour as text
-const color = {
+/** Colour variables (`--btn`, `--btn-fg`, `--btn-shadow`, `--btn-ink`) of each colour. Form controls use them too. */
+export const colorVars = {
   primary:
     '[--btn:var(--primary)] [--btn-fg:var(--primary-foreground)] [--btn-shadow:var(--primary-shadow)] [--btn-ink:var(--primary-ink)]',
   success:
@@ -45,7 +46,7 @@ export const buttonVariants = cva(
   {
     variants: {
       variant,
-      color,
+      color: colorVars,
       size: {
         small: 'h-9 gap-1.5 px-3 text-xs',
         medium: 'h-11 gap-2 px-4 text-sm',
@@ -63,7 +64,7 @@ export const iconButtonVariants = cva(
   {
     variants: {
       variant,
-      color,
+      color: colorVars,
       size: { small: 'size-9', medium: 'size-11', large: 'size-13' },
       // Negative margin so the icon lines up with the content edge, as in MUI.
       edge: { start: '-ml-3', end: '-mr-3' },
@@ -96,20 +97,25 @@ type NativeLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'color' | k
 
 export type ButtonProps = ButtonOwnProps & (NativeButtonProps | NativeLinkProps)
 
+/** Defaults that a ButtonGroup gives the buttons inside it. A button's own props win. */
+export type ButtonGroupDefaults = Pick<ButtonOwnProps, 'variant' | 'color' | 'size' | 'disableElevation' | 'disabled'>
+export const ButtonGroupContext = createContext<ButtonGroupDefaults>({})
+
 /** Button with text: 36, 44 (default) or 52px tall. With `href`, it renders a link. */
 export function Button(props: ButtonProps) {
+  const group = useContext(ButtonGroupContext)
   const {
-    variant,
-    color,
-    size,
+    variant = group.variant,
+    color = group.color,
+    size = group.size,
     fullWidth,
-    disableElevation,
+    disableElevation = group.disableElevation,
     startIcon,
     endIcon,
     loading = false,
     loadingIndicator,
     loadingPosition = 'center',
-    disabled = false,
+    disabled = group.disabled ?? false,
     className,
     children,
     ...rest
@@ -168,18 +174,24 @@ export type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
 export function IconButton({
   label,
   icon,
-  variant,
-  color,
-  size,
+  variant: ownVariant,
+  color: ownColor,
+  size: ownSize,
   edge,
-  disableElevation,
+  disableElevation: ownDisableElevation,
   loading = false,
   loadingIndicator,
-  disabled,
+  disabled: ownDisabled,
   type = 'button',
   className,
   ...props
 }: IconButtonProps) {
+  const group = useContext(ButtonGroupContext)
+  const variant = ownVariant ?? group.variant
+  const color = ownColor ?? group.color
+  const size = ownSize ?? group.size
+  const disableElevation = ownDisableElevation ?? group.disableElevation
+  const disabled = ownDisabled ?? group.disabled
   return (
     <button
       type={type}
