@@ -1,6 +1,39 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as PaginationStories from './pagination.stories'
 
-<Meta title="Components/Navigation/Pagination" tags={['todo']} />
+<Meta of={PaginationStories} />
 
-<PageHeader title="Pagination" status="todo" />
+<PageHeader title="Pagination" status="beta" description="Page numbers to move through a long list." />
+
+<Canvas of={PaginationStories.Basic} />
+
+<Controls of={PaginationStories.Basic} />
+
+## First and last
+
+<Canvas of={PaginationStories.FirstAndLast} />
+
+## Ranges
+
+The first and last `boundaryCount` pages are always shown, with `siblingCount` pages on each side of the current one; the gaps become "…". The helper `paginationItems(count, page, siblingCount, boundaryCount)` is exported for custom layouts.
+
+<Canvas of={PaginationStories.Ranges} />
+
+## Sizes
+
+<Canvas of={PaginationStories.Sizes} />
+
+## Links
+
+With `getHref`, each page is a link (rendered with `renderLink`, for your router), so pages can be opened in a new tab and shared. Without it, the controls are buttons that call `onChange`.
+
+<Canvas of={PaginationStories.Links} />
+
+## Accessibility
+
+The controls sit in a `<nav>` named "Pagination" (`label`). The current page has `aria-current="page"`, and each control a name such as "Go to page 4" or "Go to next page"; translate them with `getItemLabel`.
+
+## API
+
+<ArgTypes of={PaginationStories} />
