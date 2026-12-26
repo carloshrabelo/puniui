@@ -7,16 +7,38 @@ import * as DrawerStories from './drawer.stories'
 <PageHeader
   title="Drawer"
   status="beta"
-  description="BottomSheet, a panel that slides up from the bottom, and SideNav, the navigation of a permanent sidebar."
+  description="Drawer, a panel that slides in from an edge of the screen; BottomSheet, the phone sheet; and SideNav, the navigation of a permanent sidebar."
 />
+
+<Canvas of={DrawerStories.SideDrawer} />
+
+## Drawer
+
+`Drawer` slides in from the right over the page, with a `title`, the children and an optional `footer`. It is a [Modal](?path=/docs/components-utils-modal--docs): the focus stays inside, Esc, the ✕ and a click on the backdrop call `onClose` with the reason, and the focus goes back to the button that opened it. Toggle `open`; the exit animation plays on close. `disableBackdropClick` keeps it open on a click outside, e.g. with unsaved changes.
+
+## Placement and size
+
+`placement` picks the edge: `left`, `right` (the default), `top` or `bottom`. `size` (`small`, `medium` or `large`) sets the width, or the height for top and bottom; it never goes past the screen.
+
+<Canvas of={DrawerStories.Placements} />
+
+## Nested drawers
+
+A drawer can open another one inside it. Each closes on its own, Esc closes the top one first, and the focus returns step by step.
+
+<Canvas of={DrawerStories.Nested} />
+
+## Bottom sheet
+
+On phones, `BottomSheet` is the panel that slides up from the bottom, with a handle and a footer for the main action.
 
 <Canvas of={DrawerStories.BottomSheet_} />
 
-## Opening and closing
+### Opening and closing
 
 Render the sheet to open it, and unmount it in `onClose`. Closing (Esc, a click on the backdrop, or the `close` function passed to `footer`) plays the exit animation first and then calls `onClose`.
 
-## Accessibility
+### Accessibility
 
 It uses a native `<dialog>` opened with `showModal()`: focus stays inside, Esc closes it and the page behind does not scroll. Name it with `label`.
 
