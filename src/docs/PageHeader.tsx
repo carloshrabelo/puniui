@@ -16,7 +16,7 @@ export function PageHeader({ title, status, description }: PageHeaderProps) {
         <h1 className="m-0 font-display text-4xl font-bold">{title}</h1>
         <StatusTag status={status} />
       </div>
-      {description && <p className="mt-2 text-lg text-[#555]">{description}</p>}
+      {description && <p className="mt-2 text-lg text-muted-foreground">{description}</p>}
     </header>
   )
 }
