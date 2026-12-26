@@ -1,6 +1,39 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as BreadcrumbsStories from './breadcrumbs.stories'
 
-<Meta title="Components/Navigation/Breadcrumbs" tags={['todo']} />
+<Meta of={BreadcrumbsStories} />
 
-<PageHeader title="Breadcrumbs" status="todo" />
+<PageHeader title="Breadcrumbs" status="beta" description="Where the page sits in the hierarchy, as a trail of links." />
+
+<Canvas of={BreadcrumbsStories.Basic} />
+
+<Controls of={BreadcrumbsStories.Basic} />
+
+## Items
+
+`items` goes from the top level down to the current page. The last item is the current page: plain text with `aria-current="page"`. The others are muted [links](?path=/docs/components-navigation-link--docs), underlined on hover.
+
+## Icons and separators
+
+<Canvas of={BreadcrumbsStories.WithIcon} />
+
+<Canvas of={BreadcrumbsStories.Separator} />
+
+## Collapsed
+
+With more than `maxItems` items (8 by default), the middle ones collapse into a "…" button that shows them all. `itemsBeforeCollapse` and `itemsAfterCollapse` keep the ends.
+
+<Canvas of={BreadcrumbsStories.Collapsed} />
+
+## Routing
+
+Links are plain `<a>`; pass `renderLink` to use your router, as with [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs).
+
+## Accessibility
+
+The trail is a `<nav>` named "Breadcrumb" (`label`) holding an ordered list. Separators are hidden from screen readers.
+
+## API
+
+<ArgTypes of={BreadcrumbsStories} />
