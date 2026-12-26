@@ -4,11 +4,11 @@ import * as IconsStories from './icons.stories'
 
 <Meta of={IconsStories} />
 
-<PageHeader title="Icons" status="beta" description="The few icons the components draw themselves, and Phosphor for everything else." />
+<PageHeader title="Icons" status="beta" description="The icons the components draw themselves, and Phosphor for your app." />
 
 ## Built-in icons
 
-The components need a handful of icons (carets, check, ✕, star…) and draw them in `icons.tsx`, so they do not depend on an icon library. They are exported, for the same look elsewhere. Each one is an `<svg>` that takes any SVG prop, and is hidden from screen readers (`aria-hidden`).
+The components draw the icons they need in `icons.tsx`, so they do not depend on an icon library: carets and arrows, check and ✕, info, warning and the status circles, eye, upload and download, trash, copy, zoom and rotate, play and pause, file, folder, image, user, gear and a few more. They are exported, for the same look in your own components. Each one is an `<svg>` that takes any SVG prop, and is hidden from screen readers (`aria-hidden`).
 
 <Canvas of={IconsStories.BuiltIn} />
 
@@ -20,7 +20,7 @@ Icons have no size of their own: give them one with `size-*`. They draw with `cu
 
 ## Phosphor
 
-For any other icon, use [Phosphor](https://phosphoricons.com) (`@phosphor-icons/react`), as these docs and the `ai` app do. The theme's look is `duotone` for decoration and navigation, and `bold` for small icons in buttons.
+The built-in set covers the components, not an app. For your app's icons, use [Phosphor](https://phosphoricons.com) (`@phosphor-icons/react`), as these docs and the `ai` app do. The theme's look is `duotone` for decoration and navigation, and `bold` for small icons in buttons.
 
 <Source
   language="tsx"
