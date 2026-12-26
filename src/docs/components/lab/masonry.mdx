@@ -1,6 +1,31 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as MasonryStories from './masonry.stories'
 
-<Meta title="Components/Lab/Masonry" tags={['todo']} />
+<Meta of={MasonryStories} />
 
-<PageHeader title="Masonry" status="todo" />
+<PageHeader title="Masonry" status="beta" description="Items of different heights packed in columns, with no gaps under the short ones." />
+
+<Canvas of={MasonryStories.Basic} />
+
+<Controls of={MasonryStories.Basic} />
+
+## Order
+
+It uses CSS columns: items flow down the first column, then the second, and so on (follow the numbers above). Screen readers and the keyboard read them in that order too. When left-to-right order matters, use a [Grid](?path=/docs/components-layout-grid--docs) instead.
+
+## Per breakpoint
+
+`columns` takes an object with values from each breakpoint up. `spacing` uses Tailwind's scale (4 = 16px).
+
+<Canvas of={MasonryStories.Responsive} />
+
+## Pictures
+
+For a list of images, [Image List](?path=/docs/components-layout-image-list--docs) with `variant="masonry"` does the same.
+
+<Canvas of={MasonryStories.Pictures} />
+
+## API
+
+<ArgTypes of={MasonryStories} />
