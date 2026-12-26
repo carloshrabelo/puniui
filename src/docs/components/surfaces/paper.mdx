@@ -1,6 +1,27 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as PaperStories from './paper.stories'
 
-<Meta title="Components/Surfaces/Paper" tags={['todo']} />
+<Meta of={PaperStories} />
 
-<PageHeader title="Paper" status="todo" />
+<PageHeader title="Paper" status="beta" description="A plain surface, the base of cards, menus and panels." />
+
+<Canvas of={PaperStories.Basic} />
+
+<Controls of={PaperStories.Basic} />
+
+## Variants
+
+`outlined` (default) is the [Card](?path=/docs/components-surfaces-card--docs) frame: a 2px border, thicker at the bottom. `elevation` has no border and gets its depth from a shadow, for things that float over the content. `square` removes the rounded corners. Unlike Card, Paper has no padding.
+
+<Canvas of={PaperStories.Variants} />
+
+## Elevation
+
+With `variant="elevation"`, `elevation` goes from 0 (flat) to 3. The theme keeps shadows for floating things, so use the higher levels sparingly.
+
+<Canvas of={PaperStories.Elevation} />
+
+## API
+
+<ArgTypes of={PaperStories} />
