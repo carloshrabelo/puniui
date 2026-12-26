@@ -1,6 +1,25 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as MenubarStories from './menubar.stories'
 
-<Meta title="Components/Navigation/Menubar" tags={['todo']} />
+<Meta of={MenubarStories} />
 
-<PageHeader title="Menubar" status="todo" />
+<PageHeader title="Menubar" status="beta" description="A row of menus, as in a desktop app." />
+
+<Canvas of={MenubarStories.Basic} />
+
+## Menus
+
+`menus` is a list of titles, each with the same items as a [Menu](?path=/docs/components-navigation-menu--docs): actions with icons, shortcut hints, check items, dividers, disabled and danger items.
+
+## Keyboard and pointer
+
+The bar is a single Tab stop. ← and → move along the titles, Home and End jump to the ends, and ↓, Enter or Space open a menu (↑ opens it on its last item). With a menu open, ← and → open the next menu, and hovering another title switches to it. Esc closes the menu and puts the focus back on its title; a click outside closes it too.
+
+## When to use it
+
+A menubar suits editors and tools with many commands. For the main navigation of a site, use links: [Tabs](?path=/docs/components-navigation-tabs--docs), a [Drawer](?path=/docs/components-navigation-drawer--docs) or a [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs).
+
+## API
+
+<ArgTypes of={MenubarStories} />
