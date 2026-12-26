@@ -7,7 +7,7 @@ const fontBase = '"Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif
 const fontCode = 'ui-monospace, "SF Mono", Menlo, monospace'
 
 const brand = (accent: string) =>
-  `<span style="font-family: 'Fredoka Variable', 'Fredoka', ui-rounded, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Puni<span style="color: ${accent}">UI</span></span>`
+  `<span style="display: inline-flex; align-items: center; gap: 10px"><img src="./logo.svg" alt="" width="32" height="32" /><span style="font-family: 'Fredoka Variable', 'Fredoka', ui-rounded, sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Puni<span style="color: ${accent}">UI</span></span></span>`
 
 const shared = {
   brandUrl: './',

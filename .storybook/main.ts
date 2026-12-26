@@ -12,6 +12,12 @@ const config: StorybookConfig = {
     },
   ],
   framework: '@storybook/react-vite',
+  // The logo and the favicons (Storybook picks up public/favicon.svg as its tab icon).
+  staticDirs: ['../public'],
+  managerHead: (head) => `${head}
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />`,
   storySorts: [{ order: navigationOrder }],
   tags: {
     // HIDE_TODO=true hides the pages that are still To Do from the sidebar.

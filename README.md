@@ -1,3 +1,5 @@
+<p align="center"><img src="public/logo.svg" alt="" width="96" height="96" /></p>
+
 # PuniUI
 
 A soft, rounded theme and set of custom components for [shadcn/ui](https://ui.shadcn.com).
