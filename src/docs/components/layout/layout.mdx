@@ -1,0 +1,33 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as LayoutStories from './layout.stories'
+
+<Meta of={LayoutStories} />
+
+<PageHeader title="Layout" status="beta" description="The frame of a page: a header, a side column, the content and a footer." />
+
+<Canvas of={LayoutStories.Basic} />
+
+## Parts
+
+`Layout` stacks its children: `Header` (a 56px bar like the [App Bar](?path=/docs/components-surfaces-app-bar--docs), sticky by default), `Content` (a `<main>` that takes the free space, with the page padding) and `Footer`. With a `Sider` among its children, the Layout turns into a row. Give the outer Layout a height, such as `min-h-dvh`.
+
+## Side column
+
+`Sider` is the side column, an `<aside>` named by `label`, usually with a [Side Navigation](?path=/docs/components-navigation-drawer--docs). Nest a Layout to choose what sits next to it: the header and content (below), or only the content (next example).
+
+<Canvas of={LayoutStories.WithSider} />
+
+<Canvas of={LayoutStories.HeaderOnTop} />
+
+## Collapsing
+
+`collapsible` adds a button at the bottom that narrows the Sider to its icons; it says whether the Sider is expanded (`aria-expanded`). Links inside keep their text for screen readers only, and `useSiderCollapsed()` tells your own content. Keep the state with `collapsed` and `onCollapse`, or start it with `defaultCollapsed`. Set the widths with `widthClassName` and `collapsedWidthClassName`.
+
+`breakpoint` collapses the Sider below a Tailwind breakpoint and expands it above. On phones, a [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs) usually works better than a side column.
+
+<Canvas of={LayoutStories.Responsive} />
+
+## API
+
+<ArgTypes of={LayoutStories} />
