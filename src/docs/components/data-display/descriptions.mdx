@@ -1,0 +1,37 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as DescriptionsStories from './descriptions.stories'
+
+<Meta of={DescriptionsStories} />
+
+<PageHeader title="Descriptions" status="beta" description="Read-only details as label and value pairs, such as the facts of an event." />
+
+<Canvas of={DescriptionsStories.Basic} />
+
+<Controls of={DescriptionsStories.Basic} />
+
+## Items and columns
+
+Each item of `items` has a `label` and its value in `children`. `column` sets how many items share a row, optionally per breakpoint (`{ base: 1, sm: 2, lg: 3 }`, the default). `span` makes an item take 2 to 4 columns from `sm` up, or `all` for the whole row; keep it at most the number of columns.
+
+<Canvas of={DescriptionsStories.Columns} />
+
+## Bordered
+
+`bordered` draws the list in a card frame, with lines between the items and the labels on the muted background. `title` and `extra` (an action, such as an edit button) go above.
+
+<Canvas of={DescriptionsStories.Bordered} />
+
+## Vertical
+
+`layout="vertical"` puts each label above its value, for narrow columns and long values.
+
+<Canvas of={DescriptionsStories.Vertical} />
+
+## Accessibility
+
+It is a description list (`<dl>`, with `<dt>` and `<dd>` in each item), so screen readers announce the pairs. For data to compare across rows, use a [Table](?path=/docs/components-data-display-table--docs).
+
+## API
+
+<ArgTypes of={DescriptionsStories} />
