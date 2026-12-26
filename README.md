@@ -41,6 +41,7 @@ Reimplemented from the `ai` project, or built in its style for the rest of the M
 | `Card`                                        | `src/components/ui/card.tsx`                                      | Components/Surfaces/Card                 |
 | `AppBar`, `AppBarTitle`                       | `src/components/ui/app-bar.tsx`                                   | Components/Surfaces/App Bar              |
 | `BottomNavigation`                            | `src/components/ui/bottom-navigation.tsx`                         | Components/Navigation/Bottom Navigation  |
+| `SpeedDial`                                   | `src/components/ui/speed-dial.tsx`                                | Components/Navigation/Speed Dial         |
 | `BottomSheet`                                 | `src/components/ui/bottom-sheet.tsx`                              | Components/Navigation/Drawer             |
 | `SideNav`                                     | `src/components/ui/side-nav.tsx`                                  | Components/Navigation/Drawer             |
 | `ButtonGroup`                                 | `src/components/ui/button-group.tsx`                              | Components/Inputs/Button Group           |

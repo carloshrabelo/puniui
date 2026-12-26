@@ -1,6 +1,43 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as SpeedDialStories from './speed-dial.stories'
 
-<Meta title="Components/Navigation/Speed Dial" tags={['todo']} />
+<Meta of={SpeedDialStories} />
 
-<PageHeader title="Speed Dial" status="todo" />
+<PageHeader
+  title="Speed Dial"
+  status="beta"
+  description="A floating button that opens a column of smaller ones, for a few related actions."
+/>
+
+<Canvas of={SpeedDialStories.Basic} />
+
+<Controls of={SpeedDialStories.Basic} />
+
+## Opening
+
+The button opens the actions above it, in a cascade from the nearest, and its icon turns into ✕. Each action is a small [floating button](?path=/docs/components-inputs-floating-action-button--docs) with its label next to it; the label can be clicked too. Picking an action, Esc or a click outside closes it. While closed, `hint` shows a speech bubble next to the button saying what it does.
+
+## While an action runs
+
+With `loading`, the button shows a spinner and is disabled. The hint can say what is happening.
+
+<Canvas of={SpeedDialStories.Loading} />
+
+## Without a hint
+
+Actions can be `disabled`.
+
+<Canvas of={SpeedDialStories.Other} />
+
+## Position
+
+Like `Fab`, it does not place itself: give it `fixed` or `absolute` classes through `className`. On phones, keep it above the [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs).
+
+## Keyboard and screen readers
+
+The button says whether the actions are open (`aria-expanded`). From it, Tab or ↑ goes to the nearest action, and ↑ and ↓ move between them; Esc closes and puts the focus back on the button. While closed, the actions cannot be reached (`inert`). With reduced motion, nothing slides or turns.
+
+## API
+
+<ArgTypes of={SpeedDialStories} />
