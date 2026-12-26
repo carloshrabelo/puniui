@@ -1,6 +1,49 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as LinkStories from './link.stories'
 
-<Meta title="Components/Navigation/Link" tags={['todo']} />
+<Meta of={LinkStories} />
 
-<PageHeader title="Link" status="todo" />
+<PageHeader title="Link" status="beta" description="A text link, in the theme's primary ink." />
+
+<Canvas of={LinkStories.Basic} />
+
+<Controls of={LinkStories.Basic} />
+
+## In a sentence
+
+Links are bold and underlined, so they stand out from the text without relying on colour alone. With `color="inherit"`, the link takes the colour of the text around it.
+
+<Canvas of={LinkStories.InText} />
+
+## Underline
+
+Keep the underline inside sentences. `hover` and `none` suit links whose role is clear from where they are, such as a list of links or a footer.
+
+<Canvas of={LinkStories.Underline} />
+
+## Colours
+
+<Canvas of={LinkStories.Colors} />
+
+## External links
+
+With `external`, the link opens in a new tab, shows an arrow and tells screen readers "(opens in a new tab)". Rename that text with `externalText`.
+
+<Canvas of={LinkStories.External} />
+
+## Routing
+
+`render` draws the link with your router, and `linkVariants` gives the classes to any element:
+
+```tsx
+<Link href="/agenda" render={({ href, ...props }) => <RouterLink to={href} {...props} />}>
+  Agenda
+</Link>
+```
+
+For an action that does not go anywhere, use a [Button](?path=/docs/components-inputs-button--docs) (e.g. `variant="ghost"`) instead.
+
+## API
+
+<ArgTypes of={LinkStories} />
