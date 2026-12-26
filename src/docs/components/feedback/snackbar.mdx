@@ -14,6 +14,8 @@ import * as SnackbarStories from './snackbar.stories'
 
 Keep the snackbar in the tree and toggle `open`. It asks to close after `autoHideDuration` (5 seconds by default; `null` keeps it open) and on Esc, calling `onClose` with the reason. The timer pauses while the pointer or the focus is on it, so there is time to read it and press its action. Show one at a time.
 
+To show messages from anywhere in the code, several at once, or with a loading state, use `toast(...)` and the `Toaster` instead: see [Notification](?path=/docs/components-feedback-notification--docs).
+
 ## Action
 
 `action` adds a short action on the right, such as "Undo". Don't put anything there that cannot be done some other way: the snackbar goes away.

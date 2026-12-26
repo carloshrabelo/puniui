@@ -1,0 +1,55 @@
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as NotificationStories from './notification.stories'
+
+<Meta of={NotificationStories} />
+
+<PageHeader
+  title="Notification"
+  status="beta"
+  description="Messages and notifications shown from anywhere in the code, stacked in a corner of the screen."
+/>
+
+<Canvas of={NotificationStories.Messages} />
+
+## Setup
+
+Place one `Toaster` near the root of the app. Then call `toast(...)` or `notify(...)` from anywhere: event handlers, data code, even outside React.
+
+<Source language="tsx" code={"import { Toaster, toast } from './components/ui/toaster'\n\nexport function App() {\n  return (\n    <>\n      <Routes />\n      <Toaster />\n    </>\n  )\n}\n\n// Anywhere:\ntoast.success('Event saved')"} />
+
+## Messages
+
+`toast(message)` shows a short message at the top centre, and `toast.success`, `toast.error`, `toast.warning` and `toast.info` add the status icon. They close after 4 seconds (6 for errors). For a single message tied to one place on the screen, [Snackbar](?path=/docs/components-feedback-snackbar--docs) is also there.
+
+## Loading
+
+`toast.loading` stays until you update it: every call returns an id, and passing it back as `id` changes the toast in place instead of adding one. `toast.promise` does it for you, from loading to success or error.
+
+<Canvas of={NotificationStories.Loading} />
+
+## Notifications
+
+`notify({ title, description, severity, action })` shows a card at the top right, for longer news with actions. It closes after 6 seconds; `duration: null` keeps it until it is closed. `notify.dismiss(id)` closes one, and without an id all of them.
+
+<Canvas of={NotificationStories.Notifications} />
+
+## Placement
+
+`placement` puts a toast at the top or bottom, in the centre or a corner. Each place has its own stack, with the newest next to the edge.
+
+<Canvas of={NotificationStories.Placements} />
+
+## Queue
+
+Each place shows at most `max` toasts (5 by default); the others wait their turn. The timers stop while the pointer or the focus is on a stack, so nothing goes away while it is being read.
+
+<Canvas of={NotificationStories.Queue} />
+
+## Accessibility
+
+Screen readers hear each toast when it appears or changes: errors and warnings at once, the rest when the reader is free. The text is read without moving the focus. Keep the important actions somewhere else on the page too, because a toast goes away by itself; Esc closes the toast that has the focus.
+
+## API
+
+<ArgTypes of={NotificationStories} />
