@@ -1,6 +1,43 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Design resources" tags={['todo']} />
+<Meta title="Getting started/Design resources" tags={['beta']} />
 
-<PageHeader title="Design resources" status="todo" />
+<PageHeader title="Design resources" status="beta" description="The colours, fonts and icons behind the PuniUI look." />
+
+There is no Figma or Sketch kit for PuniUI yet. The source of truth for the design is the theme, `src/styles/theme.css`, and these docs: every example can be inspected in the browser, in light and dark.
+
+## Fonts
+
+- **Nunito** for text, at semibold by default. Free, from Google Fonts; in code, `@fontsource-variable/nunito`.
+- **Fredoka** for headings: rounded and friendly. Free, from Google Fonts; in code, `@fontsource-variable/fredoka`.
+
+## Main colours
+
+| Token                | Light     | Dark      | Use                                         |
+| -------------------- | --------- | --------- | ------------------------------------------- |
+| `--background`       | `#f7f7f7` | `#131f24` | Page background                             |
+| `--foreground`       | `#4b4b4b` | `#f1f7fb` | Text                                        |
+| `--card`             | `#ffffff` | `#202f36` | Surfaces: cards, menus, dialogs             |
+| `--border`           | `#e5e5e5` | `#37464f` | Borders                                     |
+| `--muted-foreground` | `#6f6f6f` | `#9db3bf` | Secondary text                              |
+| `--primary`          | `#6d3fd9` | `#6d3fd9` | Main actions                                |
+| `--primary-shadow`   | `#4e2aa6` | `#4e2aa6` | The darker base under 3D primary buttons    |
+| `--primary-ink`      | `#6d3fd9` | `#c98af5` | Primary as text, readable on the background |
+| `--success`          | `#2b7a3b` | `#2b7a3b` | Success                                     |
+| `--warning`          | `#ffc800` | `#ffc800` | Warning                                     |
+| `--destructive`      | `#c62828` | `#ef5350` | Errors and destructive actions              |
+| `--info`             | `#1769aa` | `#1769aa` | Information                                 |
+| `--badge`            | `#e04fd6` | `#e04fd6` | Counters on buttons (the logo pink)         |
+
+Each status colour also has `-foreground` (text on it), `-shadow` (the 3D base) and `-ink` (the colour as text) tokens. All text pairs meet AA contrast (at least 4.5:1).
+
+## Shape
+
+- Corners are very rounded: `--radius` is `1rem`; cards and dialogs use `rounded-2xl`.
+- Borders are 2px, and raised surfaces and buttons are 3D: a thicker bottom border or a solid shadow under them, instead of a blurred shadow.
+- Only floating panels (popovers, menus, the speed dial) have a soft shadow.
+
+## Icons
+
+The components draw their few icons (carets, check, close…) as inline SVGs in `src/components/ui/icons.tsx`, so they need no icon library. The examples in these docs use [Phosphor Icons](https://phosphoricons.com), whose rounded style matches the theme; any icon set works, since components take icons as React elements.

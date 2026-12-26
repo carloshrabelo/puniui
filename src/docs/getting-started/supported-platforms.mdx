@@ -1,6 +1,57 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Supported platforms" tags={['todo']} />
+<Meta title="Getting started/Supported platforms" tags={['beta']} />
 
-<PageHeader title="Supported platforms" status="todo" />
+<PageHeader title="Supported platforms" status="beta" description="The browsers, React version and tools PuniUI needs." />
+
+## Browsers
+
+PuniUI targets current evergreen browsers. The floor comes from Tailwind CSS 4, which needs:
+
+| Browser                | Version |
+| ---------------------- | ------- |
+| Chrome and Edge        | 111+    |
+| Safari (macOS and iOS) | 16.4+   |
+| Firefox                | 128+    |
+
+Internet Explorer and older browsers are not supported.
+
+### Platform features the components rely on
+
+These are available in every browser above, and the components use them without a fallback:
+
+- `<dialog>` with `showModal()`, for Modal, Dialog and Bottom Sheet.
+- `:has()` in CSS, for field boxes and clickable cards.
+- The `inert` attribute, for closed layers such as the Speed Dial actions.
+- `<details>` and `<summary>`, for Accordion.
+
+### Newer features, with a fallback
+
+Some newer features make things nicer where the browser has them, and degrade quietly elsewhere:
+
+| Feature                                    | Used for                             | Without it                                     |
+| ------------------------------------------ | ------------------------------------ | ---------------------------------------------- |
+| `interpolate-size` and `::details-content` | Accordion open and close animation   | The panel opens and closes at once.            |
+| `field-sizing: content`                    | TextareaAutosize                     | The component measures the text in JavaScript. |
+| `<details name>`                           | Accordion groups with one panel open | Panels open independently.                     |
+
+## React
+
+PuniUI needs **React 19**: components take `ref` as a regular prop and use `<Context value>` as the provider. React 18 is not supported.
+
+## Tailwind CSS
+
+The theme is written for **Tailwind CSS 4** (`@theme`, `@custom-variant`, CSS-first configuration). Tailwind 3 is not supported.
+
+## Server rendering
+
+The components render on the server: floating layers (Portal, Popper, Snackbar) render nothing until the browser takes over, so the server and client markup match. The files have no `'use client'` directive; see **FAQs** for the Next.js App Router.
+
+## TypeScript
+
+The components are written in TypeScript, with typed props. They also work from JavaScript once compiled by your build tool.
+
+## Development
+
+The repository itself uses Node.js 22, pnpm 11, Vite 8, TypeScript 7 and Storybook 11. These matter only to work on PuniUI, not to use its files.

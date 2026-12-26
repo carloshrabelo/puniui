@@ -1,6 +1,59 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
+import * as UsageStories from './usage.stories'
 
-<Meta title="Getting started/Usage" tags={['todo']} />
+<Meta of={UsageStories} />
 
-<PageHeader title="Usage" status="todo" />
+<PageHeader title="Usage" status="beta" description="The basics of working with PuniUI components." />
+
+## Quick start
+
+After the **Installation** steps, import a component from its file and render it:
+
+```tsx
+import { Button } from './components/ui/button'
+import { Card } from './components/ui/card'
+
+export function EventCard() {
+  return (
+    <Card className="flex flex-col gap-3">
+      <h3 className="text-xl font-semibold">Salsa social night</h3>
+      <Button>Going</Button>
+    </Card>
+  )
+}
+```
+
+<Canvas of={UsageStories.QuickStart} />
+
+## Props like MUI
+
+Where an idea exists in MUI, the prop has the MUI name: `variant`, `color` (`primary`, `success`, `warning`, `error`, `info`), `size` (`small`, `medium`, `large`), `disabled`, `fullWidth`, `open` and `onClose`, `value` and `onChange`. Each component page lists its props in the API table at the bottom.
+
+## Styling with `className`
+
+There is no `sx` prop. Every component takes a `className`, merged with `cn()` (clsx and tailwind-merge), so your classes override the defaults instead of fighting them:
+
+```tsx
+<Button className="w-full rounded-full">Buy a ticket</Button>
+```
+
+Use the theme's tokens as Tailwind colours (`bg-card`, `text-muted-foreground`, `border-border`, `text-primary-ink`…), so the result still works in dark mode. To change the look everywhere, change the theme or the component file itself: the code is yours.
+
+## Composition
+
+Components are small and nest. A Card holds a CardHeader and CardActions; a Dialog takes its buttons in `actions`; a Badge wraps the element it sits on. Pass your own elements where a prop takes a `ReactNode`, such as icons:
+
+<Canvas of={UsageStories.Composition} />
+
+## Controlled and uncontrolled
+
+Components with state work both ways, as in React's own inputs: pass `value` and `onChange` (or `open` and `onOpenChange`) to keep the state yourself, or a `defaultValue` (`defaultOpen`, `defaultExpanded`) to let the component keep it.
+
+## Accessibility
+
+The components come with their roles, keyboard support and focus handling. What they cannot know is the text: give icon-only buttons a `label`, fields a `label` (`hideLabel` keeps it for screen readers only), and pictures an `alt`.
+
+## Dark mode
+
+Add the `dark` class to `<html>`. Use the **Theme** button in the Storybook toolbar to see any example in dark mode.

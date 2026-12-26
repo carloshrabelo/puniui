@@ -1,6 +1,115 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Supported components" tags={['todo']} />
+<Meta title="Getting started/Supported components" tags={['beta']} />
 
-<PageHeader title="Supported components" status="todo" />
+<PageHeader title="Supported components" status="beta" description="The MUI components, and what PuniUI offers for each of them." />
+
+PuniUI follows the MUI component list. This table maps each MUI component to the PuniUI component that does the same job, and marks the ones that are not provided. Component names can differ where PuniUI splits a job in two (Toggle Button, Drawer, Progress).
+
+## Inputs
+
+| MUI                    | PuniUI                                       | Notes                                                                |
+| ---------------------- | -------------------------------------------- | -------------------------------------------------------------------- |
+| Autocomplete           | `Autocomplete`                               | Single value, with `freeSolo`. No multiple values yet.               |
+| Button                 | `Button`, `IconButton`                       |                                                                      |
+| Button Group           | `ButtonGroup`                                |                                                                      |
+| Checkbox               | `Checkbox`                                   |                                                                      |
+| Floating Action Button | `Fab`, `FabBar`                              | `FabBar`: a bottom bar that collapses into the button.               |
+| Number Field           | `NumberField`                                |                                                                      |
+| Radio Group            | `RadioGroup`, `Radio`                        |                                                                      |
+| Rating                 | `Rating`                                     |                                                                      |
+| Select                 | `Select`                                     | A custom list with search, or the native `<select>` with `native`.   |
+| Slider                 | `Slider`                                     | One value or a range.                                                |
+| Switch                 | `Switch`                                     |                                                                      |
+| Text Field             | `TextField`, `Field`                         | `Field` builds other fields with the same label and helper text.     |
+| Transfer List          | `TransferList`                               |                                                                      |
+| Toggle Button          | `Segmented`, `ToggleGroup`                   | `Segmented` picks one value; `ToggleGroup` turns several on and off. |
+| Date Picker (MUI X)    | `CalendarPicker`, `DateField`, `RangeFields` | Dates and date ranges. No time picker.                               |
+
+## Data display
+
+| MUI            | PuniUI                                                | Notes                                                |
+| -------------- | ----------------------------------------------------- | ---------------------------------------------------- |
+| Avatar         | `Avatar`, `AvatarGroup`                               |                                                      |
+| Badge          | `Badge`                                               |                                                      |
+| Chip           | `Chip`, `ToggleChip`                                  |                                                      |
+| Divider        | `Divider`                                             |                                                      |
+| Icons          | A few icons in `icons.tsx`                            | Only what the components need. Use any icon library. |
+| Material Icons | Not provided                                          | The docs use Phosphor Icons.                         |
+| List           | `List`, `ListItem`, `ListItemButton`, `ListSubheader` |                                                      |
+| Table          | `Table`, `TableCell`, `TableHeadCell`                 | Sorting headers. No data grid.                       |
+| Tooltip        | `Tooltip`                                             |                                                      |
+| Typography     | `Typography`                                          |                                                      |
+| —              | `Highlight`                                           | Marks the parts of a text that match a search.       |
+
+## Feedback
+
+| MUI      | PuniUI                   | Notes                      |
+| -------- | ------------------------ | -------------------------- |
+| Alert    | `Alert`                  |                            |
+| Backdrop | `Backdrop`               |                            |
+| Dialog   | `Dialog`                 |                            |
+| Progress | `ProgressBar`, `Spinner` | A linear bar and a circle. |
+| Skeleton | `Skeleton`               |                            |
+| Snackbar | `Snackbar`               |                            |
+
+## Surfaces
+
+| MUI       | PuniUI                                                             | Notes |
+| --------- | ------------------------------------------------------------------ | ----- |
+| Accordion | `Accordion`, `AccordionGroup`                                      |       |
+| App Bar   | `AppBar`, `AppBarTitle`                                            |       |
+| Card      | `Card`, `CardHeader`, `CardMedia`, `CardActions`, `CardActionArea` |       |
+| Paper     | `Paper`                                                            |       |
+
+## Navigation
+
+| MUI               | PuniUI                                      | Notes                                           |
+| ----------------- | ------------------------------------------- | ----------------------------------------------- |
+| Bottom Navigation | `BottomNavigation`                          |                                                 |
+| Breadcrumbs       | `Breadcrumbs`                               |                                                 |
+| Drawer            | `SideNav`, `BottomSheet`                    | A side menu on wide screens, a sheet on phones. |
+| Link              | `Link`                                      |                                                 |
+| Menu              | `Menu`, `MenuPopup`, `MenuList`, `MenuItem` |                                                 |
+| Menubar           | `Menubar`                                   |                                                 |
+| Pagination        | `Pagination`                                |                                                 |
+| Speed Dial        | `SpeedDial`                                 |                                                 |
+| Stepper           | `Stepper`                                   |                                                 |
+| Tabs              | `Tabs`                                      |                                                 |
+
+## Layout
+
+| MUI        | PuniUI                                           | Notes |
+| ---------- | ------------------------------------------------ | ----- |
+| Box        | `Box`                                            |       |
+| Container  | `Container`                                      |       |
+| Grid       | `Grid`, `GridItem`                               |       |
+| Stack      | `Stack`                                          |       |
+| Image List | `ImageList`, `ImageListItem`, `ImageListItemBar` |       |
+
+## Lab
+
+| MUI      | PuniUI                     | Notes |
+| -------- | -------------------------- | ----- |
+| Masonry  | `Masonry`                  |       |
+| Timeline | `Timeline`, `TimelineItem` |       |
+
+## Utils
+
+| MUI                 | PuniUI                              | Notes                                        |
+| ------------------- | ----------------------------------- | -------------------------------------------- |
+| Click-Away Listener | `ClickAwayListener`, `useClickAway` |                                              |
+| CSS Baseline        | The theme's base layer              | No component: importing the theme is enough. |
+| Modal               | `Modal`                             | On the native `<dialog>`.                    |
+| No SSR              | `NoSsr`                             |                                              |
+| Popover             | `Popover`                           |                                              |
+| Popper              | `Popper`, `useAnchorPosition`       |                                              |
+| Portal              | `Portal`                            |                                              |
+| Textarea Autosize   | `TextareaAutosize`                  |                                              |
+| Transitions         | `Fade`, `Grow`, `Slide`, `Collapse` | No `Zoom`.                                   |
+| useMediaQuery       | `useMediaQuery`                     | In `src/hooks/use-media-query.ts`.           |
+
+## Not provided
+
+MUI X's Data Grid, Charts, Tree View and the time pickers have no PuniUI version. For a large table with filters and virtual scrolling, use a dedicated library and style it with the theme's tokens.

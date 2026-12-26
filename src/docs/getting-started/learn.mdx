@@ -1,6 +1,23 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Learn" tags={['todo']} />
+<Meta title="Getting started/Learn" tags={['beta']} />
 
-<PageHeader title="Learn" status="todo" />
+<PageHeader title="Learn" status="beta" description="Where to learn the tools PuniUI is built on." />
+
+There are no PuniUI courses or videos yet. These docs are the main resource: every component page has live examples, the code behind them (**Show code**) and the full list of props.
+
+PuniUI stands on other projects, and their docs are the best way to go deeper:
+
+| Topic                        | Resource                                                | Why                                                                                      |
+| ---------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| React                        | [react.dev](https://react.dev)                          | Components, state and hooks. PuniUI needs React 19.                                      |
+| Tailwind CSS                 | [tailwindcss.com/docs](https://tailwindcss.com/docs)    | Every style is a Tailwind class, and the theme is Tailwind 4 CSS.                        |
+| shadcn/ui                    | [ui.shadcn.com](https://ui.shadcn.com)                  | The model PuniUI follows: copied components, `cn()`, `cva` and the token names.          |
+| class-variance-authority     | [cva.style](https://cva.style)                          | How components declare their variants (`variant`, `size`, `color`).                      |
+| MUI                          | [mui.com/material-ui](https://mui.com/material-ui/)     | The structure of these docs and most prop names come from MUI's.                         |
+| WAI-ARIA Authoring Practices | [w3.org/WAI/ARIA/apg](https://www.w3.org/WAI/ARIA/apg/) | The keyboard and screen reader behaviour of menus, tabs, selects and dialogs follows it. |
+
+## Reading the code
+
+The best way to learn a component is to open its file in `src/components/ui`. Each one is a single, commented React file with no hidden layers, so you can see how it handles keyboard, focus and state, and change it.

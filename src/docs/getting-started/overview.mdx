@@ -1,6 +1,47 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Overview" tags={['todo']} />
+<Meta title="Getting started/Overview" tags={['beta']} />
 
-<PageHeader title="Overview" status="todo" />
+<PageHeader
+  title="Overview"
+  status="beta"
+  description="PuniUI is a soft, rounded theme and a set of React components for shadcn/ui, documented like MUI."
+/>
+
+## What it is
+
+PuniUI has two parts:
+
+- **A theme**, `src/styles/theme.css`: a soft, playful and rounded look with chunky borders, 3D buttons, Fredoka headings and Nunito text, in light and dark. It uses the shadcn/ui token names (`--primary`, `--muted`, `--border`…), so stock shadcn/ui components pick it up too.
+- **Components**, in `src/components/ui`: buttons, fields, menus, dialogs, cards, navigation and layout helpers, written in shadcn/ui style. Each one is a plain React file built with Tailwind CSS, `cva` and `cn`, that you copy into your project and own.
+
+The components started as the UI kit of `ai`, a dance-event agenda, and grew to cover the MUI component list.
+
+## Why the MUI structure
+
+These docs follow the navigation of the MUI documentation: the same sections, the same page names, and component props named like MUI's where the idea is the same (`variant`, `color`, `size`, `open`, `onClose`…). If you know MUI, you know where to look and roughly what each component takes.
+
+PuniUI is not MUI, though. There is no Emotion, no `sx` prop and no theme object in JavaScript: styles are Tailwind classes, the theme is CSS variables, and every component takes a `className` that overrides its defaults.
+
+## Principles
+
+- **Own the code.** Like shadcn/ui, the components are source files, not a dependency. Change them when your app needs it.
+- **The platform first.** Native elements where they do the job: `<dialog>` for modals, `<details>` for accordions, `<input type="checkbox">` and `<input type="range">` for checkboxes and sliders.
+- **Accessible by default.** Keyboard support and ARIA roles follow the WAI-ARIA Authoring Practices, and text contrast is AA (at least 4.5:1) in both colour modes.
+- **No shadow, except where something floats.** Surfaces get a thicker bottom border instead; only floating panels have a soft shadow.
+
+## Page statuses
+
+Every page shows a status next to its title and in the sidebar:
+
+| Status      | Meaning                                             |
+| ----------- | --------------------------------------------------- |
+| To Do       | Placeholder; the content still needs to be written. |
+| In Progress | The content is being worked on.                     |
+| Beta        | Usable, but not 100% complete.                      |
+| Done        | The planned content is ready.                       |
+
+## Next steps
+
+Read **Installation** to add PuniUI to a project, then **Usage** for the basics. **Supported components** lists what is available, next to the MUI equivalent.

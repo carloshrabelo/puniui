@@ -1,6 +1,29 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Support" tags={['todo']} />
+<Meta title="Getting started/Support" tags={['beta']} />
 
-<PageHeader title="Support" status="todo" />
+<PageHeader title="Support" status="beta" description="How to ask questions, report bugs and suggest features." />
+
+PuniUI is a small project with no paid support and no community chat yet. Everything goes through the repository: [github.com/carloshrabelo/puniui](https://github.com/carloshrabelo/puniui).
+
+## Report a bug
+
+Open an issue on [GitHub](https://github.com/carloshrabelo/puniui/issues). Search first: someone may have reported it already. A good report has:
+
+- What you did, what you expected, and what happened instead.
+- The component, and the commit of PuniUI you copied it from.
+- The browser and system, for anything visual or keyboard related.
+- A minimal example: the smallest code that shows the problem.
+
+## Suggest a feature
+
+Open an issue too. Say what you are trying to build, not only the prop you want: there may be another way, or a reason to do it differently. Components missing from **Supported components** are good candidates.
+
+## Ask a question
+
+Check these docs and the **FAQs** first. If the answer is not there, open an issue; it may become a new FAQ.
+
+## Contribute
+
+Pull requests are welcome. Commit messages follow Conventional Commits, and the commit hooks format the code with oxfmt, check the types and check the page statuses. The repository's `README.md` explains how to run Storybook and add a page.

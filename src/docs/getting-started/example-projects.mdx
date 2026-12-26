@@ -1,6 +1,18 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Example projects" tags={['todo']} />
+<Meta title="Getting started/Example projects" tags={['beta']} />
 
-<PageHeader title="Example projects" status="todo" />
+<PageHeader title="Example projects" status="beta" description="Projects that use PuniUI, to see it in a real app." />
+
+## The `ai` app
+
+PuniUI comes from `ai`, a dance-event agenda for phones: a feed of event cards, a map, a week strip with dates, filters in bottom sheets, and a floating action button that opens a speed dial. Its UI kit became the first PuniUI components (Button, Switch, Chip, Card, Bottom Sheet, Calendar Picker…), and the rest were built in the same style. Its code is not part of this repository.
+
+## This Storybook
+
+The PuniUI repository itself is the reference project: a React 19, Vite and Tailwind CSS 4 app that imports the theme and every component. Look at `.storybook/preview.tsx` and `.storybook/preview.css` for a minimal setup (fonts, theme import, dark mode class), and at the stories next to each page for working code.
+
+## Starter projects
+
+There are no official starters yet (Vite, Next.js or others). Follow **Installation** in a new project from your framework's own starter.

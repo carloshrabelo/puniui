@@ -1,6 +1,76 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/Installation" tags={['todo']} />
+<Meta title="Getting started/Installation" tags={['beta']} />
 
-<PageHeader title="Installation" status="todo" />
+<PageHeader title="Installation" status="beta" description="Add the PuniUI theme and components to a React project with Tailwind CSS." />
+
+PuniUI is not published to npm yet. Like shadcn/ui, you copy its files into your project: the theme, a few helpers and the components you need. The source is at [github.com/carloshrabelo/puniui](https://github.com/carloshrabelo/puniui).
+
+## Requirements
+
+- React 19. The components pass `ref` as a prop and use `<Context value>`, which need React 19.
+- Tailwind CSS 4. The theme uses `@theme` and `@custom-variant`, which are Tailwind 4 syntax.
+
+## 1. Install the dependencies
+
+```sh
+pnpm add class-variance-authority clsx tailwind-merge
+pnpm add @fontsource-variable/nunito @fontsource-variable/fredoka
+```
+
+The first line is what the components import. The second is the fonts: Nunito for text, Fredoka for headings. Any other way to load these two fonts works too, as long as the font family names are `Nunito Variable` or `Nunito`, and `Fredoka Variable` or `Fredoka`.
+
+If the project does not have Tailwind CSS yet, follow the [Tailwind CSS installation guide](https://tailwindcss.com/docs/installation) for your build tool first, e.g. `@tailwindcss/vite` with Vite.
+
+## 2. Copy the files
+
+Copy these folders from the repository into your source folder, keeping them side by side (the components import `../../lib/utils` and `../../hooks/...`):
+
+```
+src/
+  styles/theme.css      The theme
+  lib/                  cn() and the helpers some components use (dates, search)
+  hooks/                useMediaQuery and the modal transition
+  components/ui/        The components
+```
+
+You can copy only the components you use. Each file imports its siblings with relative paths (for example `dialog.tsx` imports `button.tsx` and `modal.tsx`), so copy those too; TypeScript tells you if one is missing.
+
+This is the layout shadcn/ui uses (`components/ui` and `lib/utils`), so the files sit next to stock shadcn/ui components.
+
+## 3. Import the theme and the fonts
+
+In the global stylesheet, import the theme after Tailwind:
+
+```css
+@import 'tailwindcss';
+@import './theme.css';
+```
+
+And load the fonts once, in the app's entry file:
+
+```ts
+import '@fontsource-variable/nunito'
+import '@fontsource-variable/fredoka'
+```
+
+The theme's base layer sets the background, the text colour and the fonts on `body`, so the whole page takes the look.
+
+## 4. Use a component
+
+```tsx
+import { Button } from './components/ui/button'
+
+export function App() {
+  return <Button>Join the class</Button>
+}
+```
+
+## With shadcn/ui
+
+In a project set up with `shadcn init`, the generated global stylesheet has its own `:root` and `.dark` token blocks. Remove them, or import PuniUI's theme after them, so PuniUI's values win. Stock shadcn/ui components then use the PuniUI colours, radius and fonts without changes.
+
+## Dark mode
+
+As in shadcn/ui, add the `dark` class to `<html>` to switch every component to dark colours.

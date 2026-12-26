@@ -1,6 +1,50 @@
 import { Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../PageHeader'
 
-<Meta title="Getting started/FAQs" tags={['todo']} />
+<Meta title="Getting started/FAQs" tags={['beta']} />
 
-<PageHeader title="FAQs" status="todo" />
+<PageHeader title="FAQs" status="beta" description="Answers to common questions about PuniUI." />
+
+## Is PuniUI on npm?
+
+Not yet. Copy the theme and the components from the repository, as described in **Installation**. This is also how shadcn/ui works: the code lives in your project, and you can change it.
+
+## Is it a fork of MUI?
+
+No. PuniUI borrows MUI's documentation structure and many of its prop names, so it feels familiar, but none of its code. There is no Emotion, no `sx` prop and no JavaScript theme: components are styled with Tailwind CSS classes, and the theme is CSS variables.
+
+## Can I use it with shadcn/ui components?
+
+Yes. The theme uses the shadcn/ui token names (`--primary`, `--card`, `--border`, `--radius`…), so stock shadcn/ui components take the PuniUI colours and shape. The PuniUI components follow the same conventions (`components/ui`, `cn()`, `cva`), so both live side by side.
+
+## How do I change a component's look?
+
+For one place, pass a `className`: it is merged with `cn()`, so it overrides the defaults. For the whole app, change the theme's tokens, or edit the component's file.
+
+## How do I turn on dark mode?
+
+Add the `dark` class to `<html>`, as in shadcn/ui. Each component has dark colours with AA contrast.
+
+## Why are there no shadows?
+
+It is the look: surfaces and buttons are raised with a thicker bottom border or a solid base, like physical buttons. Only floating panels such as popovers and menus have a soft shadow, because they sit over the content.
+
+## Why do some components use native elements?
+
+`<dialog>`, `<details>`, checkboxes and range inputs come with focus handling, keyboard support and screen reader semantics from the browser. Building on them means less code and fewer accessibility bugs.
+
+## Does it work with Next.js and server rendering?
+
+The components render on the server. Floating layers (Portal, Popper, Snackbar) wait for the browser before they show, so the markup matches. The files have no `'use client'` directive: in the Next.js App Router, use the interactive ones from client components, or add the directive to the files you copy.
+
+## Does it support right-to-left?
+
+Not tested yet. The components do not set a direction themselves, but some use left and right offsets and slide animations that may need to be mirrored.
+
+## What licence does it have?
+
+The repository does not declare a licence yet. Ask before using the code in a project you distribute (see **Support**).
+
+## Why are some pages marked Beta?
+
+The status tells you how complete a page is. Beta means the component works and is documented, but may still change or gain features.
