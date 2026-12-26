@@ -1,6 +1,23 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ModalStories from './modal.stories'
 
-<Meta title="Components/Utils/Modal" tags={['todo']} />
+<Meta of={ModalStories} />
 
-<PageHeader title="Modal" status="todo" />
+<PageHeader title="Modal" status="beta" description="The base of every layer that blocks the page behind it." />
+
+<Canvas of={ModalStories.Basic} />
+
+## What it does
+
+`Modal` opens a native `<dialog>` with `showModal()`. The browser then does the hard parts: the page behind cannot be reached by the pointer, the keyboard or screen readers, the focus moves inside, and it goes back to where it was on close. On top of that, Modal dims the backdrop, locks the page scroll, and fades in and out.
+
+Esc and a click on the backdrop call `onClose` with the reason (`escapeKeyDown` or `backdropClick`); close it by setting `open` to false. `disableBackdropClick` ignores the backdrop. Give it a name with `label` or `labelledBy`.
+
+## No surface
+
+Modal centers its children and draws nothing else. For a window with title and actions, use [Dialog](?path=/docs/components-feedback-dialog--docs); for a panel from the bottom, the [BottomSheet](?path=/docs/components-navigation-drawer--docs). To only dim the screen, there is the [Backdrop](?path=/docs/components-feedback-backdrop--docs).
+
+## API
+
+<ArgTypes of={ModalStories} />

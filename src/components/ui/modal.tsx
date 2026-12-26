@@ -1,0 +1,86 @@
+import { type ReactNode, useEffect, useRef } from 'react'
+import { cn } from '../../lib/utils'
+import { usePresence } from './presence'
+
+export type ModalCloseReason = 'escapeKeyDown' | 'backdropClick'
+
+export type ModalProps = {
+  open: boolean
+  /** Asked to close (Esc or a click on the backdrop). Set `open` to false to close. */
+  onClose?: (reason: ModalCloseReason) => void
+  /** Accessible name, or the id of the element that names it. */
+  label?: string
+  labelledBy?: string
+  describedBy?: string
+  /** A click on the backdrop does not ask to close. */
+  disableBackdropClick?: boolean
+  role?: 'dialog' | 'alertdialog'
+  children: ReactNode
+  /** Classes of the `<dialog>`, which centers the children by default. */
+  className?: string
+}
+
+/** Duration of the open and close transitions. */
+const TRANSITION_MS = 200
+
+/**
+ * The base of every modal layer: a native `<dialog>` opened with `showModal()`, so the page behind cannot be reached
+ * (focus, clicks, screen readers), a dimmed backdrop, Esc, and focus back where it was on close. It locks the page
+ * scroll and fades in and out. It has no surface of its own: Dialog and BottomSheet add one.
+ */
+export function Modal({
+  open,
+  onClose,
+  label,
+  labelledBy,
+  describedBy,
+  disableBackdropClick = false,
+  role,
+  children,
+  className,
+}: ModalProps) {
+  const { mounted, shown } = usePresence(open, TRANSITION_MS)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!mounted || !dialog) return
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!dialog.open) dialog.showModal()
+    const root = document.documentElement
+    const previous = root.style.overflow
+    root.style.overflow = 'hidden'
+    return () => {
+      root.style.overflow = previous
+      dialog.close()
+      // The <dialog> has already left the page here, so the browser cannot put the focus back by itself.
+      if (opener?.isConnected) opener.focus()
+    }
+  }, [mounted])
+
+  if (!mounted) return null
+  return (
+    <dialog
+      ref={dialogRef}
+      role={role === 'alertdialog' ? 'alertdialog' : undefined}
+      aria-label={label}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+      onCancel={(event) => {
+        event.preventDefault() // Esc: the owner decides, and the close is animated.
+        onClose?.('escapeKeyDown')
+      }}
+      // A click on the <dialog> itself (outside its content) is a click on the backdrop.
+      onClick={(event) => {
+        if (event.target === event.currentTarget && !disableBackdropClick) onClose?.('backdropClick')
+      }}
+      className={cn(
+        'm-auto max-h-none max-w-none bg-transparent p-4 text-foreground transition duration-200 ease-out backdrop:bg-black/50 backdrop:transition-opacity backdrop:duration-200 motion-reduce:transition-none',
+        shown ? 'scale-100 opacity-100 backdrop:opacity-100' : 'scale-95 opacity-0 backdrop:opacity-0',
+        className,
+      )}
+    >
+      {children}
+    </dialog>
+  )
+}
