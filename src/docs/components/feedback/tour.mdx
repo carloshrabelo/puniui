@@ -1,0 +1,31 @@
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as TourStories from './tour.stories'
+
+<Meta of={TourStories} />
+
+<PageHeader title="Tour" status="beta" description="A guided tour that highlights parts of a screen one by one and explains them." />
+
+<Canvas of={TourStories.Basic} />
+
+## Steps
+
+Each step has a `title`, a `description` and a `target`: the element to point at, or a function that finds it (handy with refs). A step without a target shows the card in the middle of the screen, e.g. a welcome. `placement` puts the card on another side of the target; it moves to the opposite side when there is no room.
+
+<Source language="tsx" code={"const steps = [\n  { title: 'Welcome', description: 'A quick look around.' },\n  { target: () => searchRef.current, title: 'Search', description: 'Find events by name.' },\n]\n\n<Tour open={open} onClose={() => setOpen(false)} steps={steps} />"} />
+
+The tour scrolls each target into view and follows it while the page scrolls or resizes. `current` and `onChange` control the step from outside.
+
+## Without the mask
+
+`mask={false}` keeps the page bright and only rings the target. The page still cannot be clicked during the tour.
+
+<Canvas of={TourStories.WithoutMask} />
+
+## Accessibility
+
+The card is a modal dialog named by the step's title. The focus moves to Next on every step and stays in the card; ← and → change steps, and Esc ends the tour. When it ends, the focus goes back where it was. The dots read as "2 of 4"; `stepText` translates them, with `nextText`, `prevText`, `finishText` and `closeText`.
+
+## API
+
+<ArgTypes of={TourStories} />
