@@ -1,6 +1,43 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as SliderStories from './slider.stories'
 
-<Meta title="Components/Inputs/Slider" tags={['todo']} />
+<Meta of={SliderStories} />
 
-<PageHeader title="Slider" status="todo" />
+<PageHeader title="Slider" status="beta" description="A value, or a range, picked by dragging along a track." />
+
+<Canvas of={SliderStories.Basic} />
+
+<Controls of={SliderStories.Basic} />
+
+## Value
+
+The label shows the value on the right, and the knob shows it while it is used (`valueLabelDisplay`: `auto`, `on` or `off`). `formatValue` sets how it reads, here and for screen readers (`aria-valuetext`).
+
+## Range
+
+Two values make a range with two knobs, which cannot cross. `thumbLabels` names them for screen readers ("Price, from").
+
+<Canvas of={SliderStories.Range} />
+
+## Marks
+
+`marks` adds a dot at every step, or at the given values with optional labels.
+
+<Canvas of={SliderStories.Marks} />
+
+## Colours
+
+<Canvas of={SliderStories.Colors} />
+
+## Sizes
+
+<Canvas of={SliderStories.Sizes} />
+
+## Accessibility
+
+Each knob is a native `<input type="range">`: arrow keys move by `step`, PageUp and PageDown by a tenth of the track, Home and End to the ends. When the exact number matters, a [Number Field](?path=/docs/components-inputs-number-field--docs) is easier to use.
+
+## API
+
+<ArgTypes of={SliderStories} />
