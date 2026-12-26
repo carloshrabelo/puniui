@@ -1,6 +1,29 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as PopperStories from './popper.stories'
 
-<Meta title="Components/Utils/Popper" tags={['todo']} />
+<Meta of={PopperStories} />
 
-<PageHeader title="Popper" status="todo" />
+<PageHeader title="Popper" status="beta" description="Floats an element next to another and keeps it there." />
+
+<Canvas of={PopperStories.Basic} />
+
+<Controls of={PopperStories.Basic} />
+
+## Usage
+
+`Popper` places its children next to `anchorEl`, on the side and alignment of `placement` (e.g. `bottom-start`), `offset` pixels away. It follows the anchor on scroll and resize. When there is no room on that side and there is on the other, it moves there (`disableFlip` turns that off), and it always stays inside the screen. `children` can be a function that receives the side it ended on, to point an arrow.
+
+It renders through a [Portal](?path=/docs/components-utils-portal--docs), at the end of `<body>`, and fades in and out.
+
+## Placements
+
+<Canvas of={PopperStories.Placements} />
+
+## Nothing more
+
+Popper only positions. It does not move the focus, close on Esc or close on a click outside. For a panel that does, use [Popover](?path=/docs/components-utils-popover--docs). The positioning is also exported as the `useAnchorPosition` hook and the `computePosition` function, for components that render their own element.
+
+## API
+
+<ArgTypes of={PopperStories} />
