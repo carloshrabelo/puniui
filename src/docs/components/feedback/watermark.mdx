@@ -1,0 +1,37 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as WatermarkStories from './watermark.stories'
+
+<Meta of={WatermarkStories} />
+
+<PageHeader title="Watermark" status="beta" description="A faint text or picture tiled over a part of the page, or the whole of it." />
+
+<Canvas of={WatermarkStories.Basic} />
+
+<Controls of={WatermarkStories.Basic} />
+
+## Usage
+
+Wrap the content in `Watermark` with the `content` text. `rotate` sets the angle, `gap` the space between marks, and `fontSize` and `fontWeight` the text. The text uses the theme's font and its foreground colour at low opacity, so it follows dark mode; `color` sets another one. `fullPage` covers the whole screen instead. Give the wrapper the same rounded corners as the content (`className="rounded-2xl"` around a card), so the mark follows them.
+
+## Multiple lines
+
+An array draws one line per item, e.g. who opened the page and when, so a screenshot shows where it came from.
+
+<Canvas of={WatermarkStories.MultipleLines} />
+
+## Picture
+
+`image` tiles a picture instead, at `imageWidth` by `imageHeight`. It must be on the same site or allow cross-origin use.
+
+<Canvas of={WatermarkStories.Picture} />
+
+## Limits
+
+If someone deletes or restyles the mark in the browser's tools, it comes back. That only discourages casual copying: anything shown in a browser can be copied. Keep real secrets on the server.
+
+The mark does not take clicks and is hidden from screen readers.
+
+## API
+
+<ArgTypes of={WatermarkStories} />
