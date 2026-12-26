@@ -4,7 +4,7 @@ import * as ToggleButtonStories from './toggle-button.stories'
 
 <Meta of={ToggleButtonStories} />
 
-<PageHeader title="Toggle Button" status="beta" description="Segmented picks one option; ToggleGroup turns several on and off." />
+<PageHeader title="Toggle Button" status="beta" description="Segmented picks one option, ToggleSwitch takes turns between two, and ToggleGroup turns several on and off." />
 
 <Canvas of={ToggleButtonStories.Segmented_} />
 
@@ -16,7 +16,7 @@ With `soft`, the selected option is light primary. Options marked `primary` (suc
 
 ## Toggle group
 
-`ToggleGroup` selects several options at once, in light primary. At least one always stays selected. To choose between two values, use a [Switch](?path=/docs/components-inputs-switch--docs) or `Segmented` instead.
+`ToggleGroup` selects several options at once, in light primary. At least one always stays selected. To choose between two values, use a [Toggle switch](#toggle-switch) or a [Switch](?path=/docs/components-inputs-switch--docs) instead.
 
 <Canvas of={ToggleButtonStories.ToggleGroupBasic} />
 
@@ -30,9 +30,15 @@ With `animated`, the highlight slides to the new option when one selected option
 
 Inside a toolbar, turn the frame off with `framed={false}`.
 
+## Toggle switch
+
+`ToggleSwitch` is the same frame with exactly two `options` that take turns: a click anywhere switches to the other one, and the highlight slides across. Use it for a choice between two views or modes, such as list or map. It takes `soft` and `size`. For something that is on or off, a [Switch](?path=/docs/components-inputs-switch--docs) says it better.
+
+<Canvas of={ToggleButtonStories.ToggleSwitchBasic} />
+
 ## Accessibility
 
-`Segmented` is a `radiogroup` named by `label`, and each option is a `radio`. `ToggleGroup` is a `group` named by `label`, and each option is a toggle button (`aria-pressed`).
+`Segmented` is a `radiogroup` named by `label`, and each option is a `radio`. `ToggleGroup` is a `group` named by `label`, and each option is a toggle button (`aria-pressed`). `ToggleSwitch` is one `switch` button named by `label` and the current option ("View, Map"): Space or Enter switches, and the arrow keys, Home and End pick a side.
 
 ## API
 

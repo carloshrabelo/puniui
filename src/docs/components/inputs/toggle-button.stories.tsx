@@ -1,8 +1,9 @@
-import { DesktopIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
+import { DesktopIcon, ListBulletsIcon, MapTrifoldIcon, MoonIcon, SunIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { type ComponentProps, useState } from 'react'
 import { Segmented, type SegmentedOption } from '../../../components/ui/segmented'
 import { ToggleGroup } from '../../../components/ui/toggle-group'
+import { ToggleSwitch } from '../../../components/ui/toggle-switch'
 
 type Mode = 'light' | 'dark' | 'system'
 const modes: readonly SegmentedOption<Mode>[] = [
@@ -26,7 +27,7 @@ function Controlled<T extends string>(props: Omit<ComponentProps<typeof Segmente
 const meta = {
   title: 'Components/Inputs/Toggle Button',
   component: Segmented,
-  subcomponents: { ToggleGroup },
+  subcomponents: { ToggleGroup, ToggleSwitch },
   tags: ['beta'],
 } satisfies Meta<typeof Segmented>
 
@@ -111,4 +112,39 @@ export const ToggleGroupAnimated: Story = {
   name: 'Toggle group, animated',
   args: { label: '', options: [], value: '', onChange: () => {} },
   render: () => <Animated />,
+}
+
+export const ToggleSwitchBasic: Story = {
+  name: 'Toggle switch',
+  args: { label: '', options: [], value: '', onChange: () => {} },
+  render: () => <Switches />,
+}
+
+function Switches() {
+  const [view, setView] = useState<'list' | 'map'>('list')
+  const [billing, setBilling] = useState<'monthly' | 'yearly'>('monthly')
+  return (
+    <div className="flex flex-wrap items-center gap-4">
+      <ToggleSwitch
+        label="View"
+        value={view}
+        onChange={setView}
+        options={[
+          { value: 'list', label: 'List', icon: <ListBulletsIcon weight="duotone" className="size-5" /> },
+          { value: 'map', label: 'Map', icon: <MapTrifoldIcon weight="duotone" className="size-5" /> },
+        ]}
+      />
+      <ToggleSwitch
+        label="Billing"
+        soft
+        size="small"
+        value={billing}
+        onChange={setBilling}
+        options={[
+          { value: 'monthly', label: 'Monthly' },
+          { value: 'yearly', label: 'Yearly' },
+        ]}
+      />
+    </div>
+  )
 }
