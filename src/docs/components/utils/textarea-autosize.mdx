@@ -1,6 +1,35 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as TextareaAutosizeStories from './textarea-autosize.stories'
 
-<Meta title="Components/Utils/Textarea Autosize" tags={['todo']} />
+<Meta of={TextareaAutosizeStories} />
 
-<PageHeader title="Textarea Autosize" status="todo" />
+<PageHeader title="Textarea Autosize" status="beta" description="A textarea that grows with its text." />
+
+<Canvas of={TextareaAutosizeStories.Basic} />
+
+<Controls of={TextareaAutosizeStories.Basic} />
+
+## Height
+
+It starts `minRows` lines tall and grows as you type, up to `maxRows` lines; after that, it scrolls. Without `maxRows`, it keeps growing. The user cannot resize it by hand, since it already fits the text.
+
+Browsers that support CSS `field-sizing: content` size it by themselves; elsewhere, it measures the text on every change.
+
+## Controlled
+
+Like any textarea, it works with `value` and `onChange`, or with `defaultValue`.
+
+<Canvas of={TextareaAutosizeStories.Controlled} />
+
+## Without a maximum
+
+<Canvas of={TextareaAutosizeStories.NoLimit} />
+
+## In a field
+
+It has the label, helper text and error state of a [Text Field](?path=/docs/components-inputs-text-field--docs). For a textarea with a fixed height that the user can resize, use `TextField` with `multiline`.
+
+## API
+
+<ArgTypes of={TextareaAutosizeStories} />
