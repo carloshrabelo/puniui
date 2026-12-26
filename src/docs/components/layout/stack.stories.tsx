@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { Button, IconButton } from '../../../components/ui/button'
+import { Compact } from '../../../components/ui/compact'
+import { NumberField } from '../../../components/ui/number-field'
+import { Select } from '../../../components/ui/select'
 import { Stack } from '../../../components/ui/stack'
+import { TextField } from '../../../components/ui/text-field'
 
 const Item = ({ children }: { children: string }) => (
   <div className="rounded-xl border-2 border-border bg-card px-4 py-2 text-sm font-bold">{children}</div>
@@ -8,6 +14,7 @@ const Item = ({ children }: { children: string }) => (
 const meta = {
   title: 'Components/Layout/Stack',
   component: Stack,
+  subcomponents: { Compact },
   tags: ['beta'],
   args: { direction: 'column', spacing: 2, wrap: false },
   argTypes: {
@@ -51,4 +58,44 @@ export const Divider: Story = {
       <span className="text-sm font-bold">3 styles</span>
     </Stack>
   ),
+}
+
+const CopyIcon = () => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-5">
+    <rect x="8" y="8" width="12" height="12" rx="2" />
+    <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+  </svg>
+)
+
+export const Compacted: Story = {
+  name: 'Compact',
+  render: function Render() {
+    const [currency, setCurrency] = useState('EUR')
+    const [price, setPrice] = useState<number | null>(12)
+    return (
+      <div className="flex max-w-md flex-col gap-4">
+        <Compact label="Search events" fullWidth>
+          <TextField label="Search" hideLabel placeholder="Venue or teacher" />
+          <Button>Search</Button>
+        </Compact>
+        <Compact label="Price">
+          <Select
+            label="Currency"
+            hideLabel
+            value={currency}
+            onChange={setCurrency}
+            options={[
+              { value: 'EUR', label: 'EUR' },
+              { value: 'GBP', label: 'GBP' },
+            ]}
+          />
+          <NumberField label="Price" hideLabel value={price} onChange={setPrice} />
+        </Compact>
+        <Compact label="Invite link" fullWidth>
+          <TextField label="Invite link" hideLabel readOnly defaultValue="https://example.com/i/salsa-night" />
+          <IconButton label="Copy link" icon={<CopyIcon />} variant="secondary" />
+        </Compact>
+      </div>
+    )
+  },
 }
