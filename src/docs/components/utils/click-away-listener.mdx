@@ -1,6 +1,25 @@
-import { Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
+import * as ClickAwayStories from './click-away-listener.stories'
 
-<Meta title="Components/Utils/Click-Away Listener" tags={['todo']} />
+<Meta of={ClickAwayStories} />
 
-<PageHeader title="Click-Away Listener" status="todo" />
+<PageHeader title="Click-Away Listener" status="beta" description="Tells when the user presses outside an element." />
+
+<Canvas of={ClickAwayStories.Basic} />
+
+## Usage
+
+`ClickAwayListener` calls `onClickAway` when a press happens outside its children, for example to close a panel. It wraps them in an element with `display: contents`, so the layout does not change. By default the press counts when it starts (`pointerdown`), which also works on touch; `mouseEvent` can wait for its end or for the full click. Turn it off with `disabled` while the panel is closed.
+
+## Hook
+
+`useClickAway(ref, onClickAway, { enabled, event, ignore })` does the same for an element you already have a ref to. `ignore` lists elements whose presses do not count, such as the button that toggles the panel. [Popover](?path=/docs/components-utils-popover--docs) uses it.
+
+## Keyboard
+
+A click away is only for the pointer. Whatever closes on a click away should also close on Esc, and when the focus leaves it if that makes sense.
+
+## API
+
+<ArgTypes of={ClickAwayStories} />
