@@ -14,7 +14,7 @@ Each component lives in its own file under `src/components/ui/`, and there is no
   code={"import { Button } from './components/ui/button'\nimport { Dialog } from './components/ui/dialog'"}
 />
 
-Only the files you import, and the few files they import (`button.tsx`, `presence.ts`, `field.tsx`…), end up in the bundle. Because the code is copied into your project, you can also delete the components you do not use.
+Only the files you import, and the few files they import (`button.tsx`, `field.tsx`, `hooks/use-presence.ts`…), end up in the bundle. Because the code is copied into your project, you can also delete the components you do not use.
 
 If you add your own barrel file for convenience, keep the bundler's tree shaking working: the files have no side effects at import time, so mark them that way (`"sideEffects": ["*.css"]` in `package.json`) or import directly from the files in code that matters.
 
