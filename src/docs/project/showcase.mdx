@@ -21,6 +21,50 @@ A small app for a dance school, made only of PuniUI components, in the spirit of
 
 The accents only change five tokens (`--primary`, `--primary-foreground`, `--primary-shadow`, `--primary-ink` and `--ring`) on the gallery's own element, in light and dark: every component follows, with no prop. Each fill keeps white text at 5:1 or more, and each ink 4.5:1 or more on the background. The source is in `src/docs/_shared/gallery.tsx`.
 
+## Event agenda
+
+The Lisbon Dance agenda as a phone app, in a phone-sized frame that scrolls on its own. Pick a day in the week strip, filter by style, open the filters, save events with the heart, and switch tabs at the bottom.
+
+<Story of={ShowcaseStories.EventAgenda} />
+
+- **Top**: an [App Bar](?path=/docs/components-surfaces-app-bar--docs) with a filter button that opens a [Bottom Sheet](?path=/docs/components-navigation-drawer--docs) with a [Switch](?path=/docs/components-inputs-selection-switch--docs) and a [Radio Group](?path=/docs/components-inputs-selection-radio-group--docs); a badge counts the active filters.
+- **Days and styles**: a week strip of pressed buttons, and style [Chips](?path=/docs/components-data-display-chip--docs) that toggle.
+- **Events**: [Cards](?path=/docs/components-surfaces-card--docs) with the time, the venue and the prices as [Tags](?path=/docs/components-data-display-tag--docs), and [Empty](?path=/docs/components-data-display-empty--docs) with a reset when nothing matches.
+- **Actions**: a [Speed Dial](?path=/docs/components-navigation-speed-dial--docs) and a [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs) placed in the frame (`fixed={false}`) that switches between Agenda, Map, Saved and Profile.
+
+## Booking checkout
+
+Booking a class in four steps. Each step checks its fields before going on and moves the focus to the first error; the summary follows every choice, and paying shows a confirmation and a notification. The date only accepts the class's weekday.
+
+<Story of={ShowcaseStories.BookingCheckout} />
+
+- **Steps**: a [Stepper](?path=/docs/components-navigation-stepper--docs) (on phones it shows the current step's name only) and [Result](?path=/docs/components-feedback-result--docs) at the end, with a [Notification](?path=/docs/components-feedback-notification--docs).
+- **Class**: [Radio Groups](?path=/docs/components-inputs-selection-radio-group--docs) for the class and the ticket, with [Tag](?path=/docs/components-data-display-tag--docs) prices, a [Date Picker](?path=/docs/components-inputs-pickers-date-picker--docs) with the other weekdays disabled and a [Time Picker](?path=/docs/components-inputs-pickers-time-picker--docs).
+- **Details and payment**: [Text Fields](?path=/docs/components-inputs-text-numbers-text-field--docs) (the card fields use `mask`), a [Phone Field](?path=/docs/components-inputs-text-numbers-phone-field--docs), and a [Checkbox](?path=/docs/components-inputs-selection-checkbox--docs) for the terms.
+- **Summary**: a [Card](?path=/docs/components-surfaces-card--docs) beside the form on wide screens and under it on phones.
+
+## Teacher profile
+
+A teacher's page: cover, photo, rating and the main actions, then tabs with classes and reviews, a career timeline, questions and the details on the side (under the content on phones). "Book a class" jumps to the Classes tab.
+
+<Story of={ShowcaseStories.TeacherProfile} />
+
+- **Header**: an [Image](?path=/docs/components-data-display-image--docs) cover, an [Avatar](?path=/docs/components-data-display-avatar--docs), a read-only [Rating](?path=/docs/components-inputs-selection-rating--docs) and [Buttons](?path=/docs/components-inputs-buttons-button--docs) (Follow is a pressed toggle).
+- **Content**: [Tabs](?path=/docs/components-navigation-tabs--docs) with a [Carousel](?path=/docs/components-data-display-carousel--docs) of photos and a [Timeline](?path=/docs/components-data-display-timeline--docs), class [Cards](?path=/docs/components-surfaces-card--docs) with [Tags](?path=/docs/components-data-display-tag--docs), and reviews.
+- **Side**: [Descriptions](?path=/docs/components-data-display-descriptions--docs) and [Chips](?path=/docs/components-data-display-chip--docs); below the tabs, an [Accordion](?path=/docs/components-surfaces-accordion--docs) group that opens one question at a time.
+
+## Sign in and onboarding
+
+Creating an account in four short steps, with a progress bar. Try a wrong code first: the field turns red and says what to do. The right code is on the screen.
+
+<Story of={ShowcaseStories.SignIn} />
+
+- **Sign in**: [Text Fields](?path=/docs/components-inputs-text-numbers-text-field--docs) for the email and the password (with the show-password button) and a [Checkbox](?path=/docs/components-inputs-selection-checkbox--docs) for the terms, checked on submit.
+- **Code**: an [OTP Field](?path=/docs/components-inputs-text-numbers-otp-field--docs) that checks the code when the last digit is typed, with resend and change-email actions.
+- **Preferences**: style [Chips](?path=/docs/components-data-display-chip--docs) and [Switches](?path=/docs/components-inputs-selection-switch--docs), then [Result](?path=/docs/components-feedback-result--docs); a [Progress](?path=/docs/components-feedback-progress--docs) bar shows the step.
+
+The sources are in `src/docs/_shared/showcase/`.
+
 ## Lisbon Dance with Pas de Deux
 
 A calendar of social dance practices, parties and events in Lisbon, made in partnership with Pas de Deux: an installable web app with style filters, a map and offline support, at [lisbondance.com](https://lisbondance.com/).
