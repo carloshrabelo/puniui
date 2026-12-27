@@ -93,6 +93,14 @@ describe('DateRangePicker', () => {
     expect(onChange).toHaveBeenLastCalledWith(['2026-12-05', '2026-12-15'])
   })
 
+  it('the end button focuses the end day, in its month, even months after the start', async () => {
+    render(<DateRangePicker locale="en-US" today={today} defaultValue={['2026-12-10', '2027-06-25']} endCalendarLabel="Pick end" />)
+    await userEvent.click(screen.getByRole('button', { name: 'Pick end' }))
+    await new Promise((resolve) => requestAnimationFrame(resolve))
+    expect((document.activeElement as HTMLElement | null)?.dataset.day).toBe('2027-06-25')
+    expect(screen.getByRole('grid', { name: 'June 2027' })).toBeTruthy()
+  })
+
   it('a preset sets both fields', async () => {
     const onChange = vi.fn()
     render(
