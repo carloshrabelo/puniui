@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Chip, ChipInput, ToggleChip } from '../../../components/ui/chip'
+import { Chip, ToggleChip } from '../../../components/ui/chip'
+import { ChipInput } from '../../../components/ui/chip-input'
 
 const meta = {
   title: 'Components/Data display/Chip',
