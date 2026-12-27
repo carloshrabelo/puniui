@@ -1,0 +1,118 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as ChartsStories from './charts.stories'
+
+<Meta of={ChartsStories} />
+
+<PageHeader title="Charts" status="beta" description="Sparklines, line, area, bar and donut charts in SVG, with tooltips, the keyboard and a table view." />
+
+The charts are plain SVG drawn by React: no chart library, nothing to install. Each one fills the width of its container, follows light and dark mode through the theme tokens, and answers the pointer, touch and the keyboard. Next to every chart a **View as table** button shows the same numbers as a table, so no value is reached only by hovering or only by colour.
+
+<Canvas of={ChartsStories.Basic} />
+
+<Controls of={ChartsStories.Basic} />
+
+## Choosing a chart
+
+| The data's job                          | Use                                                        |
+| --------------------------------------- | ---------------------------------------------------------- |
+| One number to notice                    | [Statistic](?path=/docs/components-data-display-statistic--docs), with a `Sparkline` for its trend |
+| Change over time                        | `LineChart` (or `AreaChart` for one total)                 |
+| Comparing amounts across categories     | `BarChart`, `horizontal` for long names                    |
+| Parts of one whole, up to five          | `DonutChart`, or a stacked `BarChart` to compare wholes    |
+
+A donut is for "how big is each part of the whole"; when the parts are close in size, bars read better, because lengths are easier to compare than angles. A chart never gets a second value axis: two measures on different scales are two charts.
+
+## Sparklines
+
+A trend the size of a word, with no axes, for stat cards and table cells. It stretches to its box, so size it with `className` (`h-10 w-full`). `variant="area"` adds a soft wash, `showLastPoint` marks the latest value. Without `label` it is decorative and hidden from screen readers, so the number must be in the text next to it.
+
+<Canvas of={ChartsStories.Sparklines} />
+
+## Line charts
+
+`data` is one object per point, `xKey` names the field on the x axis and `series` the fields to draw, each with its `label`. Two or more series get a legend; up to four are also named at their line ends when there is room and the ends sit apart. The crosshair snaps to the nearest point and the tooltip lists every series there. `referenceLines` draws a dashed line for a target or an average, ending in its name and number.
+
+<Canvas of={ChartsStories.Lines} />
+
+## Area charts
+
+`AreaChart` is a `LineChart` with a soft wash under the line, best for one total over time. `formatValue` formats the tooltip, labels and table; the axis keeps short numbers (in full under 10,000, then 10K, 2.5M).
+
+<Canvas of={ChartsStories.Area} />
+
+## Bar charts
+
+Bars grow from one baseline, are at most 24px thick, and have rounded corners only at the data end. Series sit side by side with a 2px gap between them.
+
+<Canvas of={ChartsStories.Bars} />
+
+### Stacked
+
+`stacked` puts the series in one bar per category, separated by a 2px gap; only the outermost segment is rounded.
+
+<Canvas of={ChartsStories.Stacked} />
+
+### Horizontal
+
+`orientation="horizontal"` suits long category names. With one series, `showValues` prints each value at the bar's end.
+
+<Canvas of={ChartsStories.Horizontal} />
+
+## Donut charts
+
+The parts of one whole, with the total in the middle (`total`, `totalText`). Past `maxSlices` (five by default, the number of chart colours) the smallest parts fold into one `otherText` slice in grey. Colours follow the order of `data`, not the size of each part.
+
+<Canvas of={ChartsStories.Donut} />
+
+## Colours
+
+The charts use five categorical tokens, `--chart-1` to `--chart-5`, in this order. The order is part of what makes them safe for colour-blind readers: neighbouring slots stay apart under protanopia, deuteranopia and tritanopia, every slot is 3:1 or more on the card, and the dark mode values are their own steps, checked against the dark card and background. A series takes the slot of its position; `color` picks another slot, or `success` and `destructive` for marks that mean good or bad (a trend), always with a word or an arrow next to them. A sixth series is drawn in grey and the console warns: fold the smallest into "Other", or split the chart.
+
+<Canvas of={ChartsStories.Palette} />
+
+Text never takes a series colour: labels, values and legends use the text tokens, and a coloured key next to them carries the identity.
+
+## Patterns
+
+`pattern` adds hatched fills (45° and 135°, in a darker step of each colour) and dashed lines, so series can be told apart without colour: for readers who ask for it, and for print. In forced-colours mode (Windows high contrast) the hatching turns on by itself.
+
+<Canvas of={ChartsStories.Texture} />
+
+## Loading
+
+`loading` has two looks, picked by whether the chart already has data:
+
+- **First load** (`loading` with no data): a skeleton shaped like the chart, at the size the chart will take, so nothing shifts when the data arrives. Bar charts show grey bars over the grid (across for horizontal charts), line and area charts a soft curve, donuts a ring in four parts with the total's place, sparklines a thin line; the legend gets placeholders too. A light sweeps across them, the Skeleton's `wave`.
+- **Refresh** (`loading` while data is shown): the chart stays where it is, dimmed, with an `updatingText` badge ("Updating…") in the corner, instead of flashing back to the skeleton.
+
+When the data first appears, bars grow from the baseline, lines draw from left to right and donut slices sweep around, in about 400ms. With reduced motion the sweep stops and the charts appear at once. While loading the chart is `aria-busy`, and screen readers hear `loadingText` ("Loading chart…") once; nothing more is said when it is done.
+
+<Canvas of={ChartsStories.Loading} />
+
+## Empty
+
+With no data and no `loading`, `emptyText` is shown in place of the plot.
+
+<Canvas of={ChartsStories.States} />
+
+## In a card
+
+Charts have no title of their own: put them in a [Card](?path=/docs/components-surfaces-card--docs) with a `CardHeader`, and give the chart a `label` that says the same.
+
+<Canvas of={ChartsStories.InACard} />
+
+## Accessibility
+
+- Every chart is a `figure` named by `label`; `description` adds a sentence that says what the chart shows (the trend, the biggest part), read after the name.
+- The plot is one keyboard stop. The arrow keys move between points (bars: left and right between categories, up and down between series; horizontal bars swap the two), Home and End jump to the ends, and Escape hides the tooltip. Each point is read by a polite live region, e.g. "W12: Salsa 84, Bachata 63, Kizomba 33".
+- **View as table** is a button with `aria-expanded` that shows a real table of the same numbers, with the chart's `label` as its caption. Tooltips add nothing that the table doesn't have.
+- Identity never rests on colour alone: a legend names every series, line ends are labelled when they fit, and `pattern` adds hatching and dashes. The colours are checked for colour-blind separation in both modes.
+- Hover targets are bigger than the marks: the whole slot of a bar, the nearest point of a line, the ring of a donut with a margin.
+- While loading, the chart is `aria-busy` and a polite live region says `loadingText` once; the skeleton shapes are hidden from screen readers.
+- Text props are translatable: `loadingText`, `updatingText`, `emptyText`, `showTableText`, `hideTableText`, `totalText`, `otherText`, `xText`, `tableHeaders`, and `keyboardLabel`, which is added to the plot's accessible name.
+- Highlights and transitions are skipped when the user prefers reduced motion.
+
+## API
+
+<ArgTypes of={ChartsStories} />

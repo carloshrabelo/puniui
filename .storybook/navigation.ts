@@ -36,6 +36,7 @@ export const navigationOrder = [
       'Avatar',
       'Badge',
       'Carousel',
+      'Charts',
       'Chip',
       'Descriptions',
       'Divider',
