@@ -7,5 +7,7 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
     restoreMocks: true,
+    setupFiles: ['tests/setup.ts'],
+    coverage: { provider: 'v8', include: ['src/components/**', 'src/hooks/**', 'src/lib/**'], reporter: ['text-summary', 'html'] },
   },
 })

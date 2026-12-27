@@ -7,3 +7,4 @@ storybook-static
 debug-storybook.log
 test-results
 playwright-report
+coverage
