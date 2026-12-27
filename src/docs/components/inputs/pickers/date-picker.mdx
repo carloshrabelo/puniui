@@ -32,7 +32,7 @@ import * as DatePickerStories from './date-picker.stories'
 
 ### Range in two fields
 
-`DateRangePicker` shows the start and the end in two fields, `startLabel` and `endLabel`, that share one range calendar, two months wide by default (`monthsCount`). Each field has its own calendar button: from the start field the calendar picks both days; from the end field it keeps the start and picks the end. Both fields can be typed in; `onChange` gets `[start, end]` once both are valid and in order, or `[]` when both are emptied. An end before the start shows `rangeOrderMessage` when the field loses the focus and stops the form; `startName` and `endName` submit both days. It takes the same limits, presets and labels as `DatePicker`.
+`DateRangePicker` shows the start and the end in two fields, `startLabel` and `endLabel`, that share one range calendar, two months wide by default (`monthsCount`). Each field has its own calendar button. With no period yet, the calendar picks the start and then the end. With a period, it changes only the day of the field it was opened from: the other day stays, and the days on its wrong side can't be picked. `Calendar` does this with `editing="start"` or `editing="end"`. Both fields can be typed in; `onChange` gets `[start, end]` once both are valid and in order, or `[]` when both are emptied. An end before the start shows `rangeOrderMessage` when the field loses the focus and stops the form; `startName` and `endName` submit both days. It takes the same limits, presets and labels as `DatePicker`.
 
 <Canvas of={DatePickerStories.TwoFields} />
 
