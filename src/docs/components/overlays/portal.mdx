@@ -14,6 +14,10 @@ import * as PortalStories from './portal.stories'
 
 Nothing renders on the server or in the first render in the browser, so the server markup matches. [Popper](?path=/docs/components-overlays-popper--docs), [Popover](?path=/docs/components-overlays-popover--docs) and [Snackbar](?path=/docs/components-feedback-snackbar--docs) use it. A [Modal](?path=/docs/components-overlays-modal--docs) does not need it: the native `<dialog>` already goes on top of everything.
 
+## Accessibility
+
+`Portal` moves the rendered DOM to the end of `<body>`, but React context and events still follow the component tree. Screen readers read the portalled content where it is in the DOM, so content that should be read in place (a tooltip's text) also needs a link such as `aria-describedby`, and layers like dialogs need their own focus handling (Modal does this).
+
 ## API
 
 <ArgTypes of={PortalStories} />

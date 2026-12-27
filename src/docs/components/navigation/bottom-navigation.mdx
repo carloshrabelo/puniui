@@ -34,6 +34,10 @@ The bar is fixed to the bottom of the screen and leaves room for the iPhone home
 
 <Canvas of={BottomNavigationStories.CustomItem} />
 
+## Accessibility
+
+Bottom Navigation is a `<nav>` named by `label`, with a list of links; the active one has `aria-current="page"`. Labels stay visible (and truncate on narrow screens) so icons are never the only cue. The background that slides to the active item and the icon bounce stop with reduced motion.
+
 ## API
 
 <ArgTypes of={BottomNavigationStories} />

@@ -20,6 +20,10 @@ import * as ContainerStories from './container.stories'
 
 The side padding follows the app's pages: 16px, 24px from `md` and 32px from `xl`. `disableGutters` removes it, e.g. for a full-bleed image.
 
+## Accessibility
+
+`Container` centres and pads its content and is a `<div>` by default. With `as="main"`, `header`, `footer` or `section` it becomes that landmark; keep one `<main>` per page.
+
 ## API
 
 <ArgTypes of={ContainerStories} />

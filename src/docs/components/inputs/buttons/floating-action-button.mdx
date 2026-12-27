@@ -58,6 +58,10 @@ To offer a few related actions from one button, use a [Speed Dial](?path=/docs/c
 
 <Canvas of={FabStories.Positioned} />
 
+## Accessibility
+
+A round FAB has no visible text, so its `label` is its accessible name; an extended FAB is named by its text. The icon is decorative. A badge on a FAB should also be in the label ("Messages, 3 new"). `FabBar` collapses into a FAB as you scroll; it is a `role="group"` named by its `label`. The show and hide animations stop with reduced motion. Keep a FAB clear of content it could cover at the bottom of the page.
+
 ## API
 
 <ArgTypes of={FabStories} />

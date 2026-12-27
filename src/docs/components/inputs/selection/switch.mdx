@@ -18,6 +18,10 @@ When the text is not next to the switch, pass the id of the element that names i
 
 <Canvas of={SwitchStories.LabelledElsewhere} />
 
+## Accessibility
+
+`Switch` is a button with `role="switch"` and `aria-checked`, so screen readers say "on" or "off". With `label`, the text is inside a `<label>` and clicking it toggles the switch; when the text is elsewhere, pass its id as `aria-labelledby`. The track has a 40px hit area, and the knob stops sliding with reduced motion. Use a switch for settings that apply at once; in a form that is submitted, use a Checkbox.
+
 ## API
 
 <ArgTypes of={SwitchStories} />

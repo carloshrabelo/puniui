@@ -38,6 +38,10 @@ With `tool`, pressed buttons (`aria-pressed`) take the colour. To pick one optio
 
 <Canvas of={ButtonGroupStories.FullWidth} />
 
+## Accessibility
+
+A button group is a `role="group"` named by `label`, so screen readers announce what the buttons are for before the buttons. Each button keeps its own name and focus; Tab moves through them. For buttons that pick one value, use Toggle Button (`Segmented` or `ToggleGroup`), which expose their selected state.
+
 ## API
 
 <ArgTypes of={ButtonGroupStories} />

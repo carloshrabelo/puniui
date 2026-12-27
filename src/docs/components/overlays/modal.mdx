@@ -18,6 +18,10 @@ Esc and a click on the backdrop call `onClose` with the reason (`escapeKeyDown` 
 
 Modal centers its children and draws nothing else. For a window with title and actions, use [Dialog](?path=/docs/components-feedback-dialog--docs); for a panel from the bottom, the [BottomSheet](?path=/docs/components-navigation-drawer--docs). To only dim the screen, there is the [Backdrop](?path=/docs/components-feedback-backdrop--docs).
 
+## Accessibility
+
+`Modal` is a native `<dialog>` opened with `showModal()`, so the browser makes the page behind inert (no focus, clicks or screen reader), puts the focus inside, and closes on Esc (a nested modal's Esc closes only itself). On close the focus goes back to the element that opened it. Name it with `label` or `labelledBy`, and describe it with `describedBy`; `role="alertdialog"` is for messages that need an answer. The page stops scrolling while it is open, and the fade and zoom stop with reduced motion.
+
 ## API
 
 <ArgTypes of={ModalStories} />

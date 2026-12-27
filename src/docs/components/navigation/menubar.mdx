@@ -20,6 +20,10 @@ The bar is a single Tab stop. ← and → move along the titles, Home and End ju
 
 A menubar suits editors and tools with many commands. For the main navigation of a site, use links: [Tabs](?path=/docs/components-navigation-tabs--docs), a [Drawer](?path=/docs/components-navigation-drawer--docs) or a [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs).
 
+## Accessibility
+
+`Menubar` is a `role="menubar"` named by `label`, with each title a `menuitem` that has `aria-haspopup="menu"` and `aria-expanded`. Only one title is in the tab order. ←/→ move between titles (and between open menus), Home/End jump, ↓, Enter or Space open the menu on its first item and ↑ on its last; inside, the menu works like Menu.
+
 ## API
 
 <ArgTypes of={MenubarStories} />

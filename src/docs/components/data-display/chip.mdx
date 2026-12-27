@@ -10,13 +10,13 @@ import * as ChipStories from './chip.stories'
 
 ## Colours
 
-Pass background and text classes in `colors`. Without them, the chip is neutral.
+Pass background and text classes in `colorClassName`. Without them, the chip is neutral.
 
 <Canvas of={ChipStories.Colors} />
 
 ## Toggle chip
 
-`ToggleChip` is a selectable chip for filters (`aria-pressed`). Unselected, it is neutral with a border; selected, it takes its `colors`. The `group` variant marks a chip that stands for a whole group of options.
+`ToggleChip` is a selectable chip for filters (`aria-pressed`). Unselected, it is neutral with a border; selected, it takes its `colorClassName`. The `group` variant marks a chip that stands for a whole group of options.
 
 <Canvas of={ChipStories.Toggle} />
 
@@ -35,6 +35,10 @@ With `onClose`, the chip gets an ✕ that removes it: for active filters or chos
 ## Values
 
 To show a value that can't be pressed, such as a price or a duration, use [Tag](?path=/docs/components-data-display-tag--docs).
+
+## Accessibility
+
+A chip is a `<span>`: not focusable unless it has a ✕ or is a `ToggleChip`. The ✕ of a closable chip is a button named "Remove" followed by the chip's text, or `closeLabel`, and has a 40px hit area; `closeFocusable={false}` takes it out of the tab order when the chip sits in something that handles the keyboard itself, such as a chip input. `ToggleChip` is a button with `aria-pressed`. In `ChipInput`, Enter (or a separator key) adds a chip and Backspace in the empty input removes the last one; the input keeps the field's label, helper text (`aria-describedby`) and error (`aria-invalid`), and the chips are a list. The emoji in `icon` is `aria-hidden`.
 
 ## API
 

@@ -118,6 +118,48 @@ The picker only uses theme tokens (`bg-popover`, `bg-primary`, `text-muted-foreg
 
 <Canvas of={DatePickerStories.DarkMode} />
 
+## Forms
+
+With `name`, a hidden input submits `YYYY-MM-DD`, or the days joined with commas for multiple days and ranges. An empty selection, or a range with no end yet, submits an empty string. A form reset goes back to `defaultValue`.
+
+<Canvas of={DatePickerStories.FormSubmission} />
+
+<Source language="tsx" code={"<form onSubmit={(event) => Object.fromEntries(new FormData(event.currentTarget))}>\n  <DatePicker label=\"Date\" name=\"date\" defaultValue=\"2026-12-24\" />\n  <DatePicker label=\"Stay\" name=\"stay\" selectionMode=\"range\" />\n</form>\n// { date: '2026-12-24', stay: '2026-12-26,2026-12-31' }"} />
+
+## States
+
+`helperText`, `error`, `disabled` and `required` work as in the other fields.
+
+<Canvas of={DatePickerStories.States} />
+
+## Calendar on its own
+
+`Calendar` is the month grid the picker uses, for building your own: `selected` is a list of days, and `onSelect(dates, complete)` tells when a pick is finished. `CalendarPicker` is the one-day version with `value` and `onSelect(day)`.
+
+<Canvas of={DatePickerStories.CalendarOnly} />
+
+## Older fields
+
+`DateField` is a `DatePicker` with `trigger="button"` and a short weekday format, kept with its `value` and `onChange(day)` props. `RangeFields` is a start and an end field side by side.
+
+<Canvas of={DatePickerStories.Field} />
+
+<Canvas of={DatePickerStories.RangePair} />
+
+## Periods
+
+`PeriodField` and `PeriodPicker` pick a week, month, quarter or year, as the first day of that period.
+
+<Canvas of={DatePickerStories.Periods} />
+
+<Canvas of={DatePickerStories.PeriodGrid} />
+
+## Date and time
+
+`DateTimeField` puts a date and a `TimeField` together and gives a `YYYY-MM-DDTHH:mm` value.
+
+<Canvas of={DatePickerStories.DateAndTime} />
+
 ## Accessibility
 
 The popup is a dialog named after the field's label. Each month is a `role="grid"` labelled with its month and year; days are gridcells with the full date as their name, `aria-selected` when picked, `aria-disabled` when they can't be, and `aria-current="date"` for today. On open the focus goes to the selected day, or today. Every text is a prop, for translation: `invalidDateMessage`, `rangeEndMessage`, `calendarButtonLabel`, `todayText`, `clearText`, `presetsLabel`, `previousMonthLabel` and `nextMonthLabel`. Animations stop with reduced motion.
@@ -168,48 +210,6 @@ The popup is a dialog named after the field's label. Each month is a `role="grid
     </tr>
   </tbody>
 </table>
-
-## Forms
-
-With `name`, a hidden input submits `YYYY-MM-DD`, or the days joined with commas for multiple days and ranges. An empty selection, or a range with no end yet, submits an empty string. A form reset goes back to `defaultValue`.
-
-<Canvas of={DatePickerStories.FormSubmission} />
-
-<Source language="tsx" code={"<form onSubmit={(event) => Object.fromEntries(new FormData(event.currentTarget))}>\n  <DatePicker label=\"Date\" name=\"date\" defaultValue=\"2026-12-24\" />\n  <DatePicker label=\"Stay\" name=\"stay\" selectionMode=\"range\" />\n</form>\n// { date: '2026-12-24', stay: '2026-12-26,2026-12-31' }"} />
-
-## States
-
-`helperText`, `error`, `disabled` and `required` work as in the other fields.
-
-<Canvas of={DatePickerStories.States} />
-
-## Calendar on its own
-
-`Calendar` is the month grid the picker uses, for building your own: `selected` is a list of days, and `onSelect(dates, complete)` tells when a pick is finished. `CalendarPicker` is the one-day version with `value` and `onSelect(day)`.
-
-<Canvas of={DatePickerStories.CalendarOnly} />
-
-## Older fields
-
-`DateField` is a `DatePicker` with `trigger="button"` and a short weekday format, kept with its `value` and `onChange(day)` props. `RangeFields` is a start and an end field side by side.
-
-<Canvas of={DatePickerStories.Field} />
-
-<Canvas of={DatePickerStories.RangePair} />
-
-## Periods
-
-`PeriodField` and `PeriodPicker` pick a week, month, quarter or year, as the first day of that period.
-
-<Canvas of={DatePickerStories.Periods} />
-
-<Canvas of={DatePickerStories.PeriodGrid} />
-
-## Date and time
-
-`DateTimeField` puts a date and a `TimeField` together and gives a `YYYY-MM-DDTHH:mm` value.
-
-<Canvas of={DatePickerStories.DateAndTime} />
 
 ## API
 

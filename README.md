@@ -83,6 +83,20 @@ To change a page's status, update **both** places (`pnpm check:pages` fails if t
 On a page with stories (`<Meta of={...} />`), the sidebar status is in the `tags` of the stories file's meta, and the
 header status stays in the `.mdx`.
 
+## Writing a component page
+
+Every page under `src/docs/components/` follows the same order, so readers find the same things in the same place:
+
+1. `<PageHeader>` with the title, status and a one-line description.
+2. An intro paragraph: what the component is for, and when to use something else.
+3. The main demo (`<Canvas>`).
+4. Sections for the variants and features, each with a demo or a `<Source>` sample.
+5. `## Accessibility`: roles, names (and the props that set them, for translation), keyboard (a `### Keyboard` table
+   when there is more than Tab and Enter), focus, and reduced motion. Describe what the code does, not what it should do.
+6. `## API`: `<ArgTypes of={...} />`, or a props table for a page without a component in its stories.
+
+`pnpm check:pages` fails when a component page does not end with `## Accessibility` followed by `## API`.
+
 ## Structure
 
 ```

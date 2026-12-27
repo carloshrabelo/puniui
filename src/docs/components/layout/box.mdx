@@ -22,6 +22,10 @@ MUI styles a Box with the `sx` prop; here the same goes in `className`, with Tai
 
 For common layouts, [Stack](?path=/docs/components-layout-stack--docs), [Grid](?path=/docs/components-layout-grid--docs) and [Container](?path=/docs/components-layout-container--docs) are shorter.
 
+## Accessibility
+
+`Box` adds no semantics: it is a `<div>` unless you choose an element with `as` (`section`, `nav`, `ul`…). Pick the element that says what the content is, so landmarks and lists reach screen readers.
+
 ## API
 
 <ArgTypes of={BoxStories} />

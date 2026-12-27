@@ -16,6 +16,10 @@ Each word of `query` is found ignoring case and accents ("forro" finds "Forró")
 
 The matching is exported as `matchRanges(text, query)` from `lib/match-ranges`, to filter lists with the same rules.
 
+## Accessibility
+
+The matches are wrapped in `<mark>`, which most screen readers don't announce: the text reads as it is, which is what a search result needs. The highlight colour keeps the text colour readable in both modes. When the match itself matters (for example "3 results for 'salsa'"), say it in text next to the list.
+
 ## API
 
 <ArgTypes of={HighlightStories} />

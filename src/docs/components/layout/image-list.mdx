@@ -38,6 +38,10 @@ With `preview`, the list is an [ImagePreviewGroup](?path=/docs/components-data-d
 
 <Canvas of={ImageListStories.Preview} />
 
+## Accessibility
+
+`ImageList` is a list (`<ul>` and `<li>`), so screen readers announce how many images there are. Every image needs an `alt` that says what it shows, or an empty `alt` when the caption already does. With `Image` items, an image that fails to load shows a placeholder named by its `alt`, and the preview opens in a modal named "Image preview:" followed by the image's `alt`, with ←/→ for the previous and next image, + and − to zoom, and buttons named by translatable props (`closeLabel`, `zoomInLabel`…).
+
 ## API
 
 <ArgTypes of={ImageListStories} />

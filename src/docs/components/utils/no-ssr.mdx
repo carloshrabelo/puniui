@@ -25,6 +25,10 @@ With `defer`, it waits one more frame after mounting, so heavy children do not h
 
 In an app rendered only in the browser, like the Storybook preview, the children simply appear after the first render. Prefer rendering the same content on both sides when you can: `NoSsr` adds a step where the fallback shows.
 
+## Accessibility
+
+`NoSsr` renders nothing (or `fallback`) on the server and on the first client render. Content that appears late can move the page and isn't in the first HTML that assistive tools read, so keep a `fallback` of the same size and avoid hiding main content behind it.
+
 ## API
 
 <ArgTypes of={NoSsrStories} />

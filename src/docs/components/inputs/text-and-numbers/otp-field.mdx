@@ -30,6 +30,10 @@ Typing a character moves to the next box, and Backspace clears and goes back. Pa
 
 The boxes are a `group` named by `label`, and each box is named "Character 1 of 6" (`getInputLabel`, for translation). ← and → move between boxes, Home and End jump to the ends, and the focus never lands after the first empty box, so the code is written in order. With `name`, a hidden input holds the whole code for forms.
 
+## Accessibility
+
+The boxes are a `role="group"` named by the label (and described by the helper text), and each input is named "Character 1 of 6" (`getInputLabel`, for translation). Typing moves to the next box, Backspace and Delete edit in place, ←/→/Home/End move, and pasting a code fills all the boxes. The first input has `autocomplete="one-time-code"`, so phones can offer the code from a text message.
+
 ## API
 
 <ArgTypes of={OtpStories} />

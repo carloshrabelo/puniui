@@ -26,7 +26,11 @@ A `collapsible` panel folds to nothing with Enter on the divider before it, or a
 
 <Canvas of={SplitterStories.Collapsible} />
 
-## Keyboard
+## Accessibility
+
+Each handle is a focusable `role="separator"` with `aria-orientation`, `aria-valuenow`, `aria-valuemin` and `aria-valuemax`, linked to the panel it resizes (`aria-controls`) and named "Resize" followed by the panel's `label` (`getSeparatorLabel`, for translation). ←/→ (or ↑/↓ for vertical splitters) resize by `keyboardStep`, Home/End go to the limits, and Enter collapses or restores the panel.
+
+### Keyboard
 
 Each divider is a focusable `separator` (the [window splitter pattern](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/)), named after the panel before it ("Resize Filters": give panels a `label`, or translate with `getSeparatorLabel`). Screen readers hear that panel's size. ← and → (↑ and ↓ when vertical) move the divider by `keyboardStep` (5%), Home and End go to its limits, and Enter folds a collapsible panel.
 

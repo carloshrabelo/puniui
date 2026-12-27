@@ -40,6 +40,10 @@ The content scrolls inside the window, while the title and the actions stay in p
 
 On phones, a [bottom sheet](?path=/docs/components-navigation-drawer--docs) is often easier to reach with the thumb.
 
+## Accessibility
+
+Dialog is a native `<dialog>` opened with `showModal()`: the page behind can't be focused, clicked or read, Esc closes it, and the focus goes back to what opened it. It is a `role="dialog"` named by its title (`aria-labelledby`), or a `role="alertdialog"` with `alert`, which also ignores clicks on the backdrop so a decision isn't dismissed by accident. The ✕ button is named by `closeLabel` ("Close"). The page stops scrolling while it is open, and the content scrolls inside when it is too tall.
+
 ## API
 
 <ArgTypes of={DialogStories} />

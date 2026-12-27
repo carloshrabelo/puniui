@@ -28,6 +28,10 @@ The light is decorative and hidden from screen readers. It stops when the user a
 
 The `puni-border-beam` keyframes are in `theme.css`, so the component injects no `<style>` and works under a strict [Content Security Policy](?path=/docs/how-to-guides-content-security-policy--docs).
 
+## Accessibility
+
+The beam is decorative and `aria-hidden`; it doesn't change the element it decorates. With reduced motion it stops moving. Don't use it as the only sign of a state (selected, recommended): say it in text too.
+
 ## API
 
 <ArgTypes of={BorderBeamStories} />

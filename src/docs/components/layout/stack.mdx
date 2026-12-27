@@ -38,6 +38,10 @@ A column by default; `direction="row"` lines the children up. `alignItems`, `jus
 
 <Canvas of={StackStories.Compacted} />
 
+## Accessibility
+
+`Stack` only spaces its children with flexbox: the reading and tab order follow the source order. `Compact` joins controls into one block and is a `role="group"` named by its `label`, so a label like "Price range" introduces the joined fields.
+
 ## API
 
 <ArgTypes of={StackStories} />

@@ -32,7 +32,11 @@ With `searchable`, a search field lists every path that contains the words typed
 
 <Canvas of={CascaderStories.Searchable} />
 
-## Keyboard
+## Accessibility
+
+The trigger is a `role="combobox"` with `aria-haspopup="listbox"`, `aria-expanded` and `aria-activedescendant`, named by the label (`aria-labelledby`) and linked to the helper text and error. Each column is a `role="listbox"`. With `searchable`, a search input named by `searchLabel` takes the focus and lists the matching paths. Esc closes and returns the focus; Tab closes and moves on.
+
+### Keyboard
 
 The field is a `combobox`; each column is a `listbox`, and the active option is announced with `aria-activedescendant`. ↓, Enter or Space open the panel on the current value. ↑ and ↓ move within a column, → (or Enter) opens the next column, ← goes back, Enter on the last level picks, and Esc closes.
 

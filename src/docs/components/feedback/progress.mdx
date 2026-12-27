@@ -44,6 +44,10 @@ Without `value`, a segment runs along the bar. With reduced motion it stands sti
 
 <Canvas of={ProgressStories.SpinnerStory} />
 
+## Accessibility
+
+`ProgressBar` and `ProgressCircle` are `role="progressbar"` named by `label` (required, even when not shown: `showLabel` displays it). With a `value` they expose `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext` (`valueText` for "3 of 5 lessons"); without one they are indeterminate and expose no value. The number in the circle is hidden, since the value is already read. `Spinner` with a `label` is a `role="status"`; without one it is decorative. All animations stop or slow down with reduced motion.
+
 ## API
 
 <ArgTypes of={ProgressStories} />

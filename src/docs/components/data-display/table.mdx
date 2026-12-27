@@ -36,6 +36,10 @@ With `stickyHeader` and a height on the frame (`containerClassName`), the header
 
 For a few fields per item, or on phones, a [List](?path=/docs/components-data-display-list--docs) or [Cards](?path=/docs/components-surfaces-card--docs) read better. A table is for comparing values across rows.
 
+## Accessibility
+
+`Table` renders a real `<table>` with a `<caption>`: give every table a `caption`: it is read by screen readers, and shown above the table with `showCaption`. Header cells are `<th>` with `scope` (`col` by default, `scope="row"` for row headers). A sortable column's header is a button inside the `<th>`, and the `<th>` carries `aria-sort` (`ascending`, `descending` or `none`); the sort arrow is decorative. A wide table scrolls inside its own box instead of widening the page.
+
 ## API
 
 <ArgTypes of={TableStories} />

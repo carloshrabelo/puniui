@@ -36,6 +36,10 @@ The row with the label is always at least 44px tall, so it is easy to tap.
 
 For one setting that takes effect at once, a [Switch](?path=/docs/components-inputs-selection-switch--docs) reads better. For one choice among a few, use a [Radio Group](?path=/docs/components-inputs-selection-radio-group--docs).
 
+## Accessibility
+
+`Checkbox` is a native `<input type="checkbox">` inside a `<label>`, so the text names it and the whole row (at least 44px tall) is clickable. `indeterminate` sets the native state and `aria-checked="mixed"`. Without a visible label, give the checkbox an `aria-label`; its hit area is then the 24px box only.
+
 ## API
 
 <ArgTypes of={CheckboxStories} />

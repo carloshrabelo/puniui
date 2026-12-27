@@ -90,13 +90,13 @@ The `ref` gives the editor's API, for buttons outside it or for filling it in fr
 
 <Canvas of={RichTextEditorStories.Api} />
 
-## Accessibility
-
-The editor is a `textbox` with `aria-multiline`, named by its label. The toolbar is a `toolbar` whose buttons keep the focus and the selection in the text, and each button's name includes its shortcut, which is also in `aria-keyshortcuts`. While suggestions are open, the text points at the list with `aria-controls` and at the active suggestion with `aria-activedescendant`, and a hidden status line says how many there are (`suggestionsText`). Chips show a name but read and copy as the text they stand for.
-
 ## How it works
 
 The text is drawn in a `contenteditable="plaintext-only"` element. After each change the editor reads the text back, asks the plugins for their decorations and redraws only when the result differs, putting the caret back in place. Because the redraw replaces what the browser did, the editor keeps its own undo history: one step per burst of typing, paste, suggestion or toolbar action. Line breaks are always `\n` in the text, never `<div>` or `<br>`.
+
+## Accessibility
+
+The editor is a `textbox` with `aria-multiline`, named by its label. The toolbar is a `toolbar` whose buttons keep the focus and the selection in the text, and each button's name includes its shortcut, which is also in `aria-keyshortcuts`. While suggestions are open, the text points at the list with `aria-controls` and at the active suggestion with `aria-activedescendant`, and a hidden status line says how many there are (`suggestionsText`). Chips show a name but read and copy as the text they stand for.
 
 ## API
 

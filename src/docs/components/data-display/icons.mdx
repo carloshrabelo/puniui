@@ -32,3 +32,14 @@ The built-in set covers the components, not an app. For your app's icons, use [P
 ## Accessibility
 
 An icon next to text is decorative. An icon alone needs a name: in a button, give the button the name, as [IconButton](?path=/docs/components-inputs-buttons-button--docs) does with `label`. Phosphor icons are `aria-hidden` unless you give them an `aria-label`.
+
+## API
+
+The built-in icons are components from `src/components/ui/icons.tsx` (`CaretLeftIcon`, `CaretRightIcon`, `CheckIcon`, `XIcon`…). Each renders an `<svg>` and takes every SVG prop.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `className` | `string` | | Set the size with `size-*` (the SVG has no size of its own) and the colour with `text-*`: the icon draws with `currentColor`. |
+| `aria-hidden` | `boolean` | `true` | Icons are decorative by default. To give a lone icon a name, pass `aria-hidden={false}` with `aria-label` and `role="img"`, or name the button around it. |
+| `strokeWidth` | `number` | `2.25` (some icons are bolder) | Line weight of outline icons. |
+| `...props` | `SVGProps<SVGSVGElement>` | | Any other SVG attribute. |

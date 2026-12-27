@@ -32,6 +32,10 @@ If someone deletes or restyles the mark in the browser's tools, it comes back. T
 
 The mark does not take clicks and is hidden from screen readers.
 
+## Accessibility
+
+The watermark layer is `aria-hidden` and doesn't take pointer events, so it doesn't get in the way of reading or clicking the content. Its text is not read by screen readers: don't put information there that the user needs. Keep it faint enough that the content under it keeps its contrast.
+
 ## API
 
 <ArgTypes of={WatermarkStories} />

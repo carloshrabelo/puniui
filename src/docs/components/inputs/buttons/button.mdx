@@ -80,6 +80,10 @@ The `tool` variant uses the card frame and takes its colour while `aria-pressed`
 
 MUI's `sx`, `classes`, `component` and ripple props: use `className` instead. The `secondary` and `inherit` colours are left out, because in shadcn/ui `--secondary` is the background of secondary buttons.
 
+## Accessibility
+
+`Button` renders a `<button>` (`type="button"` by default) or, with `href`, an `<a>`. A disabled link can't be a disabled element, so it gets `aria-disabled` and leaves the tab order. `loading` disables the button and sets `aria-busy`; keep its text so it doesn't lose its name. `IconButton` has no visible text, so `label` is required: it is the accessible name. With `aria-pressed` or `aria-expanded` the button shows the pressed look, so toggles and menu buttons look like what they announce. Focus shows a ring with `focus-visible`.
+
 ## API
 
 <ArgTypes of={ButtonStories} />

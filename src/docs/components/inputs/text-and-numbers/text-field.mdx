@@ -24,13 +24,13 @@ import * as TextFieldStories from './text-field.stories'
 
 ## Password
 
-A field with `type="password"` gets a button that shows the password: it is a toggle button (`aria-pressed`) named "Show password" (`showPasswordText`), so the name stays the same while it is pressed. Turn it off with `passwordToggle={false}`, e.g. for a short PIN. Give the field `autoComplete="current-password"` or `"new-password"`, so password managers fill it.
+A field with `type="password"` gets a button that shows the password: it is a toggle button (`aria-pressed`) named "Show password" (`showPasswordLabel`), so the name stays the same while it is pressed. Turn it off with `passwordToggle={false}`, e.g. for a short PIN. Give the field `autoComplete="current-password"` or `"new-password"`, so password managers fill it.
 
 <Canvas of={TextFieldStories.Password} />
 
 ## Search
 
-With `onSearch`, a search field: Enter and the button at the end call it with the text. The input becomes `type="search"`, so phones show a search key and the browser adds a clear button. Name the button with `searchText` when the page is not in English.
+With `onSearch`, a search field: Enter and the button at the end call it with the text. The input becomes `type="search"`, so phones show a search key and the browser adds a clear button. Name the button with `searchLabel` when the page is not in English.
 
 <Canvas of={TextFieldStories.Search} />
 
@@ -77,6 +77,10 @@ The field is at most 320px wide; `fullWidth` makes it fill its container. Other 
 ## Building your own field
 
 `Field` (label, helper text and the ids that connect them), `inputBoxVariants` (the box) and `bareInput` (the input inside) are exported from `field.tsx`. Select, Autocomplete and Number Field are built from them.
+
+## Accessibility
+
+The label is a real `<label>` tied to the input, also when it floats (`floatingLabel`) or is hidden (`hideLabel` keeps it for screen readers). Helper text is linked with `aria-describedby`, `error` sets `aria-invalid`, and the required asterisk is decorative while the input itself is `required`. The password toggle is a button named by `showPasswordLabel` with `aria-pressed`; the search button is named by `searchLabel`, and Enter also searches. The floating label stops animating with reduced motion.
 
 ## API
 

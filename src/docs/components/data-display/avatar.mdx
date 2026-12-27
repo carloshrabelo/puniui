@@ -38,6 +38,10 @@ Without a picture, up to two initials from `name` (first and last word), on a co
 
 <Canvas of={AvatarStories.Group} />
 
+## Accessibility
+
+An avatar with an image uses the image's `alt`. Without one, the initials are hidden from screen readers and the avatar is a `role="img"` named after `name`, so it reads "Ana Silva", not "AS". `AvatarGroup` is a `role="group"` named by its `label`; its "+3" counter reads "and 3 more". An avatar is not interactive: to open a profile, put it inside a link or button that has its own name.
+
 ## API
 
 <ArgTypes of={AvatarStories} />

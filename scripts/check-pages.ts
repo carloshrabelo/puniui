@@ -2,6 +2,9 @@
  * Checks that every documentation page declares one known status, and that the sidebar tag matches the tag shown in
  * the page header. The sidebar tag lives in the page's <Meta tags>, or, for a page attached to stories with
  * <Meta of={...} />, in the `tags` of that stories file's meta.
+ *
+ * It also checks the component page template (README, "Writing a component page"). Every page under
+ * src/docs/components/ ends with an "## Accessibility" section followed by an "## API" section.
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
@@ -38,10 +41,17 @@ for (const entry of readdirSync(docsDir, { recursive: true, withFileTypes: true 
   else if (!isPageStatus(headerStatus)) errors.push(`${file}: unknown status "${headerStatus}"`)
   else if (Array.isArray(sidebar) && sidebar.length === 1 && sidebar[0] !== headerStatus)
     errors.push(`${file}: sidebar status "${sidebar[0]}" does not match header status "${headerStatus}"`)
+
+  // Component pages follow one template: their last two sections are Accessibility, then API.
+  if (relative(docsDir, path).startsWith('components/')) {
+    const sections = [...source.matchAll(/^## (.+)$/gm)].map(([, heading]) => heading.trim())
+    if (sections.slice(-2).join(' / ') !== 'Accessibility / API')
+      errors.push(`${file}: a component page must end with the sections "## Accessibility" and then "## API"`)
+  }
 }
 
 if (errors.length > 0) {
   console.error(errors.join('\n'))
   process.exit(1)
 }
-console.log('All documentation pages have a consistent status.')
+console.log('All documentation pages have a consistent status, and component pages end with Accessibility and API.')

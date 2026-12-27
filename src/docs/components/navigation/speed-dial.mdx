@@ -38,6 +38,10 @@ Like `Fab`, it does not place itself: give it `fixed` or `absolute` classes thro
 
 The button says whether the actions are open (`aria-expanded`). From it, Tab or ↑ goes to the nearest action, and ↑ and ↓ move between them; Esc closes and puts the focus back on the button. While closed, the actions cannot be reached (`inert`). With reduced motion, nothing slides or turns.
 
+## Accessibility
+
+The FAB is a button named by `label` with `aria-expanded` and `aria-controls`; the actions are a list named by the same label, `inert` while closed so they can't be reached. Each action is a button named by its `label`, whose tooltip is decorative. ↑/↓ move between the actions and back to the FAB, and Esc closes and returns the focus to it. The cascade stops animating with reduced motion.
+
 ## API
 
 <ArgTypes of={SpeedDialStories} />

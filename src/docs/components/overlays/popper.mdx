@@ -24,6 +24,10 @@ It renders through a [Portal](?path=/docs/components-overlays-portal--docs), at 
 
 Popper only positions. It does not move the focus, close on Esc or close on a click outside. For a panel that does, use [Popover](?path=/docs/components-overlays-popover--docs). The positioning is also exported as the `useAnchorPosition` hook and the `computePosition` function, for components that render their own element.
 
+## Accessibility
+
+`Popper` only positions content next to an anchor: it adds no role, focus handling or keyboard. Pass the `role` that fits (`tooltip`, `dialog`, `listbox`…) and handle focus and Esc in the component that uses it, as Popover, Tooltip and Menu do. Its transition stops with reduced motion.
+
 ## API
 
 <ArgTypes of={PopperStories} />

@@ -40,6 +40,10 @@ Hidden content stays in the page, invisible and unreachable (`inert`), so it kee
 
 With `prefers-reduced-motion: reduce`, content shows and hides at once, and `onExited` is called right away.
 
+## Accessibility
+
+Hidden content is `inert` and `aria-hidden`, so it can't be focused or read while it is out of view. With reduced motion (`prefers-reduced-motion: reduce`) every transition shows or hides at once. Move the focus into content that appears only when the user asked for it.
+
 ## API
 
 <ArgTypes of={TransitionsStories} />

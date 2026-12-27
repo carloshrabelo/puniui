@@ -20,6 +20,10 @@ import * as TransferListStories from './transfer-list.stories'
 
 For a short list, [Checkboxes](?path=/docs/components-inputs-selection-checkbox--docs) or [Toggle Button](?path=/docs/components-inputs-buttons-toggle-button--docs) are simpler. A transfer list helps when the chosen items should be seen apart from the rest.
 
+## Accessibility
+
+Each list is a section named by its title, and its "select all" checkbox is named "Select all:" followed by the title. Items are checkboxes named by their label. The move buttons are icon buttons named by `labels` (`moveAllRight`, `moveRight`, `moveLeft`, `moveAllLeft`), so they can be translated.
+
 ## API
 
 <ArgTypes of={TransferListStories} />

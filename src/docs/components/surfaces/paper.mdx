@@ -22,6 +22,10 @@ With `variant="elevation"`, `elevation` goes from 0 (flat) to 3. The theme keeps
 
 <Canvas of={PaperStories.Elevation} />
 
+## Accessibility
+
+`Paper` is a styled `<div>`: a surface, not a landmark. Use a heading inside it, or render it as `section` with an `aria-label` when it groups a part of the page. Elevation is only visual.
+
 ## API
 
 <ArgTypes of={PaperStories} />

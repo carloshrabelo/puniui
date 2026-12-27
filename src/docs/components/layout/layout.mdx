@@ -28,6 +28,10 @@ import * as LayoutStories from './layout.stories'
 
 <Canvas of={LayoutStories.Responsive} />
 
+## Accessibility
+
+`Layout` renders the page landmarks: `<header>`, `<main>`, `<footer>` and, for the sider, an `<aside>` named by its `label`. The sider's collapse button has `aria-expanded` and `aria-controls`, and is named by `collapseLabel` or `expandLabel`. The width change stops animating with reduced motion. `SideNav` inside it is a `<nav>` named by its `label`, with `aria-current="page"` on the active link.
+
 ## API
 
 <ArgTypes of={LayoutStories} />

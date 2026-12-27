@@ -44,6 +44,10 @@ With `external`, the link opens in a new tab, shows an arrow and tells screen re
 
 For an action that does not go anywhere, use a [Button](?path=/docs/components-inputs-buttons-button--docs) (e.g. `variant="ghost"`) instead.
 
+## Accessibility
+
+`Link` renders an `<a>` (or your router's link through `render`). An external link opens in a new tab with `rel="noopener noreferrer"`, shows an arrow, and adds "(opens in a new tab)" for screen readers (`externalText`, for translation). Link text should make sense on its own, without "click here".
+
 ## API
 
 <ArgTypes of={LinkStories} />

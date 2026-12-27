@@ -38,15 +38,15 @@ On phones, `BottomSheet` is the panel that slides up from the bottom, with a han
 
 Render the sheet to open it, and unmount it in `onClose`. Closing (Esc, a click on the backdrop, or the `close` function passed to `footer`) plays the exit animation first and then calls `onClose`.
 
-### Accessibility
-
-It uses a native `<dialog>` opened with `showModal()`: focus stays inside, Esc closes it and the page behind does not scroll. Name it with `label`.
-
 ## Side navigation
 
 `SideNav` is the vertical navigation of a permanent sidebar on large screens, with the current page in a light primary frame. It takes the same `items` and `renderLink` as [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs).
 
 <Canvas of={DrawerStories.SideNavigation} />
+
+## Accessibility
+
+`Drawer` and `BottomSheet` are modal `<dialog>`s opened with `showModal()`: the focus stays inside, the page behind can't be reached, Esc or a click on the dimmed backdrop closes them, and the focus goes back to the opener. Each is named by its `label`. The drawer's ✕ is named by `closeLabel` ("Close"), and the sheet's handle is decorative. The slide stops with reduced motion. On phones, side drawers take the full width.
 
 ## API
 

@@ -28,6 +28,10 @@ Sticky stops working when an element between the Affix and the one that scrolls 
 
 <Canvas of={AffixStories.OtherTarget} />
 
+## Accessibility
+
+When the content sticks, a spacer of the same height keeps the page from jumping, and the sentinel and spacer are `aria-hidden`. Sticky content stays in its place in the reading and tab order. Keep it small on phones so it doesn't cover what the user is reading.
+
 ## API
 
 <ArgTypes of={AffixStories} />

@@ -27,8 +27,12 @@ There is no `CssBaseline` component: Tailwind's Preflight resets the browser sty
 
 Links, lists and form controls keep Preflight's plain look, so they take their style from components or classes. Fonts are not loaded by the theme: import Nunito and Fredoka, for example from Fontsource, as the Storybook preview does.
 
-## Reduced motion
+## Accessibility
 
-Components that animate also say so with `motion-safe:` and `motion-reduce:` classes, but the baseline is the safety net for anything that does not.
+The baseline sets the page's text and background colours from the theme, which meet the contrast ratios noted in `theme.css` in both modes. For anyone who asks for reduced motion in their system settings, its `@media (prefers-reduced-motion: reduce)` rule cuts every animation and transition to almost nothing (0.01ms, one iteration). Components that animate also say so with `motion-safe:` and `motion-reduce:` classes, but the baseline is the safety net for anything that does not.
 
 See [Transitions](?path=/docs/components-utils-transitions--docs) for components that animate in and out.
+
+## API
+
+CSS Baseline has no component and no props: it is the `@layer base` of `src/styles/theme.css`, applied when the theme is imported after Tailwind (see [Installation](?path=/docs/getting-started-installation--docs)).

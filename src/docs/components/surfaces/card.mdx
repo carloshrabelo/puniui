@@ -48,6 +48,10 @@ import * as CardStories from './card.stories'
 
 Render it as an `article`, `section`, `div`, `form` or `li` with `as`. A list of cards reads best as a `<ul>` of `li` cards.
 
+## Accessibility
+
+A card is a `<div>` and adds no semantics: start it with a heading so it can be found by heading navigation, and use a list (`<ul>`) for a group of cards. `CardActionArea` makes the whole card one link or button; keep only one main action inside it, since controls nested in a link can't be reached separately. The hover lift stops with reduced motion.
+
 ## API
 
 <ArgTypes of={CardStories} />

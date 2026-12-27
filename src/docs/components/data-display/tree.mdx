@@ -41,7 +41,11 @@ With `loadData`, a node without `children` opens like a folder and calls it the 
 
 <Canvas of={TreeStories.LoadData} />
 
-## Keyboard
+## Accessibility
+
+`Tree` follows the WAI-ARIA tree view pattern: a `role="tree"` named by `label` (or `aria-labelledby`), with `treeitem`s that carry `aria-level`, `aria-posinset`, `aria-setsize`, `aria-expanded` on branches, `aria-selected` when selectable and `aria-checked` (with `mixed`) when checkable. Only one item is in the tab order (roving tabindex). A branch that is loading is `aria-busy`. Typing letters moves to the next item that starts with them. Arrows and the spinner stop animating with reduced motion.
+
+### Keyboard
 
 The tree is a single Tab stop, following the WAI-ARIA tree pattern: ↑ and ↓ move, → opens a node or goes to its first child, ← closes it or goes to its parent, Home and End jump to the ends, and typing a name jumps to it. Enter selects; Space checks in a checkable tree, and selects otherwise. `*` opens all the siblings of the focused node.
 

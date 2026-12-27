@@ -56,6 +56,10 @@ With `native`, the browser's own `<select>`: phones open their own picker, but o
 
 For a long list where people know what they are looking for, an [Autocomplete](?path=/docs/components-inputs-selection-autocomplete--docs) lets them type. For two to five options, a [Radio Group](?path=/docs/components-inputs-selection-radio-group--docs) shows them all.
 
+## Accessibility
+
+The trigger is a `role="combobox"` button with `aria-haspopup="listbox"`, `aria-expanded` and `aria-activedescendant`, named by the label and linked to the helper text (`aria-describedby`), the error (`aria-invalid`) and `aria-required`. The list is the shared `MenuList` (`role="listbox"`, options with `aria-selected`). ↓/↑/Enter/Space open it on the current value, ↑/↓ move, Home/End jump, Enter or Space pick, Esc closes and returns the focus, Tab closes and moves on. With `search`, a search input named by `searchLabel` filters the options. In multiple mode the chosen values are read after the label, and Backspace removes the last one. `native` uses the browser's `<select>`, the most robust option on phones and with screen readers.
+
 ## API
 
 <ArgTypes of={SelectStories} />

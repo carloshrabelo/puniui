@@ -32,6 +32,10 @@ Each variant renders a fitting element (`h1`–`h6`, `p`, `span`). When the look
 
 The classes are exported as `typographyVariants({ variant })`, for elements that are not text components, e.g. a button that should look like a subtitle.
 
+## Accessibility
+
+`Typography` picks the HTML element from `variant` (`h1`–`h6` for the headings, `h6` for subtitles, `p` for body text and `span` for captions), so the document outline follows the text. When the look and the level differ, keep the right level and change the look: `<Typography variant="h2" as="h1">`. Keep one `h1` per page and don't skip levels.
+
 ## API
 
 <ArgTypes of={TypographyStories} />

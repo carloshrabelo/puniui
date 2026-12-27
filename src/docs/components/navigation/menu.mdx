@@ -32,7 +32,11 @@ An item with `checked` turns into a check item, with a check while on.
 
 <Canvas of={MenuStories.Split} />
 
-## Keyboard
+## Accessibility
+
+The button that opens a menu has `aria-haspopup="menu"`, `aria-expanded` and `aria-controls`; ↓ or ↑ on it opens the menu on the first or last item. The menu is a `role="menu"` labelled by its button, with `menuitem`s, `menuitemcheckbox`es (`aria-checked`) and separators. Disabled items are skipped. In the menu, ↑/↓ move (wrapping), Home/End jump, a letter moves to the next item that starts with it, Enter or Space choose, Esc closes and returns the focus, and Tab closes. `SplitButton`'s arrow is named by `menuLabel` ("More options").
+
+### Keyboard
 
 Enter, Space or ↓ open the menu on the first item, ↑ on the last. Inside it, ↑ and ↓ move (wrapping), Home and End jump to the ends, typing a letter jumps to the next item that starts with it, Enter or Space pick, and Esc closes. A click outside closes it too.
 

@@ -40,7 +40,11 @@ import * as ColorPickerStories from './color-picker.stories'
 
 The **HEX** field takes `#rgb`, `#rrggbb` (and `#rrggbbaa` with `alpha`), with or without `#`, and applies it on Enter or when it loses focus. **R**, **G** and **B** take numbers from 0 to 255.
 
-## Keyboard
+## Accessibility
+
+The trigger is a button with `aria-haspopup="dialog"` and `aria-expanded`, named by the field's label and the current value; the popup is a `role="dialog"` named by the label, Esc closes it and puts the focus back on the button. The saturation and brightness area is a `role="slider"` with arrow keys and a value text ("Saturation 60%, brightness 80%"); hue and opacity are range inputs; the red, green, blue and hex inputs are named. Presets are a group named by `presetsLabel`, each a button named by its colour with `aria-pressed`. The colour itself is never the only information: the hex value is shown or read.
+
+### Keyboard
 
 - The saturation and brightness area is a slider: ← and → change the saturation, ↑ and ↓ the brightness, with Shift in steps of 10. Screen readers read both, e.g. "Saturation 70%, brightness 85%".
 - Hue and opacity are native range inputs.

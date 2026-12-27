@@ -33,6 +33,10 @@ With `focusable`, the content shows while it has the keyboard focus. Put a skip 
 
 Hidden text is for screen readers, not a place for content that everyone needs. Do not hide focusable controls without `focusable`: keyboard users would reach something they cannot see.
 
+## Accessibility
+
+`VisuallyHidden` hides content on screen but keeps it in the accessibility tree (`sr-only`), unlike `hidden` or `display: none`. With `focusable` it appears when it gets focus, which makes skip links ("Skip to content") work. Use it for text that the screen shows in another way, such as an icon or a colour.
+
 ## API
 
 <ArgTypes of={VisuallyHiddenStories} />

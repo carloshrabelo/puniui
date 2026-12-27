@@ -36,6 +36,10 @@ The grid has 12 columns by default. Each `GridItem` takes `size` columns (one by
 
 It is a CSS grid, not flexbox, so items line up in both directions. For a single row or column, a [Stack](?path=/docs/components-layout-stack--docs) is simpler.
 
+## Accessibility
+
+`Grid` only places its children with CSS grid: the reading and tab order follow the source order, not the visual columns. Keep the source in the order the content should be read, and avoid reordering items visually.
+
 ## API
 
 <ArgTypes of={GridStories} />

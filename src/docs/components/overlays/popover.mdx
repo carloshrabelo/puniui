@@ -24,6 +24,10 @@ It is a non-modal `dialog`: the rest of the page stays usable. Name it with `lab
 
 For details or a few settings next to where the user is. For a list of options, use a [Select](?path=/docs/components-inputs-selection-select--docs); for something that needs a decision before going on, a [Dialog](?path=/docs/components-feedback-dialog--docs). On phones, a [bottom sheet](?path=/docs/components-navigation-drawer--docs) is often more comfortable.
 
+## Accessibility
+
+`Popover` is a non-modal `role="dialog"` named by `label`: the page stays usable. On open the focus moves into it, Esc closes it, and on close the focus goes back to the anchor when it was inside the popover. Give the button that opens it `aria-expanded` and `aria-haspopup="dialog"`.
+
 ## API
 
 <ArgTypes of={PopoverStories} />

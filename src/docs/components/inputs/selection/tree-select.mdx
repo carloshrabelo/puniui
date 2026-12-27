@@ -24,6 +24,10 @@ With `multiple`, `value` is an array and the nodes show as tags, as in [Select](
 
 <Canvas of={TreeSelectStories.Multiple} />
 
+## Accessibility
+
+The trigger is a `role="combobox"` button with `aria-haspopup="tree"` and `aria-expanded`, named by the label and linked to the helper text, error and `aria-required`. The popup holds a search input (named by `searchLabel`) and a `Tree` (named by `treeLabel` or the label), with the tree's keyboard: ↓ from the search goes into the tree. Esc closes and returns the focus to the trigger; Tab closes. In multiple mode the chosen values are read after the label, and Backspace removes the last one.
+
 ## API
 
 <ArgTypes of={TreeSelectStories} />

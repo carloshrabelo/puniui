@@ -30,6 +30,10 @@ Like any textarea, it works with `value` and `onChange`, or with `defaultValue`.
 
 It has the label, helper text and error state of a [Text Field](?path=/docs/components-inputs-text-numbers-text-field--docs). For a textarea with a fixed height that the user can resize, use `TextField` with `multiline`.
 
+## Accessibility
+
+It is a native `<textarea>` with the field's `<label>`, helper text (`aria-describedby`) and error (`aria-invalid`). It grows with its text between `minRows` and `maxRows`, then scrolls, so screen readers and the keyboard work as with any textarea.
+
 ## API
 
 <ArgTypes of={TextareaAutosizeStories} />

@@ -42,7 +42,11 @@ Like the other fields: `helperText`, `error`, `disabled` and `required`.
 
 For a date and a time together, use `DateTimeField` on the [Date Picker](?path=/docs/components-inputs-pickers-date-picker--docs) page.
 
-## Keyboard
+## Accessibility
+
+The field is a text input: type the time, Enter commits it, and Alt+↓ opens the list. The button next to it is named by `openLabel` ("Choose a time") and opens a `role="dialog"` with one `role="listbox"` per column (Hours, Minutes, Seconds, AM or PM). In a column, ↑/↓ move, Home/End jump, ←/→ go to the next column, Space picks, and Enter or Esc close and return the focus to the field. Errors and helper text are linked with `aria-invalid` and `aria-describedby`.
+
+### Keyboard
 
 In the picker, ↑ and ↓ move in a column and pick, Home and End go to the ends, ← and → go to the next column, and Enter or Esc close it and return to the field. Each column is a listbox, so screen readers read "Hours", "Minutes" and the selected option.
 

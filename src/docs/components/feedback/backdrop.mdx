@@ -16,6 +16,10 @@ The backdrop covers the whole screen and fades in and out. Its `children` are ce
 
 The backdrop only blocks the pointer: the keyboard and screen readers can still reach the page behind. To show something that needs the user's attention, use a [Modal](?path=/docs/components-overlays-modal--docs) or a [Dialog](?path=/docs/components-feedback-dialog--docs), which have their own backdrop and keep the focus inside.
 
+## Accessibility
+
+A backdrop only dims the page: it does not trap focus or hide the page from screen readers. Use it for a loading overlay together with something that says what is happening (a `Spinner` with a `label`, which is a `role="status"`). For a layer the user must deal with first, use Modal or Dialog, which block the page behind. The fade stops with reduced motion.
+
 ## API
 
 <ArgTypes of={BackdropStories} />

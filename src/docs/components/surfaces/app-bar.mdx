@@ -22,6 +22,10 @@ Children are laid out in a row, so actions go after the title.
 
 The bar sticks to the top while the page scrolls. Turn that off with `sticky={false}`. It leaves room for the iPhone notch.
 
+## Accessibility
+
+`AppBar` renders a `<header>` landmark. On phones the page title is visually hidden but still read, so the bar keeps the app and page names for screen readers. Icon buttons in the bar need a `label`.
+
 ## API
 
 <ArgTypes of={AppBarStories} />

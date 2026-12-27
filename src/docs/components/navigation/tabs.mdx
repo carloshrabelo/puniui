@@ -34,7 +34,11 @@ Tabs that do not fit scroll sideways, and the arrow keys scroll the focused tab 
 
 <Canvas of={TabsStories.Scrollable} />
 
-## Keyboard
+## Accessibility
+
+Tabs follow the WAI-ARIA tabs pattern: a `role="tablist"` named by `label`, `role="tab"` buttons with `aria-selected` and `aria-controls`, and `role="tabpanel"`s labelled by their tab and focusable. Only the selected tab is in the tab order. ←/→ move between tabs (wrapping, skipping disabled ones), Home/End jump; with `activation="manual"` the focus moves first and Enter or Space select. The indicator stops sliding with reduced motion.
+
+### Keyboard
 
 The tab list is a single Tab stop. ← and → move between tabs (wrapping and skipping disabled ones), Home and End jump to the ends. With `activation="automatic"` (default) the arrow keys also select; with `manual`, they only move the focus and Enter or Space selects, for panels that are slow to show. Tab goes from the selected tab into its panel.
 
