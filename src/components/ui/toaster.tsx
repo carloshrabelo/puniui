@@ -1,9 +1,12 @@
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { REDUCED_MOTION_QUERY } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 import { Portal } from './portal'
 import { Spinner } from './spinner'
 
-export type ToastSeverity = 'default' | 'success' | 'error' | 'info' | 'warning' | 'loading'
+export type ToastColor = 'default' | 'success' | 'error' | 'info' | 'warning'
+/** A toast's look: one of the colours, or the spinner while something loads. */
+type ToastLook = ToastColor | 'loading'
 export type ToastPlacement = 'top' | 'bottom' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 
 export type ToastOptions = {
@@ -21,7 +24,7 @@ export type ToastOptions = {
 export type NotifyOptions = ToastOptions & {
   title: ReactNode
   description?: ReactNode
-  severity?: ToastSeverity
+  color?: ToastColor
   /** Hides the ✕. */
   hideCloseButton?: boolean
 }
@@ -29,7 +32,7 @@ export type NotifyOptions = ToastOptions & {
 type Toast = {
   id: string
   kind: 'message' | 'notification'
-  severity: ToastSeverity
+  look: ToastLook
   title: ReactNode
   description?: ReactNode
   action?: ReactNode
@@ -46,8 +49,8 @@ type Toast = {
 /** Time to play the exit animation before a toast is removed. */
 const EXIT_MS = 200
 
-const defaultDuration = (kind: Toast['kind'], severity: ToastSeverity) =>
-  severity === 'loading' ? null : kind === 'notification' ? 6000 : severity === 'error' ? 6000 : 4000
+const defaultDuration = (kind: Toast['kind'], look: ToastLook) =>
+  look === 'loading' ? null : kind === 'notification' ? 6000 : look === 'error' ? 6000 : 4000
 
 // A tiny store outside React, so toasts can be shown from anywhere (event handlers, data code).
 let toasts: Toast[] = []
@@ -63,18 +66,18 @@ function subscribe(listener: () => void) {
   return () => listeners.delete(listener)
 }
 
-function upsert(kind: Toast['kind'], severity: ToastSeverity, title: ReactNode, options: NotifyOptions | ToastOptions = {}) {
+function upsert(kind: Toast['kind'], look: ToastLook, title: ReactNode, options: NotifyOptions | ToastOptions = {}) {
   const extra = options as Partial<NotifyOptions>
   const existing = options.id ? toasts.find((toast) => toast.id === options.id && !toast.closing) : undefined
   const id = existing?.id ?? options.id ?? `toast-${++counter}`
   const toast: Toast = {
     id,
     kind,
-    severity,
+    look,
     title,
     description: extra.description,
     action: options.action,
-    duration: options.duration === undefined ? defaultDuration(kind, severity) : options.duration,
+    duration: options.duration === undefined ? defaultDuration(kind, look) : options.duration,
     placement: options.placement ?? existing?.placement ?? (kind === 'message' ? 'top' : 'top-right'),
     hideCloseButton: extra.hideCloseButton ?? false,
     onClose: options.onClose ?? existing?.onClose,
@@ -92,7 +95,7 @@ function dismiss(id?: string) {
   toasts = toasts.map((toast) => (targets.includes(toast) ? { ...toast, closing: true } : toast))
   emit()
   for (const toast of targets) toast.onClose?.()
-  const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = typeof window !== 'undefined' && window.matchMedia(REDUCED_MOTION_QUERY).matches
   window.setTimeout(
     () => {
       toasts = toasts.filter((toast) => !targets.some((target) => target.id === toast.id && toast.closing))
@@ -138,8 +141,8 @@ export const toast = Object.assign(((message, options) => upsert('message', 'def
 })
 
 /** A notification: a card with a title, a description and actions, in a corner. Returns its id. */
-export function notify({ title, severity = 'default', ...options }: NotifyOptions) {
-  return upsert('notification', severity, title, { title, ...options })
+export function notify({ title, color = 'default', ...options }: NotifyOptions) {
+  return upsert('notification', color, title, { title, ...options })
 }
 notify.dismiss = dismiss
 
@@ -151,7 +154,7 @@ const svg = {
   strokeLinecap: 'round',
   strokeLinejoin: 'round',
 } as const
-const icons: Partial<Record<ToastSeverity, ReactNode>> = {
+const icons: Partial<Record<ToastLook, ReactNode>> = {
   success: (
     <svg aria-hidden="true" {...svg} className="size-5 shrink-0 text-success-ink">
       <circle cx="12" cy="12" r="9" />
@@ -203,7 +206,7 @@ function textOf(node: ReactNode): string {
   return ''
 }
 
-function ToastItem({ toast: item, paused, closeText }: { toast: Toast; paused: boolean; closeText: string }) {
+function ToastItem({ toast: item, paused, closeLabel }: { toast: Toast; paused: boolean; closeLabel: string }) {
   const [shown, setShown] = useState(false)
   const remaining = useRef(item.duration)
   const top = item.placement.startsWith('top')
@@ -231,11 +234,11 @@ function ToastItem({ toast: item, paused, closeText }: { toast: Toast; paused: b
   }, [paused, item.closing, item.id, item.version])
 
   const visible = shown && !item.closing
-  const icon = icons[item.severity]
+  const icon = icons[item.look]
   const close = !item.hideCloseButton && (
     <button
       type="button"
-      aria-label={closeText}
+      aria-label={closeLabel}
       onClick={() => dismiss(item.id)}
       className="-my-1 -mr-1.5 inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
@@ -245,7 +248,7 @@ function ToastItem({ toast: item, paused, closeText }: { toast: Toast; paused: b
 
   return (
     <li
-      data-severity={item.severity}
+      data-look={item.look}
       onKeyDown={(event) => {
         if (event.key === 'Escape') dismiss(item.id)
       }}
@@ -262,7 +265,7 @@ function ToastItem({ toast: item, paused, closeText }: { toast: Toast; paused: b
         <>
           <div className="min-w-0 flex-1">{item.title}</div>
           {item.action && <div className="-my-1 flex shrink-0 items-center gap-1">{item.action}</div>}
-          {item.duration === null && item.severity !== 'loading' && close}
+          {item.duration === null && item.look !== 'loading' && close}
         </>
       ) : (
         <>
@@ -278,7 +281,7 @@ function ToastItem({ toast: item, paused, closeText }: { toast: Toast; paused: b
   )
 }
 
-function Stack({ placement, items, closeText, label }: { placement: ToastPlacement; items: Toast[]; closeText: string; label: string }) {
+function Stack({ placement, items, closeLabel, label }: { placement: ToastPlacement; items: Toast[]; closeLabel: string; label: string }) {
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const top = placement.startsWith('top')
@@ -299,7 +302,7 @@ function Stack({ placement, items, closeText, label }: { placement: ToastPlaceme
       )}
     >
       {items.map((item) => (
-        <ToastItem key={item.id} toast={item} paused={hovered || focused} closeText={closeText} />
+        <ToastItem key={item.id} toast={item} paused={hovered || focused} closeLabel={closeLabel} />
       ))}
     </ol>
   )
@@ -310,7 +313,7 @@ export type ToasterProps = {
   max?: number
   /** Accessible name of each stack. */
   label?: string
-  closeText?: string
+  closeLabel?: string
 }
 
 /**
@@ -318,7 +321,7 @@ export type ToasterProps = {
  * each toast when it appears or changes: errors and warnings at once, the rest when the reader is free. The timers
  * pause while the pointer or the focus is on a stack; Esc closes the focused toast.
  */
-export function Toaster({ max = 5, label = 'Notifications', closeText = 'Close' }: ToasterProps) {
+export function Toaster({ max = 5, label = 'Notifications', closeLabel = 'Close' }: ToasterProps) {
   const all = useSyncExternalStore(
     subscribe,
     () => toasts,
@@ -333,7 +336,7 @@ export function Toaster({ max = 5, label = 'Notifications', closeText = 'Close' 
       if (item.closing || announced.current.get(item.id) === item.version) continue
       announced.current.set(item.id, item.version)
       const text = [textOf(item.title), textOf(item.description)].filter(Boolean).join('. ')
-      if (item.severity === 'error' || item.severity === 'warning') setAssertive(text)
+      if (item.look === 'error' || item.look === 'warning') setAssertive(text)
       else setPolite(text)
     }
   }, [all])
@@ -352,7 +355,7 @@ export function Toaster({ max = 5, label = 'Notifications', closeText = 'Close' 
         const items = all.filter((item) => item.placement === placement)
         let open = 0
         const visible = items.filter((item) => item.closing || open++ < max)
-        return <Stack key={placement} placement={placement} items={visible} closeText={closeText} label={label} />
+        return <Stack key={placement} placement={placement} items={visible} closeLabel={closeLabel} label={label} />
       })}
     </Portal>
   )

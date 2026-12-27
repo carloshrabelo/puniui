@@ -1,4 +1,6 @@
-import { type KeyboardEvent, type PointerEvent, useEffect, useRef, useState } from 'react'
+import { type KeyboardEvent, type PointerEvent, useRef, useState } from 'react'
+import { useClickAway } from '../../hooks/use-click-away'
+import { useHotkey } from '../../hooks/use-hotkey'
 import { cn } from '../../lib/utils'
 import { Field, type FieldOwnProps, inputBoxVariants } from './field'
 
@@ -306,24 +308,17 @@ export function ColorPicker({
   const rootRef = useRef<HTMLDivElement>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
 
-  useEffect(() => {
-    if (!open) return
-    const onPointer = (event: globalThis.PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
-    }
-    // On the document, so Esc also works after a click on the popover's padding left the focus on the page.
-    const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+  useClickAway(rootRef, () => setOpen(false), { enabled: open })
+
+  // On the document, so Esc also works after a click on the popover's padding left the focus on the page.
+  useHotkey(
+    'escape',
+    () => {
       setOpen(false)
       buttonRef.current?.focus()
-    }
-    document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
+    },
+    { enabled: open, enableInFields: true, preventDefault: false },
+  )
 
   return (
     <Field

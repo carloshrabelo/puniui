@@ -30,9 +30,9 @@ export type DialogProps = VariantProps<typeof surface> & {
   children?: ReactNode
   /** Buttons at the bottom, right-aligned. Put the main action last. */
   actions?: ReactNode
-  /** An ✕ in the corner. Its accessible name is `closeText`. */
+  /** An ✕ in the corner. Its accessible name is `closeLabel`. */
   showCloseButton?: boolean
-  closeText?: string
+  closeLabel?: string
   /**
    * An alert dialog asks to confirm something important: role `alertdialog`, and a click on the backdrop does not
    * close it.
@@ -53,7 +53,7 @@ export function Dialog({
   children,
   actions,
   showCloseButton = false,
-  closeText = 'Close',
+  closeLabel = 'Close',
   alert = false,
   maxWidth,
   fullScreen,
@@ -84,7 +84,7 @@ export function Dialog({
           </div>
           {showCloseButton && (
             <IconButton
-              label={closeText}
+              label={closeLabel}
               icon={<CloseIcon />}
               size="small"
               edge="end"

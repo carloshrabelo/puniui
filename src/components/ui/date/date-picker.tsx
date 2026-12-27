@@ -15,6 +15,7 @@ import {
   todayIso,
 } from '../../../lib/dates'
 import { applyMaskedEdit, type Mask } from '../../../lib/mask'
+import { useClickAway } from '../../../hooks/use-click-away'
 import { cn } from '../../../lib/utils'
 import { BottomSheet } from '../bottom-sheet'
 import { Button, IconButton } from '../button'
@@ -302,16 +303,7 @@ export function DatePicker({
     [trigger],
   )
 
-  useEffect(() => {
-    if (!open || !wide) return
-    const onPointer = (event: PointerEvent) => {
-      const target = event.target as Node
-      if (popupRef.current?.contains(target) || boxRef.current?.contains(target)) return
-      close(false)
-    }
-    document.addEventListener('pointerdown', onPointer)
-    return () => document.removeEventListener('pointerdown', onPointer)
-  }, [open, wide, close])
+  useClickAway(popupRef, () => close(false), { enabled: open && wide, ignore: [boxRef.current] })
 
   const onPopupKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'Escape') {

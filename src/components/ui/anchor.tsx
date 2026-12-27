@@ -1,4 +1,5 @@
 import { type MouseEvent, type RefObject, useEffect, useState } from 'react'
+import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 
 export type AnchorItem = {
@@ -30,6 +31,7 @@ const flatten = (items: readonly AnchorItem[]): AnchorItem[] => items.flatMap((i
  * section (smoothly, unless the user asked for less motion) and move the focus there.
  */
 export function Anchor({ items, label = 'On this page', direction = 'vertical', offset = 0, container, onChange, className }: AnchorProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const [active, setActive] = useState(items[0]?.href)
   const hrefs = flatten(items).map((item) => item.href)
   const key = hrefs.join(' ')
@@ -64,7 +66,7 @@ export function Anchor({ items, label = 'On this page', direction = 'vertical', 
     const target = document.getElementById(decodeURIComponent(href.slice(1)))
     if (!target) return
     event.preventDefault()
-    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    const behavior = reducedMotion ? 'auto' : 'smooth'
     const root = container?.current
     if (root) {
       const top = target.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - offset

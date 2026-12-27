@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
+import { useControllableState } from '../../hooks/use-controllable-state'
 import { cn } from '../../lib/utils'
 import { IconButton } from './button'
 import { Fab, type FabProps } from './fab'
@@ -44,8 +45,7 @@ export function FabBar({
   className,
   fabClassName,
 }: FabBarProps) {
-  const [own, setOwn] = useState(defaultOpen)
-  const open = controlled ?? own
+  const [open, setOpen] = useControllableState({ value: controlled, defaultValue: defaultOpen, onChange: onOpenChange })
   const fabRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   // Only after a click here: the button that was clicked disappears, so the focus moves to the one that replaces it.
@@ -58,8 +58,7 @@ export function FabBar({
 
   const set = (next: boolean) => {
     toggled.current = true
-    setOwn(next)
-    onOpenChange?.(next)
+    setOpen(next)
   }
 
   if (!open)

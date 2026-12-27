@@ -1,4 +1,5 @@
-import { createContext, type HTMLAttributes, type ReactNode, useContext, useEffect, useId, useState } from 'react'
+import { createContext, type HTMLAttributes, type ReactNode, useContext, useEffect, useId } from 'react'
+import { useControllableState } from '../../hooks/use-controllable-state'
 import { cn } from '../../lib/utils'
 
 /** Whether the Sider around a component is collapsed, e.g. to show only icons. */
@@ -81,8 +82,8 @@ export type SiderProps = {
   widthClassName?: string
   collapsedWidthClassName?: string
   /** Accessible names of the trigger, for translation. */
-  collapseText?: string
-  expandText?: string
+  collapseLabel?: string
+  expandLabel?: string
   className?: string
 }
 
@@ -115,15 +116,14 @@ export function Sider({
   breakpoint,
   widthClassName = 'w-64',
   collapsedWidthClassName = 'w-20',
-  collapseText = 'Collapse sidebar',
-  expandText = 'Expand sidebar',
+  collapseLabel = 'Collapse sidebar',
+  expandLabel = 'Expand sidebar',
   className,
 }: SiderProps) {
-  const [own, setOwn] = useState(defaultCollapsed)
-  const collapsed = controlled ?? own
+  const [collapsed, setCollapsed] = useControllableState({ value: controlled, defaultValue: defaultCollapsed })
   const id = useId()
   const set = (next: boolean, reason: 'trigger' | 'breakpoint') => {
-    if (controlled === undefined) setOwn(next)
+    setCollapsed(next)
     onCollapse?.(next, reason)
   }
 
@@ -131,7 +131,7 @@ export function Sider({
     if (!breakpoint) return
     const media = window.matchMedia(breakpoints[breakpoint])
     const update = () => {
-      if (controlled === undefined) setOwn(!media.matches)
+      setCollapsed(!media.matches)
       onCollapse?.(!media.matches, 'breakpoint')
     }
     update()
@@ -162,8 +162,8 @@ export function Sider({
             type="button"
             aria-expanded={!collapsed}
             aria-controls={`${id}-content`}
-            aria-label={collapsed ? expandText : collapseText}
-            title={collapsed ? expandText : collapseText}
+            aria-label={collapsed ? expandLabel : collapseLabel}
+            title={collapsed ? expandLabel : collapseLabel}
             onClick={() => set(!collapsed, 'trigger')}
             className="flex h-12 shrink-0 cursor-pointer items-center justify-center border-t-2 border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
           >

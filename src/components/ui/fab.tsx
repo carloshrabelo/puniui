@@ -1,4 +1,5 @@
 import { type ComponentProps, type ReactNode, type RefObject, useEffect, useState } from 'react'
+import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 import { buttonVariants, colorVars } from './button'
 import { usePresence } from '../../hooks/use-presence'
@@ -105,6 +106,7 @@ export function ScrollTopFab({
   className,
   ...props
 }: ScrollTopFabProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const [visible, setVisible] = useState(false)
   const { mounted, shown } = usePresence(visible, 200)
 
@@ -124,8 +126,7 @@ export function ScrollTopFab({
       color={color}
       size={size}
       onClick={() => {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        ;(target?.current ?? window).scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' })
+        ;(target?.current ?? window).scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' })
       }}
       className={cn(
         'transition-[opacity,scale] duration-200 motion-reduce:transition-none',

@@ -1,5 +1,5 @@
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react'
-import { useMediaQuery } from '../../hooks/use-media-query'
+import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 
 export type TransitionProps = {
@@ -17,14 +17,12 @@ export type TransitionProps = {
   className?: string
 }
 
-const REDUCED = '(prefers-reduced-motion: reduce)'
-
 /**
  * Whether the children are in the page (`mounted`) and in their shown state (`shown`). Entering mounts first and
  * shows one frame later, so the browser has painted the hidden state to transition from.
  */
 function useTransition({ in: inProp, timeout = 200, appear = true, unmountOnExit = false, onExited }: TransitionProps) {
-  const reduced = useMediaQuery(REDUCED)
+  const reduced = usePrefersReducedMotion()
   const duration = reduced ? 0 : timeout
   const [mounted, setMounted] = useState(inProp || !unmountOnExit)
   const [shown, setShown] = useState(inProp && !appear)

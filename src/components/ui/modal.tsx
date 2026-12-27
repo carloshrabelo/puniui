@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef } from 'react'
 import { cn } from '../../lib/utils'
 import { usePresence } from '../../hooks/use-presence'
+import { useScrollLock } from '../../hooks/use-scroll-lock'
 
 export type ModalCloseReason = 'escapeKeyDown' | 'backdropClick'
 
@@ -41,17 +42,14 @@ export function Modal({
 }: ModalProps) {
   const { mounted, shown } = usePresence(open, TRANSITION_MS)
   const dialogRef = useRef<HTMLDialogElement>(null)
+  useScrollLock(mounted)
 
   useEffect(() => {
     const dialog = dialogRef.current
     if (!mounted || !dialog) return
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
     if (!dialog.open) dialog.showModal()
-    const root = document.documentElement
-    const previous = root.style.overflow
-    root.style.overflow = 'hidden'
     return () => {
-      root.style.overflow = previous
       dialog.close()
       // The <dialog> has already left the page here, so the browser cannot put the focus back by itself.
       if (opener?.isConnected) opener.focus()

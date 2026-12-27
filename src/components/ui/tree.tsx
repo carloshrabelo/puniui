@@ -1,4 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import { useControllableState } from '../../hooks/use-controllable-state'
 import { cn } from '../../lib/utils'
 import { Highlight } from './highlight'
 import { CaretRightIcon, CheckIcon, MinusIcon } from './icons'
@@ -53,17 +54,6 @@ export function conductCheck(nodes: readonly TreeNode[], keys: Iterable<string>)
 function checkState(node: TreeNode, checked: Set<string>): boolean | 'mixed' {
   if (checked.has(node.key)) return true
   return descendants(node).some((child) => checked.has(child.key)) ? 'mixed' : false
-}
-
-/** Controlled when `value` is given, otherwise keeps its own state. */
-function useControllable<T>(value: T | undefined, initial: T, onChange?: (next: T) => void) {
-  const [own, setOwn] = useState(initial)
-  const current = value ?? own
-  const set = (next: T) => {
-    if (value === undefined) setOwn(next)
-    onChange?.(next)
-  }
-  return [current, set] as const
 }
 
 export type TreeProps = {
@@ -135,9 +125,13 @@ export function Tree({
   onKeyDown: onOuterKeyDown,
   className,
 }: TreeProps) {
-  const [expanded, setExpanded] = useControllable<readonly string[]>(expandedKeys, defaultExpandedKeys, (keys) => onExpand?.([...keys]))
-  const [selected, setSelected] = useControllable<readonly string[]>(selectedKeys, defaultSelectedKeys)
-  const [checkedList, setCheckedList] = useControllable<readonly string[]>(checkedKeys, defaultCheckedKeys)
+  const [expanded, setExpanded] = useControllableState<readonly string[]>({
+    value: expandedKeys,
+    defaultValue: defaultExpandedKeys,
+    onChange: (keys) => onExpand?.([...keys]),
+  })
+  const [selected, setSelected] = useControllableState<readonly string[]>({ value: selectedKeys, defaultValue: defaultSelectedKeys })
+  const [checkedList, setCheckedList] = useControllableState<readonly string[]>({ value: checkedKeys, defaultValue: defaultCheckedKeys })
   const [loading, setLoading] = useState<ReadonlySet<string>>(new Set())
   const [loaded, setLoaded] = useState<ReadonlySet<string>>(new Set())
   const [focused, setFocused] = useState<string | null>(null)

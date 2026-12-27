@@ -36,7 +36,7 @@ function Example() {
         >
           <h2 className="mt-2 mb-3 text-xl font-semibold">Filters</h2>
           <div className="flex flex-wrap gap-2">
-            <ToggleChip pressed={pressed} colors="bg-red-700 text-white" onClick={() => setPressed(!pressed)}>
+            <ToggleChip pressed={pressed} colorClassName="bg-red-700 text-white" onClick={() => setPressed(!pressed)}>
               Salsa
             </ToggleChip>
           </div>

@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useRef } from 'react'
 import { cn } from '../../lib/utils'
-import { useClickAway } from './click-away-listener'
+import { useClickAway } from '../../hooks/use-click-away'
+import { useHotkey } from '../../hooks/use-hotkey'
 import { type Placement, Popper } from './popper'
 
 export type PopoverProps = {
@@ -29,12 +30,10 @@ export function Popover({ open, onClose, anchorEl, placement = 'bottom-start', o
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
 
+  useHotkey('escape', () => onCloseRef.current(), { enabled: open, enableInFields: true, preventDefault: false })
+
   useEffect(() => {
     if (!open) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onCloseRef.current()
-    }
-    document.addEventListener('keydown', onKey)
     // The focus goes to the first field or button inside, or to the panel itself. The Popper's portal can still be
     // empty in the first frame, so it tries again for a few frames.
     let frame = 0
@@ -52,7 +51,6 @@ export function Popover({ open, onClose, anchorEl, placement = 'bottom-start', o
     }
     frame = requestAnimationFrame(focusInside)
     return () => {
-      document.removeEventListener('keydown', onKey)
       cancelAnimationFrame(frame)
       // Back to the anchor, unless the focus already went somewhere else on purpose.
       const active = document.activeElement

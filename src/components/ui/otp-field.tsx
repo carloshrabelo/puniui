@@ -1,4 +1,5 @@
-import { type ClipboardEvent, type KeyboardEvent, type ReactNode, useId, useRef, useState } from 'react'
+import { type ClipboardEvent, type KeyboardEvent, type ReactNode, useId, useRef } from 'react'
+import { useControllableState } from '../../hooks/use-controllable-state'
 import { cn } from '../../lib/utils'
 
 export type OtpFieldProps = {
@@ -54,8 +55,8 @@ export function OtpField({
   getInputLabel = (index, total) => `Character ${index + 1} of ${total}`,
   className,
 }: OtpFieldProps) {
-  const [own, setOwn] = useState(defaultValue)
-  const value = (controlled ?? own).slice(0, length)
+  const [code, setCode] = useControllableState({ value: controlled, defaultValue })
+  const value = code.slice(0, length)
   const inputs = useRef<(HTMLInputElement | null)[]>([])
   // The latest code, also between a change and its re-render (moving the focus runs the boxes' onFocus in between).
   const latest = useRef(value)
@@ -67,7 +68,7 @@ export function OtpField({
   const commit = (next: string) => {
     next = next.slice(0, length)
     latest.current = next
-    if (controlled === undefined) setOwn(next)
+    setCode(next)
     onChange?.(next)
     if (next.length === length && value.length !== length) onComplete?.(next)
   }

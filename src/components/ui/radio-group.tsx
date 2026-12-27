@@ -33,7 +33,8 @@ export function Radio({ label, color, size, className, ...props }: RadioProps) {
       <span className="pointer-events-none absolute size-(--dot) scale-0 rounded-full bg-[color:var(--btn)] transition-transform peer-checked:scale-100" />
     </span>
   )
-  if (label === undefined) return control
+  // Without a label, an invisible 40px hit area around the small box (the label element passes the tap to the input).
+  if (label === undefined) return <label className="touch-target inline-flex align-middle">{control}</label>
   return (
     <label className={cn(controlLabel, className)}>
       {control}

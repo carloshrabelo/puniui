@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
+import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 import { defaultRenderLink, type NavItem, type RenderNavLink } from './nav-link'
 
@@ -21,6 +22,7 @@ const CHANGE_MS = 650
  * then fades and leaves the coloured icon.
  */
 export function BottomNavigation({ label, items, renderLink = defaultRenderLink, fixed = true, className }: BottomNavigationProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const listRef = useRef<HTMLUListElement>(null)
   const highlightRef = useRef<HTMLSpanElement>(null)
   const activeIndex = items.findIndex((item) => item.active)
@@ -32,7 +34,7 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
     const list = listRef.current
     const highlight = highlightRef.current
     if (!list || !highlight || from === activeIndex || from < 0 || activeIndex < 0) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (reducedMotion) return
     // The highlight is the size of the icon slot: it leaves the previous icon small, reaches the new one at full size,
     // then zooms a little further while it fades.
     const slots = list.querySelectorAll<HTMLElement>('[data-icon-slot]')

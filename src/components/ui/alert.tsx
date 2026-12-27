@@ -42,37 +42,37 @@ const icons = {
 // Status colours, written out in full so Tailwind finds them. standard: tinted; filled: solid; outlined: card.
 export const alertVariants = cva('flex items-start gap-3 rounded-2xl border-2 px-4 py-3 text-sm', {
   variants: {
-    severity: { success: '', info: '', warning: '', error: '' },
+    color: { success: '', info: '', warning: '', error: '' },
     variant: { standard: 'text-foreground', filled: 'border-b-4', outlined: 'bg-card text-card-foreground' },
   },
   compoundVariants: [
-    { severity: 'success', variant: 'standard', className: 'border-success/40 bg-success/10 [--alert-ink:var(--success-ink)]' },
-    { severity: 'info', variant: 'standard', className: 'border-info/40 bg-info/10 [--alert-ink:var(--info-ink)]' },
-    { severity: 'warning', variant: 'standard', className: 'border-warning/60 bg-warning/15 [--alert-ink:var(--warning-ink)]' },
-    { severity: 'error', variant: 'standard', className: 'border-destructive/40 bg-destructive/10 [--alert-ink:var(--destructive-ink)]' },
-    { severity: 'success', variant: 'filled', className: 'border-success-shadow bg-success text-success-foreground' },
-    { severity: 'info', variant: 'filled', className: 'border-info-shadow bg-info text-info-foreground' },
-    { severity: 'warning', variant: 'filled', className: 'border-warning-shadow bg-warning text-warning-foreground' },
-    { severity: 'error', variant: 'filled', className: 'border-destructive-shadow bg-destructive text-destructive-foreground' },
-    { severity: 'success', variant: 'outlined', className: 'border-success [--alert-ink:var(--success-ink)]' },
-    { severity: 'info', variant: 'outlined', className: 'border-info [--alert-ink:var(--info-ink)]' },
-    { severity: 'warning', variant: 'outlined', className: 'border-warning [--alert-ink:var(--warning-ink)]' },
-    { severity: 'error', variant: 'outlined', className: 'border-destructive [--alert-ink:var(--destructive-ink)]' },
+    { color: 'success', variant: 'standard', className: 'border-success/40 bg-success/10 [--alert-ink:var(--success-ink)]' },
+    { color: 'info', variant: 'standard', className: 'border-info/40 bg-info/10 [--alert-ink:var(--info-ink)]' },
+    { color: 'warning', variant: 'standard', className: 'border-warning/60 bg-warning/15 [--alert-ink:var(--warning-ink)]' },
+    { color: 'error', variant: 'standard', className: 'border-destructive/40 bg-destructive/10 [--alert-ink:var(--destructive-ink)]' },
+    { color: 'success', variant: 'filled', className: 'border-success-shadow bg-success text-success-foreground' },
+    { color: 'info', variant: 'filled', className: 'border-info-shadow bg-info text-info-foreground' },
+    { color: 'warning', variant: 'filled', className: 'border-warning-shadow bg-warning text-warning-foreground' },
+    { color: 'error', variant: 'filled', className: 'border-destructive-shadow bg-destructive text-destructive-foreground' },
+    { color: 'success', variant: 'outlined', className: 'border-success [--alert-ink:var(--success-ink)]' },
+    { color: 'info', variant: 'outlined', className: 'border-info [--alert-ink:var(--info-ink)]' },
+    { color: 'warning', variant: 'outlined', className: 'border-warning [--alert-ink:var(--warning-ink)]' },
+    { color: 'error', variant: 'outlined', className: 'border-destructive [--alert-ink:var(--destructive-ink)]' },
   ],
-  defaultVariants: { severity: 'success', variant: 'standard' },
+  defaultVariants: { color: 'success', variant: 'standard' },
 })
 
 export type AlertProps = Omit<HTMLAttributes<HTMLDivElement>, 'title'> &
   VariantProps<typeof alertVariants> & {
     /** Bold first line. */
     title?: ReactNode
-    /** Replaces the severity icon; `false` hides it. */
+    /** Replaces the color icon; `false` hides it. */
     icon?: ReactNode | false
     /** Elements on the right, e.g. a small button. Replaces the close button. */
     action?: ReactNode
     /** Shows an ✕ that calls it. */
     onClose?: () => void
-    closeText?: string
+    closeLabel?: string
   }
 
 const CloseIcon = () => (
@@ -86,24 +86,24 @@ const CloseIcon = () => (
  * at once (`role="alert"`); the others politely (`role="status"`). Render it when the message appears, not before.
  */
 export function Alert({
-  severity = 'success',
+  color = 'success',
   variant = 'standard',
   title,
   icon,
   action,
   onClose,
-  closeText = 'Close',
+  closeLabel = 'Close',
   role,
   className,
   children,
   ...props
 }: AlertProps) {
   const filled = variant === 'filled'
-  const sev = severity ?? 'success'
+  const sev = color ?? 'success'
   return (
     <div
       role={role ?? (sev === 'error' || sev === 'warning' ? 'alert' : 'status')}
-      className={cn(alertVariants({ severity, variant }), className)}
+      className={cn(alertVariants({ color, variant }), className)}
       {...props}
     >
       {icon !== false && (
@@ -117,7 +117,7 @@ export function Alert({
         <div className="-my-1 -mr-2 flex shrink-0 items-center gap-1">
           {action ?? (
             <IconButton
-              label={closeText}
+              label={closeLabel}
               size="small"
               icon={<CloseIcon />}
               onClick={onClose}

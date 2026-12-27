@@ -76,7 +76,7 @@ export const SlideStory: Story = {
     return (
       <Toggle>
         {(shown) => (
-          <div className="flex flex-col gap-3">
+          <div className="flex max-w-full min-w-0 flex-col gap-3">
             <Segmented label="Direction" options={directions} value={direction} onChange={setDirection} />
             <div className="flex h-32 w-72 max-w-full items-center justify-center overflow-hidden rounded-2xl border-2 bg-muted">
               <Slide in={shown} direction={direction} timeout={250}>

@@ -1,4 +1,6 @@
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
+import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
+import { useHotkey } from '../../hooks/use-hotkey'
 import { cn } from '../../lib/utils'
 import { Button, IconButton } from './button'
 import { Popper, type Placement } from './popper'
@@ -48,9 +50,9 @@ export type TourProps = {
   nextText?: string
   prevText?: string
   finishText?: string
-  closeText?: string
+  closeLabel?: string
   /** "2 of 4", read by screen readers and shown with the dots. */
-  stepText?: (step: number, total: number) => string
+  stepLabel?: (step: number, total: number) => string
   className?: string
 }
 
@@ -95,10 +97,11 @@ export function Tour({
   nextText = 'Next',
   prevText = 'Back',
   finishText = 'Finish',
-  closeText = 'Close the tour',
-  stepText = (step, total) => `${step} of ${total}`,
+  closeLabel = 'Close the tour',
+  stepLabel = (step, total) => `${step} of ${total}`,
   className,
 }: TourProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const id = useId()
   const [currentState, setCurrentState] = useState(0)
   const current = Math.min(currentProp ?? currentState, steps.length - 1)
@@ -121,9 +124,8 @@ export function Tour({
     if (!open || !step) return
     const element = resolve(step.target)
     setTarget(element)
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    element?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
-  }, [open, step])
+    element?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth' })
+  }, [open, step, reducedMotion])
 
   // Focus: into the card on open and on each step, back where it was on close.
   useEffect(() => {
@@ -138,14 +140,7 @@ export function Tour({
     return focusSoon(() => cardRef.current?.querySelector<HTMLElement>('[data-tour-primary]'))
   }, [open, current, target])
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onCloseRef.current('escapeKeyDown')
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open])
+  useHotkey('escape', () => onCloseRef.current('escapeKeyDown'), { enabled: open, enableInFields: true, preventDefault: false })
 
   if (!open || !step) return null
 
@@ -182,7 +177,7 @@ export function Tour({
         <h2 id={`${id}-title`} className="m-0 min-w-0 flex-1 text-lg font-bold">
           {step.title}
         </h2>
-        <IconButton label={closeText} icon={<CloseIcon />} size="small" className="-mt-1 -mr-2" onClick={() => onClose('closeButton')} />
+        <IconButton label={closeLabel} icon={<CloseIcon />} size="small" className="-mt-1 -mr-2" onClick={() => onClose('closeButton')} />
       </div>
       {step.description && (
         <div id={`${id}-description`} className="mt-1 text-sm text-muted-foreground">
@@ -190,7 +185,7 @@ export function Tour({
         </div>
       )}
       <div className="mt-4 flex items-center gap-2">
-        <div className="flex flex-1 items-center gap-1" aria-label={stepText(current + 1, steps.length)} role="img">
+        <div className="flex flex-1 items-center gap-1" aria-label={stepLabel(current + 1, steps.length)} role="img">
           {steps.map((_, index) => (
             <span
               key={index}

@@ -1,6 +1,8 @@
-import { type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from 'react'
+import { type ReactNode, type RefObject, useCallback, useRef, useState } from 'react'
 import { useMediaQuery } from '../../../hooks/use-media-query'
 import { type IsoDate } from '../../../lib/dates'
+import { useClickAway } from '../../../hooks/use-click-away'
+import { useHotkey } from '../../../hooks/use-hotkey'
 import { cn } from '../../../lib/utils'
 import { BottomSheet } from '../bottom-sheet'
 import { CalendarPicker, type CalendarPickerProps } from './calendar'
@@ -27,21 +29,9 @@ export type PickerPopupProps = {
 export function PickerPopup({ onClose, containerRef, label = 'Choose', popoverClassName, children }: PickerPopupProps) {
   const isXl = useMediaQuery(DATE_POPOVER_QUERY)
 
-  useEffect(() => {
-    if (!isXl) return
-    const onPointer = (event: PointerEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) onClose()
-    }
-    const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    document.addEventListener('pointerdown', onPointer)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('pointerdown', onPointer)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [isXl, containerRef, onClose])
+  useClickAway(containerRef, onClose, { enabled: isXl })
+
+  useHotkey('escape', onClose, { enabled: isXl, enableInFields: true, preventDefault: false })
 
   if (isXl)
     return (

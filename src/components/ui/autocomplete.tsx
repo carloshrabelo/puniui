@@ -20,7 +20,7 @@ type AutocompleteBaseProps = FieldOwnProps & {
   /** Shown when no option matches. */
   noOptionsText?: string
   /** Accessible name of the clear button. */
-  clearText?: string
+  clearLabel?: string
   filter?: (options: readonly string[], text: string) => string[]
   size?: 'small' | 'medium'
   startAdornment?: ReactNode
@@ -68,7 +68,7 @@ function SingleAutocomplete({
   freeSolo = false,
   placeholder,
   noOptionsText = 'No options',
-  clearText = 'Clear',
+  clearLabel = 'Clear',
   filter = filterOptions,
   size = 'medium',
   startAdornment,
@@ -167,7 +167,7 @@ function SingleAutocomplete({
             />
             {text && !disabled && (
               <IconButton
-                label={clearText}
+                label={clearLabel}
                 size="small"
                 edge="end"
                 icon={<XIcon className="size-4" />}
@@ -221,7 +221,7 @@ function MultipleAutocomplete({
   freeSolo = false,
   placeholder,
   noOptionsText = 'No options',
-  clearText = 'Clear',
+  clearLabel = 'Clear',
   filter = filterOptions,
   size = 'medium',
   startAdornment,
@@ -344,7 +344,7 @@ function MultipleAutocomplete({
             />
             {value.length > 0 && !disabled && (
               <IconButton
-                label={clearText}
+                label={clearLabel}
                 size="small"
                 edge="end"
                 icon={<XIcon className="size-4" />}

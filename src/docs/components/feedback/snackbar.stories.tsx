@@ -94,7 +94,7 @@ export const WithAlert: Story = {
           Publish
         </Button>
         <Snackbar open={open} onClose={() => setOpen(false)}>
-          <Alert severity="success" variant="filled" onClose={() => setOpen(false)} role="presentation" className="shadow-md">
+          <Alert color="success" variant="filled" onClose={() => setOpen(false)} role="presentation" className="shadow-md">
             The event was published.
           </Alert>
         </Snackbar>

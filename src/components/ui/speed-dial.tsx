@@ -1,4 +1,7 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useId, useRef, useState } from 'react'
+import { type KeyboardEvent, type ReactNode, useId, useRef } from 'react'
+import { useClickAway } from '../../hooks/use-click-away'
+import { useHotkey } from '../../hooks/use-hotkey'
+import { useControllableState } from '../../hooks/use-controllable-state'
 import { cn } from '../../lib/utils'
 import { Fab, type FabProps } from './fab'
 import { XIcon } from './icons'
@@ -51,34 +54,23 @@ export function SpeedDial({
   onOpenChange,
   className,
 }: SpeedDialProps) {
-  const [own, setOwn] = useState(defaultOpen)
-  const open = controlled ?? own
+  const [open, setOpen] = useControllableState({ value: controlled, defaultValue: defaultOpen, onChange: onOpenChange })
   const rootRef = useRef<HTMLDivElement>(null)
   const fabRef = useRef<HTMLButtonElement>(null)
   const menuId = useId()
 
-  const set = (next: boolean) => {
-    setOwn(next)
-    onOpenChange?.(next)
-  }
+  const set = (next: boolean) => setOpen(next)
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== 'Escape') return
+  useClickAway(rootRef, () => set(false), { enabled: open })
+
+  useHotkey(
+    'escape',
+    () => {
       set(false)
       fabRef.current?.focus()
-    }
-    const onPointer = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) set(false)
-    }
-    document.addEventListener('keydown', onKey)
-    document.addEventListener('pointerdown', onPointer)
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.removeEventListener('pointerdown', onPointer)
-    }
-  })
+    },
+    { enabled: open, enableInFields: true, preventDefault: false },
+  )
 
   const run = (action: SpeedDialAction) => {
     set(false)

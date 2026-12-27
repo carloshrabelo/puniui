@@ -13,7 +13,7 @@ export function PageHeader({ title, status, description }: PageHeaderProps) {
   return (
     <header className="mb-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="m-0 font-display text-4xl font-bold">{title}</h1>
+        <h1 className="m-0 font-display text-4xl font-bold [overflow-wrap:anywhere]">{title}</h1>
         <StatusTag status={status} />
       </div>
       {description && <p className="mt-2 text-lg text-muted-foreground">{description}</p>}

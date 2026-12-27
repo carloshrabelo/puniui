@@ -29,15 +29,15 @@ import { Modal } from './modal'
 export type PreviewImage = { src: string; alt: string }
 
 export type ImagePreviewTexts = {
-  closeText?: string
-  zoomInText?: string
-  zoomOutText?: string
-  rotateLeftText?: string
-  rotateRightText?: string
-  previousText?: string
-  nextText?: string
+  closeLabel?: string
+  zoomInLabel?: string
+  zoomOutLabel?: string
+  rotateLeftLabel?: string
+  rotateRightLabel?: string
+  previousLabel?: string
+  nextLabel?: string
   /** Name of the preview dialog. */
-  previewText?: string
+  previewLabel?: string
 }
 
 const MIN_ZOOM = 0.5
@@ -58,14 +58,14 @@ function ImagePreview({
   onIndexChange,
   open,
   onClose,
-  closeText = 'Close',
-  zoomInText = 'Zoom in',
-  zoomOutText = 'Zoom out',
-  rotateLeftText = 'Rotate left',
-  rotateRightText = 'Rotate right',
-  previousText = 'Previous image',
-  nextText = 'Next image',
-  previewText = 'Image preview',
+  closeLabel = 'Close',
+  zoomInLabel = 'Zoom in',
+  zoomOutLabel = 'Zoom out',
+  rotateLeftLabel = 'Rotate left',
+  rotateRightLabel = 'Rotate right',
+  previousLabel = 'Previous image',
+  nextLabel = 'Next image',
+  previewLabel = 'Image preview',
 }: ImagePreviewProps) {
   const [zoom, setZoom] = useState(1)
   const [rotation, setRotation] = useState(0)
@@ -86,7 +86,7 @@ function ImagePreview({
     <Modal
       open={open}
       onClose={onClose}
-      label={image ? `${previewText}: ${image.alt}` : previewText}
+      label={image ? `${previewLabel}: ${image.alt}` : previewLabel}
       className="size-full max-h-none p-0 backdrop:bg-black/85"
     >
       {image && (
@@ -115,18 +115,18 @@ function ImagePreview({
             <span className="rounded-full bg-black/50 px-3 py-1 text-sm font-bold tabular-nums">
               {many ? `${index + 1} / ${images.length}` : ''}
             </span>
-            <IconButton label={closeText} icon={<XIcon className="size-5" />} onClick={onClose} className={tool} autoFocus />
+            <IconButton label={closeLabel} icon={<XIcon className="size-5" />} onClick={onClose} className={tool} autoFocus />
           </div>
           {many && (
             <>
               <IconButton
-                label={previousText}
+                label={previousLabel}
                 icon={<CaretLeftIcon className="size-6" />}
                 onClick={() => go(-1)}
                 className={cn('absolute top-1/2 left-3 -translate-y-1/2', tool)}
               />
               <IconButton
-                label={nextText}
+                label={nextLabel}
                 icon={<CaretRightIcon className="size-6" />}
                 onClick={() => go(1)}
                 className={cn('absolute top-1/2 right-3 -translate-y-1/2', tool)}
@@ -135,27 +135,27 @@ function ImagePreview({
           )}
           <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1 rounded-2xl bg-black/50 p-1">
             <IconButton
-              label={zoomOutText}
+              label={zoomOutLabel}
               icon={<MagnifyingGlassMinusIcon className="size-5" />}
               disabled={zoom <= MIN_ZOOM}
               onClick={() => zoomBy(0.8)}
               className={tool}
             />
             <IconButton
-              label={zoomInText}
+              label={zoomInLabel}
               icon={<MagnifyingGlassPlusIcon className="size-5" />}
               disabled={zoom >= MAX_ZOOM}
               onClick={() => zoomBy(1.25)}
               className={tool}
             />
             <IconButton
-              label={rotateLeftText}
+              label={rotateLeftLabel}
               icon={<ArrowCounterClockwiseIcon className="size-5" />}
               onClick={() => setRotation((r) => r - 90)}
               className={tool}
             />
             <IconButton
-              label={rotateRightText}
+              label={rotateRightLabel}
               icon={<ArrowClockwiseIcon className="size-5" />}
               onClick={() => setRotation((r) => r + 90)}
               className={tool}
@@ -242,19 +242,19 @@ export function Image({
   previewHint = 'Preview',
   className,
   imgClassName,
-  closeText,
-  zoomInText,
-  zoomOutText,
-  rotateLeftText,
-  rotateRightText,
-  previousText,
-  nextText,
-  previewText,
+  closeLabel,
+  zoomInLabel,
+  zoomOutLabel,
+  rotateLeftLabel,
+  rotateRightLabel,
+  previousLabel,
+  nextLabel,
+  previewLabel,
   onLoad,
   onError,
   ...imgProps
 }: ImageProps) {
-  const texts = { closeText, zoomInText, zoomOutText, rotateLeftText, rotateRightText, previousText, nextText, previewText }
+  const texts = { closeLabel, zoomInLabel, zoomOutLabel, rotateLeftLabel, rotateRightLabel, previousLabel, nextLabel, previewLabel }
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading')
   const [usedFallback, setUsedFallback] = useState(false)
   const [open, setOpen] = useState(false)

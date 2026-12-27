@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Alert } from '../../../components/ui/alert'
 import { Button } from '../../../components/ui/button'
 
-const severities = ['success', 'info', 'warning', 'error'] as const
+const colors = ['success', 'info', 'warning', 'error'] as const
 const messages = {
   success: 'The event was published.',
   info: 'Times are shown in Lisbon time.',
@@ -15,9 +15,9 @@ const meta = {
   title: 'Components/Feedback/Alert',
   component: Alert,
   tags: ['beta'],
-  args: { severity: 'success', variant: 'standard', children: 'The event was published.' },
+  args: { color: 'success', variant: 'standard', children: 'The event was published.' },
   argTypes: {
-    severity: { control: 'inline-radio', options: severities },
+    color: { control: 'inline-radio', options: colors },
     variant: { control: 'inline-radio', options: ['standard', 'filled', 'outlined'] },
     icon: { control: false },
     action: { control: false },
@@ -31,12 +31,12 @@ type Story = StoryObj<typeof meta>
 
 export const Basic: Story = {}
 
-export const Severities: Story = {
+export const Colors: Story = {
   render: () => (
     <div className="flex max-w-lg flex-col gap-3">
-      {severities.map((severity) => (
-        <Alert key={severity} severity={severity}>
-          {messages[severity]}
+      {colors.map((color) => (
+        <Alert key={color} color={color}>
+          {messages[color]}
         </Alert>
       ))}
     </div>
@@ -48,9 +48,9 @@ export const Variants: Story = {
     <div className="flex max-w-lg flex-col gap-6">
       {(['filled', 'outlined'] as const).map((variant) => (
         <div key={variant} className="flex flex-col gap-3">
-          {severities.map((severity) => (
-            <Alert key={severity} severity={severity} variant={variant}>
-              {messages[severity]}
+          {colors.map((color) => (
+            <Alert key={color} color={color} variant={variant}>
+              {messages[color]}
             </Alert>
           ))}
         </div>
@@ -61,7 +61,7 @@ export const Variants: Story = {
 
 export const Title: Story = {
   render: () => (
-    <Alert severity="warning" title="Date not confirmed" className="max-w-lg">
+    <Alert color="warning" title="Date not confirmed" className="max-w-lg">
       The venue has not confirmed Saturday yet. We will let you know as soon as it does.
     </Alert>
   ),
@@ -73,7 +73,7 @@ export const Actions: Story = {
     return (
       <div className="flex max-w-lg flex-col gap-3">
         {shown ? (
-          <Alert severity="info" onClose={() => setShown(false)}>
+          <Alert color="info" onClose={() => setShown(false)}>
             New: follow a venue to see its events first.
           </Alert>
         ) : (
@@ -82,7 +82,7 @@ export const Actions: Story = {
           </Button>
         )}
         <Alert
-          severity="error"
+          color="error"
           action={
             <Button variant="ghost" size="small" color="error">
               Retry
@@ -99,10 +99,10 @@ export const Actions: Story = {
 export const Icons: Story = {
   render: () => (
     <div className="flex max-w-lg flex-col gap-3">
-      <Alert severity="success" icon={<span className="text-xl">💃</span>}>
+      <Alert color="success" icon={<span className="text-xl">💃</span>}>
         You are going to Salsa night!
       </Alert>
-      <Alert severity="info" icon={false}>
+      <Alert color="info" icon={false}>
         No icon here.
       </Alert>
     </div>

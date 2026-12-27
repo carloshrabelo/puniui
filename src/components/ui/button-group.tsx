@@ -15,8 +15,11 @@ export type ButtonGroupProps = ButtonGroupDefaults & {
 
 // The buttons touch: inner corners square, and each 2px border overlaps the previous one. The `:not()` selectors
 // outweigh the buttons' own corner classes. Vertically, only the last button keeps the 3D base.
+// On a narrow screen a horizontal group scrolls sideways inside itself (snapping to a button) instead of widening the
+// page; the padding, taken back by the negative margin, leaves room for the 3D base and the focus ring.
 const joined = {
-  horizontal: 'flex-row [&>*:not(:first-child)]:-ml-0.5 [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none',
+  horizontal:
+    'max-w-[calc(100%+0.5rem)] -m-1 snap-x snap-proximity overflow-x-auto p-1 [scrollbar-width:thin] [&>*]:shrink-0 [&>*]:snap-start flex-row [&>*:not(:first-child)]:-ml-0.5 [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none',
   vertical:
     'flex-col [&>*:not(:first-child)]:-mt-0.5 [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none [&>*:not(:last-child)]:shadow-none [&>*:not(:last-child)]:active:translate-y-0',
 }
@@ -45,7 +48,8 @@ export function ButtonGroup({
         className={cn(
           'inline-flex [&>*:focus-visible]:z-10 [&>*:hover]:z-10',
           joined[orientation],
-          fullWidth && 'flex w-full [&>*]:flex-1',
+          fullWidth && 'flex [&>*]:flex-1',
+          fullWidth && (orientation === 'horizontal' ? 'w-[calc(100%+0.5rem)]' : 'w-full'),
           className,
         )}
       >

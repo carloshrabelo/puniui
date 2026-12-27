@@ -54,7 +54,8 @@ export function Checkbox({ label, indeterminate = false, onChange, color, size, 
       <MinusIcon className="pointer-events-none absolute size-(--icon) text-[color:var(--btn-fg)] opacity-0 peer-indeterminate:opacity-100" />
     </span>
   )
-  if (label === undefined) return control
+  // Without a label, an invisible 40px hit area around the small box (the label element passes the tap to the input).
+  if (label === undefined) return <label className="touch-target inline-flex align-middle">{control}</label>
   return (
     <label className={cn(controlLabel, className)}>
       {control}

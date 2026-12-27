@@ -120,7 +120,7 @@ function series(seed: number, length: number, drift: number) {
 }
 
 const changeChip = (change: number, good: boolean) => (
-  <Chip size="small" colors={good ? 'bg-success/15 text-success-ink' : 'bg-destructive/15 text-destructive-ink'}>
+  <Chip size="small" colorClassName={good ? 'bg-success/15 text-success-ink' : 'bg-destructive/15 text-destructive-ink'}>
     {change > 0 ? '+' : '−'}
     {Math.abs(change)}%
   </Chip>
@@ -151,10 +151,10 @@ const bookings: readonly { event: string; dancer: string; venue: string; amount:
   { event: 'West Coast Swing', dancer: 'Rui Matos', venue: 'Miradouro', amount: 18, status: 'pending', rating: 4 },
 ]
 
-const statusChip: Record<Status, { label: string; colors: string }> = {
-  paid: { label: 'Paid', colors: 'bg-success/15 text-success-ink' },
-  pending: { label: 'Pending', colors: 'bg-warning/25 text-warning-ink' },
-  cancelled: { label: 'Cancelled', colors: 'bg-destructive/15 text-destructive-ink' },
+const statusChip: Record<Status, { label: string; colorClassName: string }> = {
+  paid: { label: 'Paid', colorClassName: 'bg-success/15 text-success-ink' },
+  pending: { label: 'Pending', colorClassName: 'bg-warning/25 text-warning-ink' },
+  cancelled: { label: 'Cancelled', colorClassName: 'bg-destructive/15 text-destructive-ink' },
 }
 
 const euros = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })
@@ -229,7 +229,7 @@ function Dashboard() {
                     <Highlight text={b.venue} query={query} />
                   </TableCell>
                   <TableCell>
-                    <Chip size="small" colors={statusChip[b.status].colors}>
+                    <Chip size="small" colorClassName={statusChip[b.status].colorClassName}>
                       <Highlight text={statusChip[b.status].label} query={query} />
                     </Chip>
                   </TableCell>

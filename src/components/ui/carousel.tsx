@@ -1,4 +1,5 @@
 import { Children, type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
+import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 import { IconButton } from './button'
 import { CaretLeftIcon, CaretRightIcon, PauseIcon, PlayIcon } from './icons'
@@ -20,10 +21,10 @@ export type CarouselProps = {
   defaultIndex?: number
   onChange?: (index: number) => void
   /** Texts of the controls, for translation. */
-  previousText?: string
-  nextText?: string
-  pauseText?: string
-  playText?: string
+  previousLabel?: string
+  nextLabel?: string
+  pauseLabel?: string
+  playLabel?: string
   /** Name of a dot: "Go to slide 2 of 5". */
   getDotLabel?: (index: number, count: number) => string
   /** Name of a slide: "2 of 5". */
@@ -32,8 +33,6 @@ export type CarouselProps = {
   /** Classes of each slide, e.g. a height. */
   slideClassName?: string
 }
-
-const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
  * Slides shown one at a time, that the user can swipe (CSS scroll snap), move with the arrows or jump to with the dots.
@@ -49,15 +48,16 @@ export function Carousel({
   dots = true,
   defaultIndex = 0,
   onChange,
-  previousText = 'Previous slide',
-  nextText = 'Next slide',
-  pauseText = 'Stop the slides',
-  playText = 'Play the slides',
+  previousLabel = 'Previous slide',
+  nextLabel = 'Next slide',
+  pauseLabel = 'Stop the slides',
+  playLabel = 'Play the slides',
   getDotLabel = (index, count) => `Go to slide ${index + 1} of ${count}`,
   getSlideLabel = (index, count) => `${index + 1} of ${count}`,
   className,
   slideClassName,
 }: CarouselProps) {
+  const reducedMotion = usePrefersReducedMotion()
   const slides = Children.toArray(children)
   const count = slides.length
   const trackRef = useRef<HTMLDivElement>(null)
@@ -69,8 +69,8 @@ export function Carousel({
   onChangeRef.current = onChange
 
   useEffect(() => {
-    if (reducedMotion()) setPlaying(false)
-  }, [])
+    if (reducedMotion) setPlaying(false)
+  }, [reducedMotion])
 
   // Shows the default slide without animating to it (on mount only).
   useEffect(() => {
@@ -83,9 +83,9 @@ export function Carousel({
       const track = trackRef.current
       if (!track || count === 0) return
       const next = loop ? (target + count) % count : Math.min(Math.max(target, 0), count - 1)
-      track.scrollTo({ left: next * track.clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' })
+      track.scrollTo({ left: next * track.clientWidth, behavior: reducedMotion ? 'auto' : 'smooth' })
     },
-    [count, loop],
+    [count, loop, reducedMotion],
   )
 
   // The current slide follows the scroll position, so swipes and the buttons agree.
@@ -136,7 +136,7 @@ export function Carousel({
       {interval > 0 && (
         <IconButton
           size="small"
-          label={playing ? pauseText : playText}
+          label={playing ? pauseLabel : playLabel}
           icon={playing ? <PauseIcon className="size-4" /> : <PlayIcon className="size-4" />}
           onClick={() => setPlaying(!playing)}
           className={cn('absolute top-2 right-2 z-10', control)}
@@ -167,14 +167,14 @@ export function Carousel({
       {arrows && count > 1 && (
         <>
           <IconButton
-            label={previousText}
+            label={previousLabel}
             icon={<CaretLeftIcon className="size-5" />}
             disabled={atStart}
             onClick={() => goTo(index - 1)}
             className={cn('absolute top-1/2 left-2 -translate-y-1/2', dots && '-mt-4', control)}
           />
           <IconButton
-            label={nextText}
+            label={nextLabel}
             icon={<CaretRightIcon className="size-5" />}
             disabled={atEnd}
             onClick={() => goTo(index + 1)}

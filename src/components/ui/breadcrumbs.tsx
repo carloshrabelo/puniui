@@ -22,7 +22,7 @@ export type BreadcrumbsProps = {
   itemsBeforeCollapse?: number
   itemsAfterCollapse?: number
   /** Accessible name of the "…" button. */
-  expandText?: string
+  expandLabel?: string
   renderLink?: RenderNavLink
   className?: string
 }
@@ -50,7 +50,7 @@ export function Breadcrumbs({
   maxItems = 8,
   itemsBeforeCollapse = 1,
   itemsAfterCollapse = 1,
-  expandText = 'Show the whole path',
+  expandLabel = 'Show the whole path',
   renderLink = defaultRenderLink,
   className,
 }: BreadcrumbsProps) {
@@ -70,7 +70,7 @@ export function Breadcrumbs({
               {item === 'more' ? (
                 <button
                   type="button"
-                  aria-label={expandText}
+                  aria-label={expandLabel}
                   onClick={() => setExpanded(true)}
                   className="inline-flex h-6 cursor-pointer items-center rounded-lg bg-muted px-2 font-bold text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >

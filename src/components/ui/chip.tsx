@@ -20,7 +20,7 @@ type ChipContentProps = {
   icon?: ReactNode
   children: ReactNode
   /** Background and text classes, e.g. `bg-red-700 text-white`. Without them the chip is neutral. */
-  colors?: string
+  colorClassName?: string
 }
 
 function ChipContent({ icon, children }: Pick<ChipContentProps, 'icon' | 'children'>) {
@@ -52,7 +52,16 @@ export type ChipProps = ChipContentProps & {
 }
 
 /** Read-only chip, 28px tall (24px small). With `onClose`, a closable chip with an ✕. */
-export function Chip({ icon, children, colors, onClose, closeLabel, closeFocusable = true, size = 'medium', className }: ChipProps) {
+export function Chip({
+  icon,
+  children,
+  colorClassName,
+  onClose,
+  closeLabel,
+  closeFocusable = true,
+  size = 'medium',
+  className,
+}: ChipProps) {
   const name = closeLabel ?? `Remove ${typeof children === 'string' || typeof children === 'number' ? children : ''}`.trim()
   return (
     <span
@@ -60,8 +69,8 @@ export function Chip({ icon, children, colors, onClose, closeLabel, closeFocusab
         base,
         'rounded-xl font-bold',
         size === 'small' ? 'h-6 px-2' : 'h-7',
-        colors ? depth : depthNeutral,
-        colors ?? neutralColors,
+        colorClassName ? depth : depthNeutral,
+        colorClassName ?? neutralColors,
         onClose && (size === 'small' ? 'pr-0.5' : 'pr-1'),
         className,
       )}
@@ -96,11 +105,11 @@ export type ToggleChipProps = ChipContentProps &
   }
 
 /** Selectable filter chip, 32px tall. Unselected, it is neutral with a border. */
-export function ToggleChip({ icon, children, colors, pressed, variant = 'default', className, ...props }: ToggleChipProps) {
+export function ToggleChip({ icon, children, colorClassName, pressed, variant = 'default', className, ...props }: ToggleChipProps) {
   const shape = variant === 'group' ? 'rounded-lg font-extrabold tracking-wide' : 'rounded-xl font-bold'
   // Selected, the border turns transparent instead of disappearing, so both states have the same size.
   const state = pressed
-    ? cn('border border-transparent', colors ?? neutralColors, colors ? depth : depthNeutral)
+    ? cn('border border-transparent', colorClassName ?? neutralColors, colorClassName ? depth : depthNeutral)
     : cn('border border-border bg-card text-muted-foreground hover:text-foreground', depthNeutral)
   return (
     <button

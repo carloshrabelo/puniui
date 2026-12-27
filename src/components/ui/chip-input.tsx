@@ -16,7 +16,7 @@ export type ChipInputProps = FieldOwnProps & {
   /** At most this many chips; the input hides when it is reached. */
   max?: number
   /** Background and text classes of the chips. */
-  colors?: string
+  colorClassName?: string
   size?: 'small' | 'medium'
   disabled?: boolean
   name?: string
@@ -43,7 +43,7 @@ export function ChipInput({
   validate,
   allowDuplicates = false,
   max,
-  colors,
+  colorClassName,
   size = 'medium',
   disabled,
   name,
@@ -119,7 +119,11 @@ export function ChipInput({
           <ul className="contents m-0 list-none p-0">
             {value.map((chip, index) => (
               <li key={`${chip}-${index}`} className="contents">
-                <Chip size="small" colors={colors} onClose={disabled ? undefined : () => onChange(value.filter((_, at) => at !== index))}>
+                <Chip
+                  size="small"
+                  colorClassName={colorClassName}
+                  onClose={disabled ? undefined : () => onChange(value.filter((_, at) => at !== index))}
+                >
                   {chip}
                 </Chip>
               </li>

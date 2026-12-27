@@ -8,7 +8,7 @@ const meta = {
   component: Chip,
   subcomponents: { ToggleChip, ChipInput },
   tags: ['beta'],
-  args: { children: 'Salsa', colors: 'bg-red-700 text-white' },
+  args: { children: 'Salsa', colorClassName: 'bg-red-700 text-white' },
 } satisfies Meta<typeof Chip>
 
 export default meta
@@ -20,11 +20,11 @@ export const Colors: Story = {
   render: () => (
     <div className="flex flex-wrap gap-2">
       <Chip>Neutral</Chip>
-      <Chip colors="bg-red-700 text-white">Salsa</Chip>
-      <Chip colors="bg-pink-700 text-white">Bachata</Chip>
-      <Chip colors="bg-yellow-300 text-green-900">Forró</Chip>
-      <Chip colors="bg-blue-700 text-white">Swing</Chip>
-      <Chip colors="bg-green-800 text-white" icon="🇵🇹">
+      <Chip colorClassName="bg-red-700 text-white">Salsa</Chip>
+      <Chip colorClassName="bg-pink-700 text-white">Bachata</Chip>
+      <Chip colorClassName="bg-yellow-300 text-green-900">Forró</Chip>
+      <Chip colorClassName="bg-blue-700 text-white">Swing</Chip>
+      <Chip colorClassName="bg-green-800 text-white" icon="🇵🇹">
         Traditional
       </Chip>
     </div>
@@ -32,10 +32,10 @@ export const Colors: Story = {
 }
 
 const options = [
-  { name: 'Salsa', colors: 'bg-red-700 text-white' },
-  { name: 'Bachata', colors: 'bg-pink-700 text-white' },
-  { name: 'Kizomba', colors: 'bg-neutral-900 text-yellow-300' },
-  { name: 'Zouk', colors: 'bg-fuchsia-900 text-white' },
+  { name: 'Salsa', colorClassName: 'bg-red-700 text-white' },
+  { name: 'Bachata', colorClassName: 'bg-pink-700 text-white' },
+  { name: 'Kizomba', colorClassName: 'bg-neutral-900 text-yellow-300' },
+  { name: 'Zouk', colorClassName: 'bg-fuchsia-900 text-white' },
 ]
 
 function Filters() {
@@ -48,13 +48,18 @@ function Filters() {
       <ToggleChip
         variant="group"
         pressed={allSelected}
-        colors="bg-primary text-primary-foreground"
+        colorClassName="bg-primary text-primary-foreground"
         onClick={() => setSelected(allSelected ? [] : options.map((o) => o.name))}
       >
         ALL
       </ToggleChip>
       {options.map((option) => (
-        <ToggleChip key={option.name} pressed={selected.includes(option.name)} colors={option.colors} onClick={() => toggle(option.name)}>
+        <ToggleChip
+          key={option.name}
+          pressed={selected.includes(option.name)}
+          colorClassName={option.colorClassName}
+          onClick={() => toggle(option.name)}
+        >
           {option.name}
         </ToggleChip>
       ))}
@@ -70,7 +75,11 @@ function ClosableChips() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap gap-2">
         {styles.map((style) => (
-          <Chip key={style} colors="bg-primary text-primary-foreground" onClose={() => setStyles(styles.filter((s) => s !== style))}>
+          <Chip
+            key={style}
+            colorClassName="bg-primary text-primary-foreground"
+            onClose={() => setStyles(styles.filter((s) => s !== style))}
+          >
             {style}
           </Chip>
         ))}

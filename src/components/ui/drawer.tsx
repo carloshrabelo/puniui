@@ -58,7 +58,7 @@ export type DrawerProps = {
   size?: DrawerSize
   /** Hides the ✕ in the header. */
   hideCloseButton?: boolean
-  closeText?: string
+  closeLabel?: string
   /** A click on the backdrop does not close it, e.g. a form with unsaved changes. */
   disableBackdropClick?: boolean
   className?: string
@@ -78,7 +78,7 @@ export function Drawer({
   placement = 'right',
   size = 'small',
   hideCloseButton = false,
-  closeText = 'Close',
+  closeLabel = 'Close',
   disableBackdropClick = false,
   className,
 }: DrawerProps) {
@@ -110,7 +110,7 @@ export function Drawer({
             {title}
           </h2>
           {!hideCloseButton && (
-            <IconButton label={closeText} icon={<CloseIcon />} size="small" edge="end" onClick={() => onClose('closeButton')} />
+            <IconButton label={closeLabel} icon={<CloseIcon />} size="small" edge="end" onClick={() => onClose('closeButton')} />
           )}
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm">{children}</div>

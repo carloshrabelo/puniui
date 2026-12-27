@@ -1,4 +1,5 @@
 import { type KeyboardEvent, type ReactNode, type RefObject, useEffect, useId, useRef, useState } from 'react'
+import { useClickAway } from '../../hooks/use-click-away'
 import { cn } from '../../lib/utils'
 import { Button, type ButtonProps, IconButton } from './button'
 import { MenuItem, MenuList } from './menu-list'
@@ -123,14 +124,7 @@ export function MenuPopup({
 
 /** Closes when a pointer goes down outside `ref`. */
 export function useOutsideClose(open: boolean, ref: RefObject<HTMLElement | null>, close: () => void) {
-  useEffect(() => {
-    if (!open) return
-    const onPointer = (event: PointerEvent) => {
-      if (!ref.current?.contains(event.target as Node)) close()
-    }
-    document.addEventListener('pointerdown', onPointer)
-    return () => document.removeEventListener('pointerdown', onPointer)
-  })
+  useClickAway(ref, close, { enabled: open })
 }
 
 export type MenuProps = {

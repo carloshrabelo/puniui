@@ -1,4 +1,5 @@
-import { type HTMLAttributes, useEffect, useRef } from 'react'
+import type { CSSProperties, HTMLAttributes } from 'react'
+import { useElementSize } from '../../hooks/use-element-size'
 import { cn } from '../../lib/utils'
 
 const colors = {
@@ -40,18 +41,9 @@ export function BorderBeam({
   children,
   ...props
 }: BorderBeamProps) {
-  const rootRef = useRef<HTMLDivElement>(null)
-
   // The spinning gradient is a square as wide as the element's diagonal, so it always covers the corners.
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
-    const observer = new ResizeObserver(() => {
-      root.style.setProperty('--beam-size', `${Math.ceil(Math.hypot(root.offsetWidth, root.offsetHeight))}px`)
-    })
-    observer.observe(root)
-    return () => observer.disconnect()
-  }, [])
+  const [rootRef, size] = useElementSize<HTMLDivElement>()
+  const beamSize = `${Math.ceil(Math.hypot(size.width, size.height))}px`
 
   const stop = Math.round(Math.min(1, Math.max(0.02, length)) * 100)
   return (
@@ -74,11 +66,14 @@ export function BorderBeam({
             'absolute top-1/2 left-1/2 size-(--beam-size) motion-reduce:[animation-play-state:paused]',
             paused && '[animation-play-state:paused]',
           )}
-          style={{
-            transform: 'translate(-50%, -50%)',
-            background: `conic-gradient(from 0deg, transparent 0% ${100 - stop}%, ${colors[color]} 100%)`,
-            animation: `puni-border-beam ${duration}s linear infinite`,
-          }}
+          style={
+            {
+              '--beam-size': beamSize,
+              transform: 'translate(-50%, -50%)',
+              background: `conic-gradient(from 0deg, transparent 0% ${100 - stop}%, ${colors[color]} 100%)`,
+              animation: `puni-border-beam ${duration}s linear infinite`,
+            } as CSSProperties
+          }
         />
       </div>
     </div>

@@ -20,7 +20,7 @@ export type TagProps = {
   /** `stacked`: the label under the value, in a smaller tag. */
   layout?: 'inline' | 'stacked'
   /** `primary`: filled with the primary colour, to single out one value (the main price). */
-  tone?: 'neutral' | 'primary'
+  color?: 'neutral' | 'primary'
   size?: 'small' | 'medium'
   /** Dashed frame: not a value, e.g. "See description" when there is no price. */
   dashed?: boolean
@@ -29,8 +29,8 @@ export type TagProps = {
 
 const sizes = { small: 'h-6 px-1.5 text-xs', medium: 'h-7 px-2 text-[13px]' }
 
-function Parts({ value, label, icon, uncertain, tone, stacked }: TagProps & { stacked?: boolean }) {
-  const muted = tone === 'primary' ? 'opacity-80' : 'text-muted-foreground'
+function Parts({ value, label, icon, uncertain, color, stacked }: TagProps & { stacked?: boolean }) {
+  const muted = color === 'primary' ? 'opacity-80' : 'text-muted-foreground'
   return (
     <>
       {value !== undefined && (
@@ -63,7 +63,7 @@ function Parts({ value, label, icon, uncertain, tone, stacked }: TagProps & { st
 }
 
 /** A read-only value with its label, e.g. a price: "€5 members". */
-export function Tag({ value, label, icon, uncertain, layout = 'inline', tone = 'neutral', size = 'medium', dashed, className }: TagProps) {
+export function Tag({ value, label, icon, uncertain, layout = 'inline', color = 'neutral', size = 'medium', dashed, className }: TagProps) {
   const stacked = layout === 'stacked'
   return (
     <span
@@ -71,12 +71,12 @@ export function Tag({ value, label, icon, uncertain, layout = 'inline', tone = '
       className={cn(
         'inline-flex shrink-0 rounded-xl border-2 whitespace-nowrap tabular-nums',
         stacked ? 'flex-col items-center rounded-lg px-2 py-0.5 text-xs leading-tight' : cn('items-center gap-1', sizes[size]),
-        tone === 'primary' ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-foreground',
+        color === 'primary' ? 'border-primary bg-primary text-primary-foreground' : 'border-border text-foreground',
         dashed && 'border-dashed',
         className,
       )}
     >
-      <Parts value={value} label={label} icon={icon} uncertain={uncertain} tone={tone} stacked={stacked} />
+      <Parts value={value} label={label} icon={icon} uncertain={uncertain} color={color} stacked={stacked} />
     </span>
   )
 }

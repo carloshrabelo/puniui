@@ -38,7 +38,7 @@ export const Overview: Story = {
         <Tag value="90 min" label="duration" icon={<ClockIcon />} />
       </TagGroup>
       <TagGroup>
-        <Tag value={eur(5)} label="members" tone="primary" />
+        <Tag value={eur(5)} label="members" color="primary" />
         <Tag value={eur(8)} label="at the door" />
       </TagGroup>
       <TagGroup>

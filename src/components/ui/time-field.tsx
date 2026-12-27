@@ -1,5 +1,6 @@
 import { type KeyboardEvent, type SVGProps, useEffect, useRef, useState } from 'react'
 import { formatTime, type IsoTime, parseTime, timeParts, toIsoTime } from '../../lib/dates'
+import { useClickAway } from '../../hooks/use-click-away'
 import { cn } from '../../lib/utils'
 import { Button, IconButton } from './button'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
@@ -101,14 +102,7 @@ export function TimeField({
   }
 
   // Esc and a press outside close the picker.
-  useEffect(() => {
-    if (!open) return
-    const onPointer = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setOpen(false)
-    }
-    document.addEventListener('pointerdown', onPointer)
-    return () => document.removeEventListener('pointerdown', onPointer)
-  }, [open])
+  useClickAway(rootRef, () => setOpen(false), { enabled: open })
 
   const [h, m, s] = value ? timeParts(value) : [-1, -1, -1]
   const columns: Column[] = [

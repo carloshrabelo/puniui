@@ -9,7 +9,7 @@ const items: DescriptionItem[] = [
   { label: 'Date', children: 'Saturday, 9 January' },
   { label: 'Time', children: '21:00 – 02:00' },
   { label: 'Price', children: 'Free' },
-  { label: 'Style', children: <Chip colors="bg-red-700 text-white">Salsa</Chip> },
+  { label: 'Style', children: <Chip colorClassName="bg-red-700 text-white">Salsa</Chip> },
   {
     label: 'About',
     span: 'all',

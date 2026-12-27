@@ -38,11 +38,11 @@ type SingleLine = Shared &
      */
     onSearch?: (value: string) => void
     /** Accessible name of the search button. */
-    searchText?: string
+    searchLabel?: string
     /** With `type="password"`, a button that shows and hides the password (default). */
     passwordToggle?: boolean
     /** Accessible name of the password button, which is pressed while the password shows. For translation. */
-    showPasswordText?: string
+    showPasswordLabel?: string
     /**
      * Formats the text as it is typed: `9` takes a digit, `A` a letter, `*` either, and the rest is written by the
      * mask, e.g. "(99) 99999-9999". A function picks the pattern from the raw text. `onChange` then sees the
@@ -246,9 +246,9 @@ function SingleLineInput({
 }) {
   const {
     onSearch,
-    searchText = 'Search',
+    searchLabel = 'Search',
     passwordToggle = true,
-    showPasswordText = 'Show password',
+    showPasswordLabel = 'Show password',
     type,
     onKeyDown,
     mask,
@@ -324,10 +324,10 @@ function SingleLineInput({
         // Not a toggle of the form: the button only changes how the field shows its text.
         <button
           type="button"
-          aria-label={showPasswordText}
+          aria-label={showPasswordLabel}
           aria-pressed={revealed}
           aria-controls={common.id as string}
-          title={showPasswordText}
+          title={showPasswordLabel}
           disabled={inputProps.disabled}
           onClick={onReveal}
           className={inlineButton}
@@ -338,8 +338,8 @@ function SingleLineInput({
       {onSearch && (
         <button
           type="button"
-          aria-label={searchText}
-          title={searchText}
+          aria-label={searchLabel}
+          title={searchLabel}
           disabled={inputProps.disabled}
           onClick={search}
           className={inlineButton}

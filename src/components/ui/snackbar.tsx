@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { useHotkey } from '../../hooks/use-hotkey'
 import { cn } from '../../lib/utils'
 import { Portal } from './portal'
 import { usePresence } from '../../hooks/use-presence'
@@ -57,14 +58,7 @@ export function Snackbar({
     return () => window.clearTimeout(timer)
   }, [open, paused, autoHideDuration])
 
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onCloseRef.current?.('escapeKeyDown')
-    }
-    document.addEventListener('keydown', onKey)
-    return () => document.removeEventListener('keydown', onKey)
-  }, [open])
+  useHotkey('escape', () => onCloseRef.current?.('escapeKeyDown'), { enabled: open, enableInFields: true, preventDefault: false })
 
   const top = anchorOrigin.vertical === 'top'
   return (

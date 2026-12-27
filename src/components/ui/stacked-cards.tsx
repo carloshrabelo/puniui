@@ -17,7 +17,7 @@ export type StackedCardsProps = {
   /** Shows the number of cards on the top card (default). */
   showCount?: boolean
   /** Accessible name of the count, for translation: "3 cards". */
-  countLabel?: (count: number) => string
+  countText?: (count: number) => string
   /** Accessible name of the list of cards, e.g. "Role changes". */
   label?: string
   /** Look of the top card and of the cards peeking behind it. */
@@ -36,7 +36,7 @@ export function StackedCards({
   defaultExpanded = false,
   onExpandedChange,
   showCount = true,
-  countLabel = (count) => `${count} ${count === 1 ? 'card' : 'cards'}`,
+  countText = (count) => `${count} ${count === 1 ? 'card' : 'cards'}`,
   label,
   variant = 'card',
   className,
@@ -85,7 +85,7 @@ export function StackedCards({
             {showCount && (
               <span className="inline-flex min-w-6 shrink-0 items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground tabular-nums">
                 <span aria-hidden="true">{count}</span>
-                <span className="sr-only">{countLabel(count)}</span>
+                <span className="sr-only">{countText(count)}</span>
               </span>
             )}
             <CaretDownIcon

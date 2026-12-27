@@ -6,7 +6,7 @@ const meta = {
   title: 'Components/Feedback/Notification',
   component: Toaster,
   tags: ['beta'],
-  args: { max: 5, label: 'Notifications', closeText: 'Close' },
+  args: { max: 5, label: 'Notifications', closeLabel: 'Close' },
   decorators: [
     (Story) => (
       <>
@@ -84,7 +84,7 @@ export const Notifications: Story = {
           notify({
             title: 'New event near you',
             description: 'Salsa night at the Miradouro, Friday at 21:00.',
-            severity: 'info',
+            color: 'info',
             action: (
               <Button size="small" onClick={() => notify.dismiss()}>
                 See the event
@@ -101,7 +101,7 @@ export const Notifications: Story = {
           notify({
             title: 'Ticket confirmed',
             description: 'We sent it to your email.',
-            severity: 'success',
+            color: 'success',
             duration: null,
           })
         }
