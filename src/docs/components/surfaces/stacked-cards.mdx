@@ -1,0 +1,51 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as StackedCardsStories from './stacked-cards.stories'
+
+<Meta of={StackedCardsStories} />
+
+<PageHeader
+  title="Stacked Cards"
+  status="beta"
+  description="A pile of related cards that takes the room of one: the top card sums them up and opens the pile into a list."
+/>
+
+<Canvas of={StackedCardsStories.Basic} />
+
+<Controls of={StackedCardsStories.Basic} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { Card } from './components/ui/card'\nimport { StackedCards } from './components/ui/stacked-cards'\n\n<StackedCards summary=\"Role changes\" label=\"Role changes\">\n  {changes.map((change) => (\n    <Card key={change.id} variant=\"outlined\">\n      {change.who}: {change.what}\n    </Card>\n  ))}\n</StackedCards>"}
+/>
+
+`summary` goes on the top card, which is the button that opens and closes the pile, with the number of cards next to it (`showCount={false}` hides it). Each child becomes an item of the list that shows when the pile opens: usually a [Card](?path=/docs/components-surfaces-card--docs) with `variant="outlined"`, which sits better under the top card. Use it for groups of similar items that people only sometimes need in full, such as the changes in an activity feed or the replies to a comment.
+
+## One, two and many cards
+
+The edges of up to two cards peek out under the top card, so the pile shows at a glance that there is more than one item.
+
+<Canvas of={StackedCardsStories.Sizes} />
+
+## Controlled
+
+`defaultExpanded` opens the pile at first. To open or close it from elsewhere, pass `expanded` and `onExpandedChange`.
+
+<Canvas of={StackedCardsStories.ControlledStack} />
+
+## Motion
+
+Opening slides the edges back under the top card and grows the list to its height while the cards move into place, in 300ms. With the system's reduced motion setting, the pile opens and closes at once.
+
+## Accessibility
+
+- The top card is a `button` with `aria-expanded`, pointing to the list with `aria-controls`; Enter and Space open and close it.
+- The cards are a list, named with `label`, so screen readers say how many there are. While the pile is closed, the list is `inert`: its content is neither read nor reachable with Tab.
+- The count is read with `countLabel` ("3 cards"), which also translates it. The edges that peek out are only drawn.
+- Keep the summary free of links and buttons: the whole top card is already a button.
+
+## API
+
+<ArgTypes of={StackedCardsStories} />
