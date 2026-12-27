@@ -1,0 +1,61 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as PhoneFieldStories from './phone-field.stories'
+
+<Meta of={PhoneFieldStories} />
+
+<PageHeader
+  title="Phone Field"
+  status="beta"
+  description="A phone number with its country: a searchable country picker and the number, formatted as it is written there."
+/>
+
+<Canvas of={PhoneFieldStories.Basic} />
+
+<Controls of={PhoneFieldStories.Basic} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { PhoneField } from './components/ui/phone-field'\n\nconst [phone, setPhone] = useState('')\n\n<PhoneField label=\"Phone\" defaultCountry=\"PT\" value={phone} onChange={setPhone} />"}
+/>
+
+The flag and calling code at the start open the country list, with a search by name or code. The number is typed as people write it in that country ("912 345 678", "(11) 91234-5678", "06 12 34 56 78"), with the [Text Field mask](?path=/docs/components-inputs-text-field--docs), and the placeholder shows an example. Changing the country keeps the digits and formats them again.
+
+## The value
+
+The value is the international number in E.164 format, ready to store or send: `+351912345678`, or `""` while the field is empty. The leading "0" that some countries add at home (France, Germany, the United Kingdom) is dropped from it. `onChange(value, { country, national })` also gives the chosen country and the digits as typed. With `name`, the international number goes in a hidden input for forms.
+
+<Canvas of={PhoneFieldStories.Controlled} />
+
+Pasting an international number ("+55 11 91234-5678", or "0055…") picks its country. A value set from outside does too: the longest calling code that matches wins, and the current country wins between countries that share one.
+
+## Countries
+
+PuniUI formats Brazil, France, Germany, Italy, Portugal, Spain, the United Kingdom and the United States, plus "Other", a free international number typed with its "+". To change the list or its order, pass `countries`: each entry has its code, calling code, mask, example and optional trunk digit. The names come from the browser in the language of `locale`. This is formatting, not validation: check the number on the server, or with a library such as libphonenumber if you need to know it exists.
+
+<Source
+  language="tsx"
+  code={"import { PHONE_COUNTRIES, PhoneField } from './components/ui/phone-field'\n\nconst countries = [\n  { code: 'NL', dial: '31', mask: '99 99999999', example: '06 12345678', trunk: '0' },\n  ...PHONE_COUNTRIES,\n]\n\n<PhoneField label=\"Phone\" countries={countries} defaultCountry=\"NL\" />"}
+/>
+
+## States
+
+<Canvas of={PhoneFieldStories.States} />
+
+## Translation
+
+`locale` sets the language of the country names, and `countryLabel`, `searchLabel`, `noOptionsText` and `otherCountryText` translate the rest.
+
+<Canvas of={PhoneFieldStories.Portuguese} />
+
+## Accessibility
+
+- The number input is a `tel` field with `autocomplete="tel"`, so browsers and password managers can fill it, and phones show their number keypad.
+- The country button says the chosen country ("Country: Portugal +351"); Enter, Space or ↓ open the list. The search is a combobox: ↑ and ↓ move through the countries, Enter picks one and moves the focus to the number, and Esc closes the list and goes back to the button.
+- Flags are decorative; the country names and codes are the text.
+
+## API
+
+<ArgTypes of={PhoneFieldStories} />
