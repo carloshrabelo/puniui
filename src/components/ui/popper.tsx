@@ -116,6 +116,8 @@ export type PopperProps = {
   children: ReactNode | ((side: Side) => ReactNode)
   id?: string
   role?: string
+  /** Accessible name of the floating element, e.g. when `role` is `dialog`. */
+  'aria-label'?: string
   className?: string
   ref?: Ref<HTMLDivElement>
 }
@@ -134,6 +136,7 @@ export function Popper({
   children,
   id,
   role,
+  'aria-label': ariaLabel,
   className,
   ref,
 }: PopperProps) {
@@ -150,6 +153,7 @@ export function Popper({
         }}
         id={id}
         role={role}
+        aria-label={ariaLabel}
         style={style}
         data-side={side}
         className={cn(

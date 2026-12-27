@@ -59,9 +59,8 @@ export function Popover({ open, onClose, anchorEl, placement = 'bottom-start', o
   }, [open, anchorEl])
 
   return (
-    <Popper open={open} anchorEl={anchorEl} placement={placement} offset={offset} ref={panelRef} id={id} role="dialog">
+    <Popper open={open} anchorEl={anchorEl} placement={placement} offset={offset} ref={panelRef} id={id} role="dialog" aria-label={label}>
       <div
-        aria-label={label}
         tabIndex={-1}
         className={cn(
           'max-w-[calc(100vw-1rem)] rounded-2xl border-2 border-b-4 border-border bg-popover p-4 text-popover-foreground shadow-md outline-none',
