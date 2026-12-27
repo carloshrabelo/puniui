@@ -25,7 +25,7 @@ export const Scale: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
       {variants.map((variant) => (
-        <div key={variant} className="grid grid-cols-[6rem_1fr] items-baseline gap-4">
+        <div key={variant} className="grid grid-cols-1 items-baseline gap-1 sm:grid-cols-[6rem_1fr] sm:gap-4">
           <code className="text-xs text-muted-foreground">{variant}</code>
           <Typography variant={variant}>Salsa night at the Miradouro</Typography>
         </div>

@@ -29,7 +29,7 @@ export const Panel: Story = {
     const [value, setValue] = useState('#0b7f9e')
     return (
       <div className="flex flex-wrap items-start gap-6">
-        <div className="rounded-2xl border-2 border-b-4 border-border bg-card p-3">
+        <div className="max-w-full rounded-2xl border-2 border-b-4 border-border bg-card p-3">
           <ColorPanel value={value} onChange={setValue} presets={brand} />
         </div>
         <div className="flex flex-col gap-2">

@@ -37,7 +37,7 @@ function Themed() {
   return (
     <div className="flex flex-wrap items-center gap-6">
       <Button>Purple</Button>
-      <div style={teal} className="flex items-center gap-3">
+      <div style={teal} className="flex flex-wrap items-center gap-3">
         <Button>Teal</Button>
         <a href="#teal" className="font-bold text-primary-ink">
           A teal link

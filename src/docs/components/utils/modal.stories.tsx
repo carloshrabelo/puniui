@@ -15,7 +15,7 @@ const meta = {
       <>
         <Button onClick={() => setOpen(true)}>Show my ticket</Button>
         <Modal {...args} open={open} onClose={() => setOpen(false)}>
-          <div className="flex w-72 flex-col items-center gap-3 rounded-3xl border-2 border-b-4 border-border bg-card p-6 text-center text-card-foreground">
+          <div className="flex w-72 max-w-full flex-col items-center gap-3 rounded-3xl border-2 border-b-4 border-border bg-card p-6 text-center text-card-foreground">
             <span className="text-5xl" aria-hidden="true">
               🎟️
             </span>

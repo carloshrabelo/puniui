@@ -9,7 +9,7 @@ function Swatch({ token, text }: { token: string; text?: string }) {
     if (ref.current) setValue(getComputedStyle(ref.current).getPropertyValue(`--${token}`).trim())
   }, [token])
   return (
-    <div ref={ref} className="flex items-center gap-3">
+    <div ref={ref} className="flex flex-wrap items-center gap-3">
       <div
         className="flex size-11 shrink-0 items-center justify-center rounded-xl border-2 border-border text-sm font-bold"
         style={{ background: `var(--${token})`, color: text ? `var(--${text})` : undefined }}

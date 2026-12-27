@@ -31,7 +31,7 @@ export const Flow: Story = {
       <div className="flex max-w-2xl flex-col gap-6">
         <Stepper steps={steps} activeStep={active} />
         <p className="m-0 text-sm">{done ? 'All steps done: the event is published.' : `Step ${active + 1}: ${steps[active].label}`}</p>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="secondary" size="small" disabled={active === 0} onClick={() => setActive(active - 1)}>
             Back
           </Button>

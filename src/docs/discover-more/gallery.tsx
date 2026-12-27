@@ -212,7 +212,7 @@ function Dashboard() {
               {rows.map((b) => (
                 <tr key={b.event}>
                   <TableCell>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       <Avatar name={b.event} variant="rounded" size="small" />
                       <div className="min-w-0">
                         <div className="font-bold whitespace-nowrap">
@@ -578,7 +578,7 @@ function Settings({
           <TextField label="Name" defaultValue="Ana Lima" fullWidth />
           <TextField label="Email" type="email" defaultValue="ana@lisbondance.example" fullWidth />
           <TextField label="Favourite styles" defaultValue="Salsa, kizomba" helperText="Shown on your profile." fullWidth />
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Button type="submit">Save</Button>
             <span role="status" className="text-sm font-bold text-success-ink">
               {saved && 'Saved'}
@@ -729,7 +729,7 @@ export function Gallery({ initialMode = 'light', className }: GalleryProps) {
         )}
       >
         <div className="flex h-10 shrink-0 items-center gap-2 border-b-2 border-border bg-muted px-3">
-          <span aria-hidden="true" className="flex gap-1.5">
+          <span aria-hidden="true" className="flex flex-wrap gap-1.5">
             <span className="size-3 rounded-full bg-[#ff5f57]" />
             <span className="size-3 rounded-full bg-[#febc2e]" />
             <span className="size-3 rounded-full bg-[#28c840]" />

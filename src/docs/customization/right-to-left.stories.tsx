@@ -16,7 +16,7 @@ function RtlSample() {
       <Breadcrumbs items={[{ label: 'الرئيسية', href: '#' }, { label: 'لشبونة', href: '#' }, { label: 'الأماكن' }]} />
       <TextField label="الاسم" placeholder="اكتب اسمك" />
       <Alert severity="info">تظهر الأوقات بتوقيت لشبونة.</Alert>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Button>انضم</Button>
         <Button variant="secondary">شارك</Button>
       </div>

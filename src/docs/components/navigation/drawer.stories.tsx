@@ -53,7 +53,7 @@ export const SideNavigation: Story = {
   render: function Render() {
     const [current, setCurrent] = useState('#agenda')
     return (
-      <div className="w-72 rounded-2xl bg-muted p-4">
+      <div className="w-72 max-w-full rounded-2xl bg-muted p-4">
         <SideNav
           label="Main"
           items={navItems.filter((item) => item.href !== '#map').map((item) => ({ ...item, active: item.href === current }))}

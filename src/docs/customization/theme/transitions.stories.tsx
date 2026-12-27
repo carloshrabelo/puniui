@@ -47,7 +47,7 @@ function Components() {
           {shown ? 'Hide' : 'Show'}
         </Button>
       </div>
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
         <Fade in={shown}>
           <div className="rounded-2xl border-2 border-border bg-card p-4 text-sm">Fade</div>
         </Fade>

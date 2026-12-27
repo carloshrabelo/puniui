@@ -129,3 +129,20 @@ The same goes for overlays: a `BottomSheet` on phones, a `Popover` or `Dialog` o
 ## Containers
 
 `Container` centres the content with a maximum width (`maxWidth`) and side padding that grows with the screen. Inside a component whose width does not follow the window (a card in a sidebar), use Tailwind's container queries (`@container` and `@md:`) instead of breakpoints.
+
+## Mobile first checklist
+
+Every component and docs page is checked at 375px (and 320px) wide. These are the rules it follows, and the ones to follow in your own screens:
+
+- **Write the phone layout first**, then add `sm:`, `md:` and up for larger screens. Avoid `max-*:` variants: they make the small screen the exception.
+- **No fixed width wider than the screen.** A popover, menu or toast with a fixed width also gets a viewport cap, for example `w-80 max-w-[calc(100vw-1rem)]`. A side `Drawer` takes the full width on phones and its `size` from `sm` up.
+- **Touch targets of at least 40×40px.** Controls are 44px by default. A smaller control (a chip's ✕, a carousel dot, a `small` page button, a `Switch`) gets the `touch-target` utility: an invisible 40×40 hit area centred on it, with no change to its look.
+- **Nothing only on hover.** Touch screens have no hover, so whatever a hover reveals is also shown under `@media (hover: none)`, or on focus. The `Image` preview hint, for example, stays visible as a badge.
+- **Wide content scrolls inside itself.** Tables sit in an `overflow-x-auto` wrapper, so the page never scrolls sideways.
+- **Overlays change shape**: a `BottomSheet` replaces a popover on phones (the `DatePicker` does this below 576px).
+- **Motion is optional.** Every transition has a `motion-reduce:` fallback, and `usePrefersReducedMotion` gives the same answer in JavaScript.
+
+<Source
+  language="tsx"
+  code={"<button aria-label=\"Remove\" className=\"touch-target size-5 rounded-full\">\n  <XIcon className=\"size-3\" />\n</button>"}
+/>

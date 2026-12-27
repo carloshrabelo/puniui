@@ -36,7 +36,7 @@ export const Basic: Story = {
     <Card {...args} className="flex max-w-sm flex-col gap-3">
       <h3 className="m-0 text-xl font-semibold">Salsa social night</h3>
       <p className="m-0 text-sm text-muted-foreground">Friday, 21:00 · Lisbon</p>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Chip colors="bg-red-700 text-white">Salsa</Chip>
         <Chip>Free</Chip>
       </div>

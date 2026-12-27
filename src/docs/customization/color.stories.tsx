@@ -64,7 +64,7 @@ function StatusColours() {
               const fg = value(`${name}-foreground`, mode)
               const ink = value(`${name}-ink`, mode)
               return (
-                <div key={name} className="flex items-center gap-3">
+                <div key={name} className="flex flex-wrap items-center gap-3">
                   <span
                     className="inline-flex h-9 w-28 shrink-0 items-center justify-center rounded-xl text-xs font-bold"
                     style={{ background: fill, color: fg, boxShadow: `0 4px 0 ${value(`${name}-shadow`, mode)}` }}

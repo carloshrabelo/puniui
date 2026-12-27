@@ -45,14 +45,14 @@ export const Variants: Story = {
       </div>
       <div className="flex flex-col gap-2">
         <span className={label}>rounded · rectangular</span>
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Skeleton className="h-16 flex-1" />
           <Skeleton variant="rectangular" className="h-16 flex-1" />
         </div>
       </div>
       <div className="flex flex-col gap-2">
         <span className={label}>circular: small, medium, large</span>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Skeleton variant="circular" size="small" />
           <Skeleton variant="circular" />
           <Skeleton variant="circular" size="large" />
@@ -84,7 +84,7 @@ export const Animations: Story = {
       {(['pulse', 'wave', 'none'] as const).map((animation) => (
         <div key={animation} className="flex flex-col gap-3">
           <span className={label}>{animation}</span>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Skeleton variant="circular" animation={animation} />
             <Skeleton variant="text" animation={animation} lines={2} />
           </div>
@@ -100,7 +100,7 @@ export const CardPlaceholder: Story = {
     <Card className="flex max-w-sm flex-col gap-3">
       <Skeleton className="h-5 w-3/4" />
       <Skeleton className="h-4 w-1/2" />
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <Skeleton variant="chip" />
         <Skeleton variant="chip" className="w-20" />
       </div>
@@ -173,7 +173,7 @@ export const WrappingContent: Story = {
     const [loading, reload] = useFakeLoading()
     return (
       <div className="flex flex-col items-start gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Skeleton variant="circular" loading={loading}>
             <Avatar name="Ana Lima" />
           </Skeleton>
@@ -204,14 +204,14 @@ export const Region: Story = {
       <div className="flex flex-col items-start gap-4">
         <SkeletonRegion loading={loading} loadingText="Loading teachers…" skeleton={<SkeletonList rows={2} />} className="w-full max-w-md">
           <ul className="m-0 flex list-none flex-col gap-4 p-0">
-            <li className="flex items-center gap-3">
+            <li className="flex flex-wrap items-center gap-3">
               <Avatar name="Ana Lima" />
               <div>
                 <strong>Ana Lima</strong>
                 <div className="text-sm text-muted-foreground">Salsa and bachata</div>
               </div>
             </li>
-            <li className="flex items-center gap-3">
+            <li className="flex flex-wrap items-center gap-3">
               <Avatar name="Bruno Costa" />
               <div>
                 <strong>Bruno Costa</strong>

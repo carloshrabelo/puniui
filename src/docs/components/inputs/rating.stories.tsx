@@ -11,7 +11,7 @@ const meta = {
   render: function Render(args) {
     const [value, setValue] = useState<number | null>(3)
     return (
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Rating {...args} value={value} onChange={setValue} />
         <span className="text-sm text-muted-foreground">{value === null ? 'No rating' : `${value} of ${args.max}`}</span>
       </div>
@@ -29,7 +29,7 @@ export const ReadOnly: Story = {
   render: () => (
     <div className="flex flex-col gap-2 text-sm">
       {[4.5, 3.7, 2].map((score) => (
-        <div key={score} className="flex items-center gap-2">
+        <div key={score} className="flex flex-wrap items-center gap-2">
           <Rating readOnly value={score} size="small" label="Average rating" />
           <span className="font-bold tabular-nums">{score}</span>
         </div>

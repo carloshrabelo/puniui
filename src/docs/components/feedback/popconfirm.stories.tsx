@@ -55,7 +55,7 @@ export const Async: Story = {
     const [result, setResult] = useState('')
     return (
       <div className="flex flex-col items-start gap-3 pt-28">
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           <Popconfirm
             title="Publish the event?"
             okText="Publish"

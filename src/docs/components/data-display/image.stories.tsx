@@ -7,7 +7,7 @@ const meta = {
   component: Image,
   subcomponents: { ImagePreviewGroup },
   tags: ['beta'],
-  args: { src: photo(0), alt: photoAlts[0], className: 'w-72 aspect-[4/3]', preview: true, placeholder: true },
+  args: { src: photo(0), alt: photoAlts[0], className: 'w-72 max-w-full aspect-[4/3]', preview: true, placeholder: true },
   argTypes: {
     preview: { control: 'boolean' },
     placeholder: { control: 'boolean' },

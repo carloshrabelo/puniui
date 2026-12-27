@@ -28,7 +28,7 @@ export const Basic: Story = {}
 
 export const Image: Story = {
   render: () => (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <Avatar name="Ana Lima" src={photo} />
       <Avatar name="Broken picture" src="/missing.jpg" />
     </div>
@@ -37,7 +37,7 @@ export const Image: Story = {
 
 export const Initials: Story = {
   render: () => (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       {['Ana Lima', 'Bruno Costa', 'Carla Dias', 'Diego Rocha', 'Eva Martins', 'Kizomba Lisboa'].map((name) => (
         <Avatar key={name} name={name} />
       ))}
@@ -47,7 +47,7 @@ export const Initials: Story = {
 
 export const Sizes: Story = {
   render: () => (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <Avatar name="Ana Lima" size="small" />
       <Avatar name="Ana Lima" />
       <Avatar name="Ana Lima" size="large" />
@@ -57,7 +57,7 @@ export const Sizes: Story = {
 
 export const Variants: Story = {
   render: () => (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <Avatar name="Rigueira Bar" variant="circular" />
       <Avatar name="Rigueira Bar" variant="rounded" />
       <Avatar name="Rigueira Bar" variant="square" />

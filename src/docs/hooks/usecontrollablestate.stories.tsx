@@ -6,7 +6,7 @@ import { useControllableState } from '../../hooks/use-controllable-state'
 function Counter({ value, defaultValue = 0, onChange }: { value?: number; defaultValue?: number; onChange?: (value: number) => void }) {
   const [count, setCount] = useControllableState({ value, defaultValue, onChange })
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-wrap items-center gap-3">
       <Button size="small" variant="secondary" onClick={() => setCount((n) => n - 1)} aria-label="Less">
         −
       </Button>

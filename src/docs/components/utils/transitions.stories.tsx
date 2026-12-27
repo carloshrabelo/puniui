@@ -49,7 +49,7 @@ export const GrowStory: Story = {
   render: () => (
     <Toggle>
       {(shown) => (
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-4">
           <Grow in={shown}>
             <Box>From the center</Box>
           </Grow>
@@ -78,7 +78,7 @@ export const SlideStory: Story = {
         {(shown) => (
           <div className="flex flex-col gap-3">
             <Segmented label="Direction" options={directions} value={direction} onChange={setDirection} />
-            <div className="flex h-32 w-72 items-center justify-center overflow-hidden rounded-2xl border-2 bg-muted">
+            <div className="flex h-32 w-72 max-w-full items-center justify-center overflow-hidden rounded-2xl border-2 bg-muted">
               <Slide in={shown} direction={direction} timeout={250}>
                 <Box />
               </Slide>
@@ -95,7 +95,7 @@ export const CollapseStory: Story = {
   render: () => (
     <Toggle>
       {(shown) => (
-        <div className="w-72">
+        <div className="w-72 max-w-full">
           <Collapse in={shown} timeout={250}>
             <Card className="text-sm">
               Doors open at 21h. Beginner class first, then a social until 2h. Bring water and comfortable shoes.

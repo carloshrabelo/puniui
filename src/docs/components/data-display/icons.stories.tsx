@@ -33,7 +33,7 @@ export const BuiltIn: Story = { name: 'Built-in icons' }
 export const Sizing: Story = {
   name: 'Size and colour',
   render: () => (
-    <div className="flex items-end gap-4">
+    <div className="flex flex-wrap items-end gap-4">
       <icons.StarIcon className="size-4 text-warning" />
       <icons.StarIcon className="size-6 text-warning" />
       <icons.StarIcon className="size-8 text-warning" />
@@ -49,7 +49,7 @@ export const Sizing: Story = {
 
 export const Phosphor: Story = {
   render: () => (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <SneakerMoveIcon weight="duotone" className="size-8 text-primary-ink" />
       <CompassIcon weight="bold" className="size-8" />
       <HeartIcon weight="fill" className="size-8 text-destructive-ink" />

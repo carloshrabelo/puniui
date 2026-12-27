@@ -31,7 +31,7 @@ export const Basic: Story = {}
 
 export const Colors: Story = {
   render: () => (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       {(['default', 'primary', 'success', 'error', 'warning', 'info'] as const).map((color) => (
         <Badge key={color} content={4} color={color}>
           <IconButton label={`${color}: 4`} icon={bell} />
@@ -44,7 +44,7 @@ export const Colors: Story = {
 export const Max: Story = {
   name: 'Maximum and zero',
   render: () => (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <Badge content={99}>
         <IconButton label="Messages (99)" icon={<ChatTeardropIcon weight="duotone" className="size-6" />} />
       </Badge>
@@ -66,7 +66,7 @@ export const Max: Story = {
 
 export const Dot: Story = {
   render: () => (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <Badge variant="dot" color="error">
         <IconButton label="Notifications (new)" icon={bell} />
       </Badge>
@@ -82,7 +82,7 @@ export const Toggle: Story = {
   render: function Render() {
     const [count, setCount] = useState(2)
     return (
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Badge content={count} color="primary">
           <IconButton label={`Cart (${count} items)`} icon={<ShoppingCartIcon weight="duotone" className="size-6" />} />
         </Badge>

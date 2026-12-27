@@ -212,7 +212,7 @@ export const FormSubmission: Story = {
       <form onSubmit={submit} className="flex flex-col items-start gap-4">
         <DatePicker label="Date" name="date" defaultValue={today} />
         <DatePicker label="Stay" name="stay" selectionMode="range" trigger="button" placeholder="Choose the nights" />
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button type="submit">Send</Button>
           <Button type="reset" variant="secondary">
             Reset
@@ -289,8 +289,8 @@ export const PeriodGrid: Story = {
     const [week, setWeek] = useState(today)
     return (
       <div className="flex flex-wrap items-start gap-8">
-        <PeriodPicker period="month" value={month} onSelect={setMonth} className="w-72" />
-        <PeriodPicker period="week" value={week} onSelect={setWeek} className="w-72" />
+        <PeriodPicker period="month" value={month} onSelect={setMonth} className="w-72 max-w-full" />
+        <PeriodPicker period="week" value={week} onSelect={setWeek} className="w-72 max-w-full" />
       </div>
     )
   },

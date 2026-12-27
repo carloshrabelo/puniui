@@ -103,7 +103,7 @@ function SignUp() {
         <FormField form={form} name="terms" rules={[{ required: true, message: 'Accept the house rules to sign up.' }]} showError>
           {(field) => <Checkbox label="I accept the house rules" aria-describedby={field.messageId} {...field.toggle} />}
         </FormField>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button type="submit" loading={form.submitting}>
             Sign up
           </Button>

@@ -46,12 +46,12 @@ export const Colors: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-4 pb-1">
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Fab label="Add" size="small" icon={<PlusIcon weight="bold" className="size-5" />} />
         <Fab label="Add" icon={<PlusIcon weight="bold" className="size-6" />} />
         <Fab label="Add" size="large" icon={<PlusIcon weight="bold" className="size-7" />} />
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Fab variant="extended" label="Add" size="small" icon={<PlusIcon weight="bold" className="size-4" />} />
         <Fab variant="extended" label="Add" icon={<PlusIcon weight="bold" className="size-5" />} />
         <Fab variant="extended" label="Add" size="large" icon={<PlusIcon weight="bold" className="size-6" />} />
@@ -81,7 +81,7 @@ export const Badge: Story = {
 
 export const Group: Story = {
   render: () => (
-    <div className="flex items-start gap-10">
+    <div className="flex flex-wrap items-start gap-10">
       <FabGroup label="Map">
         <Fab label="Zoom in" color="default" size="small" icon={<PlusIcon weight="bold" className="size-5" />} />
         <Fab label="Zoom out" color="default" size="small" icon={<MinusIcon weight="bold" className="size-5" />} />

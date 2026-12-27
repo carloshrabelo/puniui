@@ -25,7 +25,7 @@ function Demo() {
         >
           <TextField label="Name" defaultValue="Bachata for beginners" />
           <TextField label="Teacher" defaultValue="Ana" />
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <Button size="small" onClick={() => setOpen(false)}>
               Save
             </Button>

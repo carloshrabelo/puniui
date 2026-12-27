@@ -52,12 +52,12 @@ export const SpinnerStory: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-4">
       <Spinner label="Loading events…" color="primary" size="small" />
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <Spinner size="small" color="primary" />
         <Spinner size="medium" color="primary" />
         <Spinner size="large" color="primary" />
       </div>
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         {(['success', 'error', 'warning', 'info'] as const).map((color) => (
           <Spinner key={color} color={color} size="large" />
         ))}

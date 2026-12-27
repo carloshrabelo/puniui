@@ -20,12 +20,12 @@ function Resizable() {
   const [width, setWidth] = useState(300)
   return (
     <div className="flex flex-col gap-3">
-      <label className="flex items-center gap-3 text-sm">
+      <label className="flex flex-wrap items-center gap-3 text-sm">
         Container width
         <input type="range" min={220} max={640} value={width} onChange={(event) => setWidth(Number(event.target.value))} />
         <code>{width}px</code>
       </label>
-      <div style={{ width }}>
+      <div style={{ width, maxWidth: '100%' }}>
         <EventCard />
       </div>
     </div>

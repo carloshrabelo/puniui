@@ -15,7 +15,7 @@ function Demo() {
       <p className="m-0 text-sm text-muted-foreground" data-testid="previous">
         Before: {previous === undefined ? 'nothing yet' : `€${previous}`}
       </p>
-      <div className="flex gap-3">
+      <div className="flex flex-wrap gap-3">
         <Button size="small" variant="secondary" onClick={() => setPrice((p) => p + 2)}>
           Raise
         </Button>

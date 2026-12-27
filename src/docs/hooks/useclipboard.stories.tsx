@@ -9,7 +9,7 @@ function Demo() {
   return (
     <div className="flex max-w-md flex-col gap-3">
       <TextField label="Share link" value={link} readOnly />
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <Button size="small" onClick={() => copy(link)}>
           {copied ? 'Copied' : 'Copy link'}
         </Button>

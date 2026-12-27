@@ -30,7 +30,7 @@ const meta = {
         >
           Details
         </Button>
-        <Popover {...args} open={open} onClose={() => setOpen(false)} anchorEl={anchor} className="w-72">
+        <Popover {...args} open={open} onClose={() => setOpen(false)} anchorEl={anchor} className="w-72 max-w-full">
           <p className="m-0 font-bold">Salsa night</p>
           <p className="m-0 mt-1 text-sm text-muted-foreground">Saturday, 22:00 · Rigueira Bar. Free class for beginners at 21:00.</p>
           <Button size="small" className="mt-3" onClick={() => setOpen(false)}>
