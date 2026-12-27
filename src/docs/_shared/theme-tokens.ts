@@ -36,12 +36,14 @@ const SHADCN = new Set([
   'ring',
 ])
 
+// Every `selector { … }` block in the file, in order: the chart tokens live in their own block at the end.
 function block(selector: string): Map<string, { value: string; note?: string }> {
-  const start = themeCss.indexOf(`${selector} {`)
-  const body = themeCss.slice(start, themeCss.indexOf('\n}', start))
   const tokens = new Map<string, { value: string; note?: string }>()
-  for (const [, name, value, note] of body.matchAll(/--([\w-]+):\s*([^;]+);[ \t]*(?:\/\*\s*(.*?)\s*\*\/)?/g))
-    tokens.set(name, { value: value.trim(), note })
+  for (let start = themeCss.indexOf(`\n${selector} {`); start !== -1; start = themeCss.indexOf(`\n${selector} {`, start + 1)) {
+    const body = themeCss.slice(start, themeCss.indexOf('\n}', start + 1))
+    for (const [, name, value, note] of body.matchAll(/--([\w-]+):\s*([^;]+);[ \t]*(?:\/\*\s*(.*?)\s*\*\/)?/g))
+      tokens.set(name, { value: value.trim(), note })
+  }
   return tokens
 }
 

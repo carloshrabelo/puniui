@@ -256,3 +256,64 @@
     }
   }
 }
+
+/*
+ * Charts. Five categorical slots, used in this order and never cycled: violet, aqua, orange, magenta, yellow. The order
+ * is part of the colour-blind safety: checked with the dataviz palette validator, light against the card (#fff) and
+ * dark against the card (#202f36) and the background (#131f24). Every slot is 3:1 or more on its surface, adjacent
+ * slots are ΔE ≥ 13 apart under protan, deutan and tritan simulation, and the first three stay apart in any pairing.
+ * Gridlines and the axis are one step off the surface; dots carry a ring in the surface colour.
+ */
+:root {
+  --chart-1: #6d3fd9;
+  --chart-2: #00a3a3;
+  --chart-3: #e0620e;
+  --chart-4: #d946c4;
+  --chart-5: #b98200;
+  --chart-grid: #ececec;
+  --chart-axis: #c2c2c2;
+  --chart-surface: var(--card);
+}
+
+.dark {
+  --chart-1: #9877f0;
+  --chart-2: #14adad;
+  --chart-3: #e8762a;
+  --chart-4: #de52cb;
+  --chart-5: #c98d0a;
+  --chart-grid: #2f3f47;
+  --chart-axis: #50636d;
+}
+
+/* Charts appearing: bars grow from the baseline, lines and donut rings draw themselves, washes fade in. */
+@theme {
+  --animate-chart-grow: chart-grow 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-chart-draw: chart-draw 500ms ease-out both;
+  --animate-chart-fade: chart-fade 400ms ease-out both;
+
+  @keyframes chart-grow {
+    from {
+      transform: scale(var(--chart-grow-x, 1), var(--chart-grow-y, 0));
+    }
+  }
+  @keyframes chart-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes chart-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@theme inline {
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
+}
