@@ -1,0 +1,36 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+
+<Meta title="Getting started/AI assistants" tags={['beta']} />
+
+<PageHeader title="AI assistants" status="beta" description="Give AI coding tools the PuniUI docs: llms.txt for any tool, and a skill for Claude Code." />
+
+AI tools write better PuniUI code when they read these docs instead of guessing from shadcn/ui or MUI. Every build of this site publishes the docs as plain text, and the repository has a ready-made skill for Claude Code.
+
+## llms.txt
+
+Following the [llms.txt](https://llmstxt.org) convention, two text files are published with the docs:
+
+- [llms.txt](./llms.txt): the index. One line per page, with its description and a link to its MDX source on GitHub. Small enough to read in full.
+- [llms-full.txt](./llms-full.txt): every page in one file, each followed by the code of its demos, and the theme at the end. About 700 KB, so give it to tools that can search a file, or when the index is not enough.
+
+Both are generated from the pages by `scripts/build-llms.ts` after `storybook build`, so they always match the docs.
+
+To use them, give the tool the address: in a chat, "read https://carloshrabelo.dev/puniui/llms.txt before you write the component"; in tools with project rules (a `CLAUDE.md`, `AGENTS.md` or a Cursor rule), one line pointing to it.
+
+## Claude Code skill
+
+The skill tells Claude Code where the docs are and how PuniUI code is written: how to find and copy a component with the files it imports, how to install PuniUI, theme tokens for colours, MUI-style props, Tailwind classes written in full, translated screen-reader texts and the mobile-first rules. Claude Code loads it on its own when you work on UI in a project that uses PuniUI.
+
+Add it to a project (or to `~/.claude/skills/` for every project):
+
+```sh
+mkdir -p .claude/skills/puniui
+curl -fsSL https://raw.githubusercontent.com/carloshrabelo/puniui/main/skills/puniui/SKILL.md -o .claude/skills/puniui/SKILL.md
+```
+
+Then ask as usual, for example "add a PuniUI date picker to the booking form". The skill's source is [`skills/puniui/SKILL.md`](https://github.com/carloshrabelo/puniui/blob/main/skills/puniui/SKILL.md).
+
+## Other tools
+
+Tools that read an `AGENTS.md` file or their own rules files can use the same text: copy the body of the skill (everything after the frontmatter) into the rules.

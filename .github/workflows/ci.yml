@@ -30,7 +30,7 @@ jobs:
       - name: Tests
         run: pnpm test
       - name: Build Storybook
-        run: pnpm build-storybook --quiet
+        run: pnpm build-storybook
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

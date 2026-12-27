@@ -13,6 +13,7 @@ export const navigationOrder = [
     'Supported components',
     'Supported platforms',
     'Accessibility',
+    'AI assistants',
     'Support',
   ],
   'Components',

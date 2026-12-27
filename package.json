@@ -6,13 +6,14 @@
   "type": "module",
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
+    "build-storybook": "storybook build --quiet && node scripts/build-llms.ts",
     "typecheck": "tsc -b",
     "check:pages": "node scripts/check-pages.ts",
     "check": "pnpm typecheck && pnpm check:pages",
     "test": "node --test \"src/**/*.test.ts\"",
     "format:check": "oxfmt --check .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "llms": "node scripts/build-llms.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
