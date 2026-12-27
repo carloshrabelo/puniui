@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { useMediaQuery } from '../../hooks/use-media-query'
+import { useMediaQuery } from '../../../hooks/use-media-query'
 import {
   addDays,
   dayOfWeek,
@@ -13,15 +13,15 @@ import {
   localeDatePlaceholder,
   parseDate,
   todayIso,
-} from '../../lib/dates'
-import { applyMaskedEdit, type Mask } from '../../lib/mask'
-import { cn } from '../../lib/utils'
-import { BottomSheet } from './bottom-sheet'
-import { Button, IconButton } from './button'
-import { Calendar, type CalendarProps, type SelectionMode } from './calendar-picker'
-import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
-import { CalendarIcon } from './icons'
-import { type Placement, Popper } from './popper'
+} from '../../../lib/dates'
+import { applyMaskedEdit, type Mask } from '../../../lib/mask'
+import { cn } from '../../../lib/utils'
+import { BottomSheet } from '../bottom-sheet'
+import { Button, IconButton } from '../button'
+import { Calendar, type CalendarProps, type SelectionMode } from './calendar'
+import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from '../field'
+import { CalendarIcon } from '../icons'
+import { type Placement, Popper } from '../popper'
 
 /** Width from which the calendar opens in a popover (Bootstrap's `sm`); below it, in a bottom sheet with one month. */
 export const DATE_POPOVER_QUERY = '(min-width: 36rem)'
