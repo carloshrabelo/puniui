@@ -17,6 +17,7 @@ export { type UseLocalStorageOptions, useLocalStorage } from './use-local-storag
 export { type UseMediaQueryOptions, useMediaQuery, XL_QUERY } from './use-media-query'
 export { useModalTransition } from './use-modal-transition'
 export { useNow } from './use-now'
+export { REDUCED_MOTION_QUERY, usePrefersReducedMotion } from './use-prefers-reduced-motion'
 export { usePrevious } from './use-previous'
 export { useScrollLock } from './use-scroll-lock'
 export { useTimeout } from './use-timeout'

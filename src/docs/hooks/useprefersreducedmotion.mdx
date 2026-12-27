@@ -1,0 +1,36 @@
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+import * as ReducedMotionStories from './useprefersreducedmotion.stories'
+
+<Meta of={ReducedMotionStories} />
+
+<PageHeader title="usePrefersReducedMotion" status="beta" description="Whether the user asked their system for less motion, updated when they change it." />
+
+Turn on "Reduce motion" in your system's accessibility settings to see the dot stop.
+
+<Canvas of={ReducedMotionStories.Live} />
+
+## Usage
+
+<Source
+  language="tsx"
+  code={"import { usePrefersReducedMotion } from './hooks/use-prefers-reduced-motion'\n\nconst reduced = usePrefersReducedMotion()\nelement.animate(keyframes, { duration: reduced ? 0 : 300 })"}
+/>
+
+`usePrefersReducedMotion()` returns `true` while the `prefers-reduced-motion: reduce` media query matches, and re-renders the component when the setting changes. It is [useMediaQuery](?path=/docs/hooks-usemediaquery--docs) with that query, which is also exported as `REDUCED_MOTION_QUERY`.
+
+## Prefer CSS when you can
+
+For CSS transitions and animations, Tailwind's `motion-reduce:` and `motion-safe:` variants need no JavaScript, and PuniUI's components use them. Use the hook for motion that JavaScript drives: the Web Animations API (`element.animate`), smooth scrolling (`behavior: reduced ? 'auto' : 'smooth'`), autoplay such as a [Carousel](?path=/docs/components-data-display-carousel--docs), or a choice between an animated and a still version of a component.
+
+## Server rendering
+
+On the server and while the page hydrates, the browser cannot be asked, so the hook returns `false` and the real value follows right after. For motion that starts on load, wait for [useHydrated](?path=/docs/hooks-usehydrated--docs) before starting it.
+
+## Accessibility
+
+Reduced motion does not mean no feedback: keep changes of state visible with colour, opacity or an instant change, and drop only the movement (slides, bounces, parallax, zooms).
+
+## API
+
+Takes no parameters. Returns whether the user asked for reduced motion.
