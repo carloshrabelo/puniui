@@ -87,3 +87,22 @@ export const FloatingLabels: Story = {
     </div>
   ),
 }
+
+function MaskedFields() {
+  const [phone, setPhone] = useState({ raw: '', formatted: '' })
+  return (
+    <div className="flex flex-col gap-4">
+      <TextField
+        label="Phone (Brazil)"
+        mask={(raw) => (raw.length > 10 ? '(99) 99999-9999' : '(99) 9999-99999')}
+        placeholder="(11) 91234-5678"
+        onValueChange={(raw, formatted) => setPhone({ raw, formatted })}
+        helperText={phone.raw ? `Raw: ${phone.raw}` : 'Ten or eleven digits.'}
+      />
+      <TextField label="Date" mask="99/99/9999" placeholder="dd/mm/yyyy" />
+      <TextField label="Plate" mask="AAA-9999" placeholder="ABC-1234" helperText="Three letters and four digits." />
+    </div>
+  )
+}
+
+export const Masks: Story = { render: () => <MaskedFields /> }

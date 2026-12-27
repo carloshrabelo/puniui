@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 import * as TextFieldStories from './text-field.stories'
 
@@ -43,6 +43,18 @@ With `floatingLabel`, the label sits inside the field like a placeholder and mov
 <Canvas of={TextFieldStories.FloatingLabels} />
 
 Prefer the label above for long forms and for fields people fill in once: a label that moves is harder to scan, and it gets smaller once the field has a value.
+
+## Masks
+
+`mask` formats the text as it is typed: `9` takes a digit, `A` a letter and `*` a letter or a digit; every other character is written by the mask (a `\` before a token makes it a literal). Characters a slot does not take are skipped, pasted text is formatted the same way, and the caret stays where it was when you type or delete in the middle. Backspace right after a literal removes the character before it. A mask with only digits gives phones their number keypad (`inputMode="numeric"`).
+
+A function picks the pattern from the raw text typed so far, as the phone below does to grow from ten to eleven digits. `onChange` sees the formatted value, and `onValueChange(raw, formatted)` also gets the raw one, to store without the mask. For phone numbers with a country, use [Phone Field](?path=/docs/components-inputs-phone-field--docs).
+
+<Canvas of={TextFieldStories.Masks} />
+
+<Source language="tsx" code={"<TextField label=\"Date\" mask=\"99/99/9999\" placeholder=\"dd/mm/yyyy\" />\n<TextField\n  label=\"Phone\"\n  mask={(raw) => (raw.length > 10 ? '(99) 99999-9999' : '(99) 9999-99999')}\n  onValueChange={(raw) => setPhone(raw)}\n/>"} />
+
+The formatting helpers are in `src/lib/mask.ts` (`formatMasked`, `unmask`) for formatting values outside a field.
 
 ## Sizes
 

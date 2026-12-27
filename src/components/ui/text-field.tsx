@@ -1,4 +1,5 @@
 import {
+  type ChangeEvent,
   type InputHTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
@@ -7,6 +8,7 @@ import {
   useRef,
   useState,
 } from 'react'
+import { applyMaskedEdit, formatMasked, isNumericMask, type Mask, unmask } from '../../lib/mask'
 import { cn } from '../../lib/utils'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 
@@ -41,6 +43,14 @@ type SingleLine = Shared &
     passwordToggle?: boolean
     /** Accessible name of the password button, which is pressed while the password shows. For translation. */
     showPasswordText?: string
+    /**
+     * Formats the text as it is typed: `9` takes a digit, `A` a letter, `*` either, and the rest is written by the
+     * mask, e.g. "(99) 99999-9999". A function picks the pattern from the raw text. `onChange` then sees the
+     * formatted value, and `onValueChange` also gets the raw one.
+     */
+    mask?: Mask
+    /** With `mask`: called on every change with the raw text (without the mask's characters) and the formatted one. */
+    onValueChange?: (raw: string, formatted: string) => void
   }
 type MultiLine = Shared &
   Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, 'children' | 'className'> & {
@@ -241,14 +251,47 @@ function SingleLineInput({
     showPasswordText = 'Show password',
     type,
     onKeyDown,
+    mask,
+    onValueChange,
+    onChange,
+    value,
+    defaultValue,
+    inputMode,
     ...inputProps
   } = props
   const password = type === 'password' && passwordToggle
+  // With a mask, the given value is shown formatted, and each change is formatted before anyone sees it.
+  const format = (text: unknown) => (mask && text != null ? formatMasked(mask, unmask(mask, String(text))) : text)
+  const shownValue = format(value) as typeof value
+  const lastValue = useRef(String(shownValue ?? format(defaultValue) ?? ''))
+  if (shownValue !== undefined) lastValue.current = String(shownValue)
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    if (mask) {
+      const input = event.currentTarget
+      const inputType = (event.nativeEvent as InputEvent).inputType ?? ''
+      const edit = applyMaskedEdit(
+        mask,
+        lastValue.current,
+        input.value,
+        input.selectionStart ?? input.value.length,
+        inputType === 'deleteContentBackward',
+      )
+      input.value = edit.value
+      if (document.activeElement === input) input.setSelectionRange(edit.caret, edit.caret)
+      lastValue.current = edit.value
+      onValueChange?.(edit.raw, edit.value)
+    }
+    onChange?.(event)
+  }
   const search = () => onSearch?.(inputRef.current?.value ?? '')
   const input = (
     <input
       ref={inputRef}
       type={password && revealed ? 'text' : (type ?? (onSearch ? 'search' : undefined))}
+      inputMode={inputMode ?? (mask && isNumericMask(mask) ? 'numeric' : undefined)}
+      value={shownValue}
+      defaultValue={format(defaultValue) as typeof defaultValue}
+      onChange={handleChange}
       {...inputProps}
       {...common}
       onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
