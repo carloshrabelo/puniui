@@ -20,6 +20,8 @@ export const Gallery: Story = {
 
 export const EventAgenda: Story = {
   name: 'Event agenda',
+  // On a phone the sample is the app, so it runs edge to edge; from `sm` up it keeps its phone frame.
+  parameters: { layout: 'fullscreen' },
   render: () => <PhoneAgenda />,
 }
 
