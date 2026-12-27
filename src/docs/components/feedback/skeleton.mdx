@@ -1,18 +1,76 @@
-import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 import * as SkeletonStories from './skeleton.stories'
 
 <Meta of={SkeletonStories} />
 
-<PageHeader title="Skeleton" status="beta" description="A pulsing placeholder shown while content loads." />
+<PageHeader title="Skeleton" status="beta" description="Placeholders shown while content loads, in the shape of what is coming." />
 
 <Canvas of={SkeletonStories.Basic} />
 
+## Variants
+
+`variant` gives the shape of what the skeleton stands in for, so nothing moves when the content arrives:
+
+- `text`: a line as tall as body text. `lines` makes a paragraph whose last line is shorter.
+- `rounded` (default) and `rectangular`: blocks for pictures, maps or charts. Size them with `w-*` and `h-*` classes, or `width` and `height`.
+- `circular`: avatars. `size` matches the [Avatar](?path=/docs/components-data-display-avatar--docs) sizes.
+- `button`: the size of a [Button](?path=/docs/components-inputs-button--docs), with its darker 3D base.
+- `chip`: the size of a [Chip](?path=/docs/components-data-display-chip--docs) or a [Tag](?path=/docs/components-data-display-tag--docs).
+- `input`: a label line over an empty field, like a [Text Field](?path=/docs/components-inputs-text-field--docs).
+
+<Canvas of={SkeletonStories.Variants} />
+
+## Animations
+
+`pulse` (default) fades in and out, `wave` sweeps a soft light across the block, and `none` stays still, e.g. for many skeletons at once. With the reduced motion setting, every skeleton stays still. `SkeletonAnimationProvider` sets the animation of all the skeletons inside it.
+
+<Canvas of={SkeletonStories.Animations} />
+
 ## Matching the content
 
-Build skeletons with the same size and shape as the content they stand in for, so nothing moves when it loads. Change the corners with a `rounded-*` class.
+Build skeletons with the same size and shape as the content they stand in for. Classes still work for anything the props don't cover.
 
 <Canvas of={SkeletonStories.CardPlaceholder} />
+
+## Ready-made layouts
+
+`skeleton-recipes.tsx` has placeholders for common layouts. Each takes `animation` and `className`, and is mobile first: one column on phones and more columns on wider screens.
+
+| Recipe | Stands in for | Options |
+| --- | --- | --- |
+| `SkeletonCard` | A [Card](?path=/docs/components-surfaces-card--docs) with media, a title, text and actions | `media` |
+| `SkeletonList` | List rows with an avatar and two lines | `rows` |
+| `SkeletonTable` | A [Table](?path=/docs/components-data-display-table--docs); each row stacks its cells on phones | `rows`, `columns` |
+| `SkeletonForm` | Labelled fields and a submit button | `fields` |
+| `SkeletonProfile` | An avatar, a name, chips and an action | |
+| `SkeletonComments` | A comment thread with one reply | `count` |
+| `SkeletonStats` | [Statistic](?path=/docs/components-data-display-statistic--docs) cards | `count` |
+| `SkeletonMediaGrid` | An [Image List](?path=/docs/components-layout-image-list--docs) | `count` |
+| `SkeletonChat` | Chat bubbles on both sides | |
+| `SkeletonCalendar` | A month calendar | |
+
+<Canvas of={SkeletonStories.Recipes} />
+
+<Source language="tsx" code={"import { SkeletonCard, SkeletonList } from './components/ui/skeleton-recipes'\n\n<SkeletonCard animation=\"wave\" />\n<SkeletonList rows={5} />"} />
+
+## Wrapping content
+
+Given children, `Skeleton` hides them while `loading` is true and covers them with a skeleton of exactly their size; the hidden content is `inert`, so it can't be reached with the keyboard. When `loading` turns false, the children show as they are. This fits small pieces whose size is known only from the content itself, such as a name or a button.
+
+<Canvas of={SkeletonStories.WrappingContent} />
+
+<Source language="tsx" code={"<Skeleton variant=\"text\" loading={isLoading}>\n  <strong>{user.name}</strong>\n</Skeleton>"} />
+
+## Accessibility
+
+Skeleton blocks are hidden from screen readers (`aria-hidden`): ten grey bars would only be noise. Say that the content is loading once, for the whole area. `SkeletonRegion` does it: while `loading`, it shows its `skeleton`, marks the area `aria-busy`, and reads `loadingText` ("Loading…" by default; pass a translation) through a polite live region. Then it shows its children.
+
+<Canvas of={SkeletonStories.Region} />
+
+<Source language="tsx" code={"import { SkeletonRegion } from './components/ui/skeleton'\nimport { SkeletonList } from './components/ui/skeleton-recipes'\n\n<SkeletonRegion loading={isLoading} loadingText=\"Loading teachers\u2026\" skeleton={<SkeletonList rows={2} />}>\n  <TeacherList teachers={teachers} />\n</SkeletonRegion>"} />
+
+Keep skeletons short-lived: if loading can take long or fail, show a message with [Progress](?path=/docs/components-feedback-progress--docs) or an [Alert](?path=/docs/components-feedback-alert--docs) instead.
 
 ## API
 
