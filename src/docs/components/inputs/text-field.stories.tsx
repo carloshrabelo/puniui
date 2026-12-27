@@ -72,3 +72,18 @@ export const Multiline: Story = {
 }
 
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'Salsa night' } }
+
+export const FloatingLabels: Story = {
+  name: 'Floating labels',
+  render: () => (
+    <div className="grid max-w-2xl gap-4 sm:grid-cols-2">
+      <TextField floatingLabel label="Event name" placeholder="Salsa night" />
+      <TextField floatingLabel label="Venue" defaultValue="Rigueira Bar" />
+      <TextField floatingLabel label="Price" type="number" startAdornment="€" defaultValue="8" />
+      <TextField floatingLabel label="Email" required error helperText="Enter an email like name@example.com." defaultValue="lisbon@" />
+      <TextField floatingLabel label="Organizer" size="small" />
+      <TextField floatingLabel label="Door code" disabled defaultValue="4512" />
+      <TextField floatingLabel multiline label="Description" fullWidth className="sm:col-span-2" />
+    </div>
+  ),
+}

@@ -36,6 +36,14 @@ With `onSearch`, a search field: Enter and the button at the end call it with th
 
 For a field joined to a separate button or a select, see [Compact](?path=/docs/components-layout-stack--docs#compact). For one-time codes, use the [OTP Field](?path=/docs/components-inputs-otp-field--docs).
 
+## Floating labels
+
+With `floatingLabel`, the label sits inside the field like a placeholder and moves up when the field has the focus or a value, which saves a line in dense forms. It is still a real `<label>` for the input. A `placeholder` then shows only while the field has the focus, under the raised label. It works with adornments, helper text, errors, both sizes and `multiline`; Select and Number Field keep the label above.
+
+<Canvas of={TextFieldStories.FloatingLabels} />
+
+Prefer the label above for long forms and for fields people fill in once: a label that moves is harder to scan, and it gets smaller once the field has a value.
+
 ## Sizes
 
 <Canvas of={TextFieldStories.Sizes} />

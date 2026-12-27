@@ -20,6 +20,11 @@ type Shared = FieldOwnProps & {
   className?: string
   /** Classes of the box around the input. */
   inputClassName?: string
+  /**
+   * The label sits inside the field, like a placeholder, and moves up when the field has focus or a value. A
+   * `placeholder` then only shows while the field has focus.
+   */
+  floatingLabel?: boolean
 }
 
 type SingleLine = Shared &
@@ -71,6 +76,49 @@ const SearchIcon = () => (
     <path d="M20 20l-3.5-3.5" />
   </svg>
 )
+// The floating label: inside the box, over the text, and up and smaller while the input (its `peer`) has focus or a
+// value. A field always has a placeholder (a space if none is given) so that `:placeholder-shown` means "empty".
+const floatingInput = 'peer placeholder:text-transparent focus:placeholder:text-muted-foreground'
+function floatingLabelClass(size: 'small' | 'medium', multiline: boolean, error: boolean) {
+  return cn(
+    'pointer-events-none absolute left-0 max-w-full origin-left truncate text-muted-foreground transition-[top,translate,font-size] duration-150 ease-out motion-reduce:transition-none',
+    multiline ? 'top-3' : 'top-1/2 -translate-y-1/2',
+    size === 'small' ? 'text-sm' : 'text-base',
+    'peer-focus:translate-y-0 peer-focus:font-bold peer-[:not(:placeholder-shown)]:translate-y-0 peer-[:not(:placeholder-shown)]:font-bold',
+    size === 'small'
+      ? 'peer-focus:top-1 peer-focus:text-[11px] peer-[:not(:placeholder-shown)]:top-1 peer-[:not(:placeholder-shown)]:text-[11px]'
+      : 'peer-focus:top-1.5 peer-focus:text-xs peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs',
+    error ? 'text-destructive-ink peer-focus:text-destructive-ink' : 'peer-focus:text-primary-ink',
+  )
+}
+function FloatingWrap({
+  label,
+  htmlFor,
+  required,
+  className,
+  children,
+}: {
+  label: ReactNode
+  htmlFor: string
+  required?: boolean
+  className: string
+  children: ReactNode
+}) {
+  return (
+    <div className="relative flex min-w-0 flex-1 self-stretch">
+      {children}
+      <label htmlFor={htmlFor} className={className}>
+        {label}
+        {required && (
+          <span aria-hidden="true" className="ml-0.5 text-destructive-ink">
+            *
+          </span>
+        )}
+      </label>
+    </div>
+  )
+}
+
 const inlineButton =
   'inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default disabled:opacity-60 -mr-1.5'
 
@@ -93,13 +141,15 @@ export function TextField(props: TextFieldProps) {
     endAdornment,
     className,
     inputClassName,
+    floatingLabel = false,
     id,
     ...rest
   } = props
+  const floating = floatingLabel && label !== undefined && !hideLabel
   return (
     <Field
       id={id}
-      label={label}
+      label={floating ? undefined : label}
       hideLabel={hideLabel}
       helperText={helperText}
       error={error}
@@ -113,17 +163,37 @@ export function TextField(props: TextFieldProps) {
           required,
           'aria-invalid': error || undefined,
           'aria-describedby': cn(describedBy, rest['aria-describedby']) || undefined,
+          ...(floating && { placeholder: rest.placeholder || ' ' }),
         }
+        const labelClass = floatingLabelClass(size, !!rest.multiline, error)
         return (
-          <div className={cn(inputBoxVariants({ size, error }), rest.multiline && 'items-start', inputClassName)}>
+          <div
+            className={cn(
+              inputBoxVariants({ size, error }),
+              rest.multiline && 'items-start',
+              floating && (size === 'small' ? 'min-h-12' : 'min-h-14'),
+              inputClassName,
+            )}
+          >
             {startAdornment && <span className="inline-flex shrink-0 items-center text-muted-foreground">{startAdornment}</span>}
             {rest.multiline ? (
-              <textarea
-                rows={3}
-                {...withoutMultiline(rest as Native<MultiLine>)}
-                {...common}
-                className={cn(bareInput, 'min-h-16 resize-y')}
-              />
+              floating ? (
+                <FloatingWrap label={label} htmlFor={inputId} required={required} className={labelClass}>
+                  <textarea
+                    rows={3}
+                    {...withoutMultiline(rest as Native<MultiLine>)}
+                    {...common}
+                    className={cn(bareInput, floatingInput, 'min-h-16 w-full resize-y pt-6')}
+                  />
+                </FloatingWrap>
+              ) : (
+                <textarea
+                  rows={3}
+                  {...withoutMultiline(rest as Native<MultiLine>)}
+                  {...common}
+                  className={cn(bareInput, 'min-h-16 resize-y')}
+                />
+              )
             ) : (
               <SingleLineInput
                 props={withoutMultiline(rest as Native<SingleLine>)}
@@ -132,6 +202,7 @@ export function TextField(props: TextFieldProps) {
                 revealed={revealed}
                 onReveal={() => setRevealed(!revealed)}
                 endAdornment={endAdornment}
+                floating={floating ? { label, required, className: labelClass, small: size === 'small' } : undefined}
               />
             )}
             {(rest.multiline || !needsOwnEnd(rest as Native<SingleLine>)) && endAdornment && (
@@ -153,7 +224,9 @@ function SingleLineInput({
   revealed,
   onReveal,
   endAdornment,
+  floating,
 }: {
+  floating?: { label: ReactNode; required?: boolean; className: string; small: boolean }
   props: Omit<Native<SingleLine>, 'multiline'>
   common: Record<string, unknown>
   inputRef: RefObject<HTMLInputElement | null>
@@ -172,22 +245,35 @@ function SingleLineInput({
   } = props
   const password = type === 'password' && passwordToggle
   const search = () => onSearch?.(inputRef.current?.value ?? '')
+  const input = (
+    <input
+      ref={inputRef}
+      type={password && revealed ? 'text' : (type ?? (onSearch ? 'search' : undefined))}
+      {...inputProps}
+      {...common}
+      onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
+        onKeyDown?.(event)
+        if (onSearch && event.key === 'Enter' && !event.defaultPrevented) {
+          event.preventDefault()
+          search()
+        }
+      }}
+      className={cn(
+        bareInput,
+        onSearch && '[&::-webkit-search-cancel-button]:cursor-pointer',
+        floating && cn(floatingInput, 'w-full pb-1.5', floating.small ? 'pt-4' : 'pt-5'),
+      )}
+    />
+  )
   return (
     <>
-      <input
-        ref={inputRef}
-        type={password && revealed ? 'text' : (type ?? (onSearch ? 'search' : undefined))}
-        {...inputProps}
-        {...common}
-        onKeyDown={(event: KeyboardEvent<HTMLInputElement>) => {
-          onKeyDown?.(event)
-          if (onSearch && event.key === 'Enter' && !event.defaultPrevented) {
-            event.preventDefault()
-            search()
-          }
-        }}
-        className={cn(bareInput, onSearch && '[&::-webkit-search-cancel-button]:cursor-pointer')}
-      />
+      {floating ? (
+        <FloatingWrap label={floating.label} htmlFor={common.id as string} required={floating.required} className={floating.className}>
+          {input}
+        </FloatingWrap>
+      ) : (
+        input
+      )}
       {endAdornment && (password || onSearch) && (
         <span className="inline-flex shrink-0 items-center text-muted-foreground">{endAdornment}</span>
       )}
