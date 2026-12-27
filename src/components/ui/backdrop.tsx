@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/utils'
-import { usePresence } from './presence'
+import { usePresence } from '../../hooks/use-presence'
 
 export type BackdropProps = {
   open: boolean

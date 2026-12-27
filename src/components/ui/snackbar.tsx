@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { cn } from '../../lib/utils'
 import { Portal } from './portal'
-import { usePresence } from './presence'
+import { usePresence } from '../../hooks/use-presence'
 
 export type SnackbarCloseReason = 'timeout' | 'escapeKeyDown'
 

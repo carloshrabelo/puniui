@@ -1,7 +1,7 @@
 import { type ComponentProps, type ReactNode, type RefObject, useEffect, useState } from 'react'
 import { cn } from '../../lib/utils'
 import { buttonVariants, colorVars } from './button'
-import { usePresence } from './presence'
+import { usePresence } from '../../hooks/use-presence'
 
 export type FabProps = Omit<ComponentProps<'button'>, 'color' | 'children'> & {
   /** Accessible name and tooltip of a round button; the visible text of an extended one. Include what the badge says. */
