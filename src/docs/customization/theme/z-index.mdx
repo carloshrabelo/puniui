@@ -1,36 +1,60 @@
-import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../_shared/PageHeader'
+import * as ZIndexStories from './z-index.stories'
 
-<Meta title="Customization/Theme/z-index" tags={['beta']} />
+<Meta of={ZIndexStories} />
 
 <PageHeader
   title="z-index"
   status="beta"
-  description="A few fixed layers, from bars to snackbars, with Tailwind's z classes; modals use the browser's top layer."
+  description="Which layer each component sits on, how modals use the browser's top layer, and what to check when something shows up behind something else."
 />
 
-MUI keeps its layers in `theme.zIndex` (app bar 1100, drawer 1200, modal 1300, snackbar 1400, tooltip 1500). PuniUI uses Tailwind's `z-*` classes, and the stacking is small, because the modal components do not need a z-index at all.
+MUI keeps its layers in `theme.zIndex` (app bar 1100, drawer 1200, modal 1300, snackbar 1400, tooltip 1500). PuniUI uses Tailwind's `z-*` classes on five steps, and the components that must cover the whole page (modals and notifications) skip z-index entirely: they go to the browser's **top layer**, which is drawn above everything else, whatever the z-index.
 
 ## The layers
 
-| Class     | Components                                                                                                                                                                                                  |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `z-10`    | Bars and things stuck in place: App Bar, Bottom Navigation, Fab Bar, the sticky Table header. Also raised parts inside a component, such as CardActions over a CardActionArea, the Slider thumb or a Badge. |
-| `z-20`    | Tooltip.                                                                                                                                                                                                    |
-| `z-30`    | Lists that open from a field: Select, Autocomplete, Menu, the desktop date picker popup.                                                                                                                    |
-| `z-40`    | Backdrop.                                                                                                                                                                                                   |
-| `z-50`    | Popper and Popover, and Snackbar.                                                                                                                                                                           |
-| Top layer | Modal, Dialog and Bottom Sheet: they open a native `<dialog>` with `showModal()`, which the browser draws above everything else on the page, whatever the z-index.                                          |
+Highest first:
+
+<Canvas of={ZIndexStories.LayerOrder} sourceState="none" />
+
+| Layer     | Components                                                                                                                                                                                                                                                                                       |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Top layer | Modal, Dialog, Drawer and Bottom Sheet (a native `<dialog>` opened with `showModal()`). Snackbar and Toaster (`popover="manual"`), so a notification shows above an open modal too.                                                                                                               |
+| `z-50`    | Popper, Popover and Tour. Also the Visually Hidden skip link while it has the focus.                                                                                                                                                                                                             |
+| `z-40`    | Backdrop.                                                                                                                                                                                                                                                                                        |
+| `z-30`    | Lists that open from a field: Select, Menu, Menu List, Autocomplete, Cascader, Tree Select, Color Picker, Mentions, Phone Field, Time Field, the desktop date picker popup and the Rich Text Editor menus.                                                                                        |
+| `z-20`    | Tooltip.                                                                                                                                                                                                                                                                                         |
+| `z-10`    | Bars and things stuck in place: App Bar, Affix, Bottom Navigation, Fab Bar, the Layout header and the sticky Table header. Also parts raised inside a component, such as the focused item of a Button Group, Card actions over a Card Action Area, a Badge, the Slider thumb or the Carousel arrows. |
+
+Each step answers one question: a list that opens from a field (`z-30`) must cover the bars (`z-10`) and a tooltip (`z-20`) next to it; a free floating panel (`z-50`) must cover an open list. Raised parts at `z-10` only compete inside their own component, so they never reach the page's bars.
+
+## Inside a modal
+
+A modal `<dialog>` is in the top layer and makes the rest of the page inert. Anything that floats out of it has to stay inside it, or it ends up behind the dimmed backdrop, out of reach. Open the dialog below and try the Select, More options and Save:
+
+<Canvas of={ZIndexStories.FloatingInsideADialog} />
+
+- **Lists** (Select, Menu, Autocomplete…) open in place, inside the dialog, so they just work.
+- **Popper and Popover** render through [Portal](?path=/docs/components-overlays-portal--docs) at the end of the page, except when their anchor is inside a `<dialog>`: then they render inside that dialog. Esc closes the popover first, and only the next Esc closes the dialog.
+- **Snackbar and Toaster** go to the top layer when they show, so a message shown while a modal is open appears above it. They are still outside the dialog, though, and the browser keeps everything outside an open modal inert: the message is visible and announced, but an action button in it (an Undo) can only be pressed once the modal closes. For an action that belongs to the modal, show it inside the dialog, for example with an Alert.
+
+A fixed layer inside the dialog is placed against the screen, so the modals keep their `<dialog>` free of `transform`, `scale` and `translate` once open (`scale-none`, `translate-none`). Keep it that way if you restyle them: any of those turns the dialog into the box that fixed layers are measured from, and Popper would land in the wrong place.
 
 ## Your own layers
 
-Pick from the same steps, so your element lands in the right place: a sticky toolbar is `z-10`, a floating panel `z-50`. When something needs to sit over a modal, put it inside the dialog: nothing outside the top layer can cover it.
-
-A `z-*` only competes with its siblings inside the same stacking context. If an element with `isolate`, a `transform`, an `opacity` below 1 or a `filter` wraps your menu, the menu stays inside it. Popper, Popover and Snackbar render through [Portal](?path=/docs/components-overlays-portal--docs), at the end of the page, for that reason; the lists of Select, Autocomplete and Menu open in place, so avoid `overflow-hidden` and stacking contexts on their parents.
+Pick from the same steps, so your element lands in the right place: a sticky toolbar is `z-10`, a dropdown under a field `z-30`, a floating panel `z-50`. Something that must cover an open modal goes inside the dialog; nothing else outside the top layer can.
 
 To give the layers names, add them to the theme:
 
 <Source
   language="css"
-  code={"@theme {\n  --z-index-toolbar: 10;\n  --z-index-overlay: 50;\n}\n/* z-(--z-index-toolbar) */"}
+  code={"@theme {\n  --z-index-bar: 10;\n  --z-index-dropdown: 30;\n  --z-index-overlay: 50;\n}\n/* <div class=\"z-(--z-index-bar)\"> */"}
 />
+
+## When something shows up behind
+
+1. **Find both layers in the table.** A Tooltip (`z-20`) next to an open Select list (`z-30`) is meant to be covered.
+2. **Look for a stacking context on the parents.** A `z-*` only competes with its siblings inside the same stacking context. `isolate`, `transform`, `scale`, `translate`, `filter`, `opacity` below 1, `will-change` and `contain` on a parent each start one, and the child can never rise above the parent's own level. To find it, walk up from the element in the devtools and look for those properties in each parent's computed styles.
+3. **Look for `overflow` on the parents.** The lists of Select, Menu and Autocomplete open in place, so an `overflow-hidden` or `overflow-auto` parent cuts them off. Remove it, or give the scrolling area room.
+4. **Inside a modal, keep it inside the dialog.** See [Inside a modal](#inside-a-modal).
