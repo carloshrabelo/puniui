@@ -1,0 +1,38 @@
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as VisuallyHiddenStories from './visually-hidden.stories'
+
+<Meta of={VisuallyHiddenStories} />
+
+<PageHeader title="Visually Hidden" status="beta" description="Content for screen readers only, and skip links." />
+
+<Canvas of={VisuallyHiddenStories.Basic} />
+
+## Usage
+
+`VisuallyHidden` keeps text in the page for screen readers while it takes no room on screen (the `sr-only` utility). Use it for context that sighted users get from the layout, e.g. what a price is for, or which event a "Read more" link opens: in a list of links, screen reader users often hear the links alone.
+
+<Source language="tsx" code={"<a href=\"/events/salsa-night\">\n  Read more<VisuallyHidden> about Salsa night</VisuallyHidden>\n</a>"} />
+
+<Canvas of={VisuallyHiddenStories.LinkContext} />
+
+For the whole name of a control, such as an icon-only button, an `aria-label` does the same job; `VisuallyHidden` is handy when the hidden words sit inside visible text, or need markup.
+
+## Skip link
+
+With `focusable`, the content shows while it has the keyboard focus. Put a skip link first on the page, rendered as a link with `as="a"`, so keyboard users can jump past the menu. Give the target `tabIndex={-1}` so it can take the focus.
+
+<Source
+  language="tsx"
+  code={"<VisuallyHidden as=\"a\" href=\"#content\" focusable>\n  Skip to content\n</VisuallyHidden>\n…\n<main id=\"content\" tabIndex={-1}>…</main>"}
+/>
+
+<Canvas of={VisuallyHiddenStories.SkipLink} />
+
+## Do not hide what matters
+
+Hidden text is for screen readers, not a place for content that everyone needs. Do not hide focusable controls without `focusable`: keyboard users would reach something they cannot see.
+
+## API
+
+<ArgTypes of={VisuallyHiddenStories} />
