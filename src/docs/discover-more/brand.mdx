@@ -1,0 +1,198 @@
+import { Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+
+<Meta title="Discover more/Brand" tags={['beta']} />
+
+<PageHeader title="Brand" status="beta" description="The PuniUI logo, its versions, and how to use them." />
+
+The mark is a soft, rounded button with the same darker 3D base as the PuniUI buttons, a white "P", and the pink dot of the counters. Every file below is in `public/brand/` and has no font dependency: the wordmark is drawn as outlines.
+
+export const Tile = ({ src, name, file, png, dark, brand, mono }) => (
+  <figure className="m-0 flex flex-col overflow-hidden rounded-2xl border-2 border-border">
+    <div
+      className={`flex h-40 items-center justify-center p-6 ${dark ? 'bg-[#131f24]' : brand ? 'bg-[#6d3fd9]' : 'bg-[#f7f7f7]'} ${mono ? (dark ? 'text-[#f1f7fb]' : 'text-[#4b4b4b]') : ''}`}
+    >
+      {mono ? (
+        <span
+          role="img"
+          aria-label={name}
+          className="block h-24 w-full max-w-64 bg-current"
+          style={{ mask: `url(${src}) center / contain no-repeat`, WebkitMask: `url(${src}) center / contain no-repeat` }}
+        />
+      ) : (
+        <img src={src} alt={name} className="max-h-24 max-w-full" />
+      )}
+    </div>
+    <figcaption className="flex flex-wrap items-center justify-between gap-2 bg-card px-4 py-3 text-sm">
+      <span className="font-bold">{name}</span>
+      <span className="flex gap-3">
+        <a href={src} download={file} className="font-bold text-primary-ink">
+          SVG
+        </a>
+        {png && (
+          <a href={png} download className="font-bold text-primary-ink">
+            PNG
+          </a>
+        )}
+      </span>
+    </figcaption>
+  </figure>
+)
+
+export const Grid = ({ children }) => <div className="not-prose my-6 grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-4">{children}</div>
+
+export const Rule = ({ ok, children, caption }) => (
+  <figure className="m-0 flex flex-col overflow-hidden rounded-2xl border-2 border-border">
+    <div className="flex h-36 items-center justify-center overflow-hidden bg-[#f7f7f7] p-6">{children}</div>
+    <figcaption className="flex items-center gap-2 bg-card px-4 py-3 text-sm font-bold">
+      <span aria-hidden="true" className={ok ? 'text-success-ink' : 'text-destructive-ink'}>
+        {ok ? '✓' : '✕'}
+      </span>
+      <span className="sr-only">{ok ? 'Do:' : "Don't:"}</span>
+      {caption}
+    </figcaption>
+  </figure>
+)
+
+## Mark
+
+Use the full-colour mark wherever there is room for its 3D base and highlight. The flat mark is for small sizes (16–32px), where the base and the highlight become noise; the favicon uses it. The one-colour marks cut the "P" and the dot out of the face, so they take the colour of whatever is behind them.
+
+<Grid>
+  <Tile name="Full colour" src="./brand/mark.svg" file="puniui-mark.svg" png="./brand/mark-512.png" />
+  <Tile name="Flat (small sizes)" src="./brand/mark-flat.svg" file="puniui-mark-flat.svg" png="./brand/mark-flat-512.png" />
+  <Tile name="Full colour on dark" src="./brand/mark-dark.svg" file="puniui-mark-dark.svg" dark />
+  <Tile name="One colour" src="./brand/mark-mono.svg" file="puniui-mark-mono.svg" mono />
+  <Tile name="One colour on dark" src="./brand/mark-mono.svg" file="puniui-mark-mono.svg" mono dark />
+  <Tile name="White, on the brand colour" src="./brand/mark-white.svg" file="puniui-mark-white.svg" brand />
+</Grid>
+
+## Lockups
+
+The wordmark is "Puni" in the text colour and "UI" in the purple (the lilac on dark backgrounds), set in Fredoka at weight 600. Use the horizontal lockup by default and the stacked one in square spaces.
+
+<Grid>
+  <Tile name="Horizontal" src="./brand/lockup-horizontal.svg" file="puniui-lockup-horizontal.svg" png="./brand/lockup-horizontal@2x.png" />
+  <Tile name="Horizontal on dark" src="./brand/lockup-horizontal-dark.svg" file="puniui-lockup-horizontal-dark.svg" png="./brand/lockup-horizontal-dark@2x.png" dark />
+  <Tile name="Horizontal, one colour" src="./brand/lockup-horizontal-mono.svg" file="puniui-lockup-horizontal-mono.svg" mono />
+  <Tile name="Stacked" src="./brand/lockup-stacked.svg" file="puniui-lockup-stacked.svg" png="./brand/lockup-stacked@2x.png" />
+  <Tile name="Stacked on dark" src="./brand/lockup-stacked-dark.svg" file="puniui-lockup-stacked-dark.svg" dark />
+  <Tile name="Stacked, one colour" src="./brand/lockup-stacked-mono.svg" file="puniui-lockup-stacked-mono.svg" mono dark />
+</Grid>
+
+## App icon and favicons
+
+The app icon fills its square: the platform rounds the corners. The favicons are in `public/` and the Storybook already uses them.
+
+<Grid>
+  <Tile name="App icon" src="./brand/app-icon.svg" file="puniui-app-icon.svg" png="./brand/app-icon-1024.png" />
+  <Tile name="App icon, dark" src="./brand/app-icon-dark.svg" file="puniui-app-icon-dark.svg" png="./brand/app-icon-dark-1024.png" dark />
+</Grid>
+
+<div className="not-prose my-6 flex flex-wrap items-end gap-8 rounded-2xl border-2 border-border bg-card p-6">
+  {[16, 32, 48, 180].map((size) => (
+    <figure key={size} className="m-0 flex flex-col items-center gap-2">
+      <img src={size <= 48 ? './brand/mark-flat.svg' : './brand/app-icon.svg'} alt={`Favicon at ${size}px`} width={Math.min(size, 96)} height={Math.min(size, 96)} />
+      <figcaption className="text-xs text-muted-foreground">{size === 180 ? '180px (shown at 96)' : `${size}px`}</figcaption>
+    </figure>
+  ))}
+</div>
+
+| File                          | Size          | Use                                  |
+| ----------------------------- | ------------- | ------------------------------------ |
+| `public/favicon.svg`          | Any           | Browser tab icon (the flat mark)     |
+| `public/favicon-32.png`       | 32 × 32       | Browsers without SVG favicons        |
+| `public/apple-touch-icon.png` | 180 × 180     | Home screen on iOS                   |
+| `public/icon-512.png`         | 512 × 512     | Web app manifest, social previews    |
+| `public/brand/app-icon-*.png` | 1024 × 1024   | App stores and installers            |
+
+## Clear space and minimum size
+
+Keep a clear space of a quarter of the mark's width around it (the dashed line): no text, edges or other logos inside. Don't show the full-colour mark under 32px (use the flat mark down to 16px) or the horizontal lockup under 96px wide.
+
+<div className="not-prose my-6 flex flex-wrap items-center gap-10 rounded-2xl border-2 border-border bg-[#f7f7f7] p-8">
+  <div className="relative p-6 outline-2 outline-offset-0 outline-[#e04fd6] outline-dashed">
+    <img src="./brand/mark.svg" alt="The mark with its clear space" width="96" height="96" className="block" />
+    <span className="absolute top-1 left-1/2 -translate-x-1/2 text-[10px] font-bold text-[#a0329a]">¼</span>
+  </div>
+  <div className="relative p-6 outline-2 outline-offset-0 outline-[#e04fd6] outline-dashed">
+    <img src="./brand/lockup-horizontal.svg" alt="The horizontal lockup with its clear space" height="96" className="block h-24" />
+  </div>
+  <div className="flex items-end gap-6 text-xs" style={{ color: '#4b4b4b' }}>
+    <figure className="m-0 flex flex-col items-center gap-2" style={{ color: '#4b4b4b' }}>
+      <img src="./brand/mark-flat.svg" alt="Flat mark at 16px" width="16" height="16" />
+      <figcaption>16px, flat</figcaption>
+    </figure>
+    <figure className="m-0 flex flex-col items-center gap-2">
+      <img src="./brand/mark.svg" alt="Full-colour mark at 32px" width="32" height="32" />
+      <figcaption>32px</figcaption>
+    </figure>
+    <figure className="m-0 flex flex-col items-center gap-2">
+      <img src="./brand/lockup-horizontal.svg" alt="Horizontal lockup at 96px wide" width="96" />
+      <figcaption>96px wide</figcaption>
+    </figure>
+  </div>
+</div>
+
+## Colours
+
+| Colour       | Hex       | Token             | Use                                    |
+| ------------ | --------- | ----------------- | -------------------------------------- |
+| Purple       | `#6d3fd9` | `--primary`       | The face of the mark, "UI"             |
+| Deep purple  | `#4e2aa6` | `--primary-shadow`| The 3D base                            |
+| Lilac        | `#c98af5` | `--primary-ink` (dark) | "UI" on dark backgrounds          |
+| Pink         | `#e04fd6` | `--badge`         | The dot                                |
+| Ink          | `#4b4b4b` | `--foreground`    | "Puni" on light backgrounds            |
+| Snow         | `#f1f7fb` | `--foreground` (dark) | "Puni" on dark backgrounds         |
+
+## Typography
+
+<div className="not-prose my-6 grid gap-4 sm:grid-cols-2">
+  <div className="rounded-2xl border-2 border-border bg-card p-6">
+    <div className="font-display font-semibold" style={{ fontSize: 36, lineHeight: 1.1 }}>Fredoka</div>
+    <div className="mt-2 text-sm text-muted-foreground">The wordmark and the headings, at weight 600.</div>
+  </div>
+  <div className="rounded-2xl border-2 border-border bg-card p-6">
+    <div className="font-sans font-semibold" style={{ fontSize: 36, lineHeight: 1.1 }}>Nunito</div>
+    <div className="mt-2 text-sm text-muted-foreground">Text, labels and the interface.</div>
+  </div>
+</div>
+
+## Do and don't
+
+<div className="not-prose my-6 grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-4">
+  <Rule ok caption="Use the files as they are">
+    <img src="./brand/mark.svg" alt="" width="80" height="80" />
+  </Rule>
+  <Rule ok caption="White on the brand colour">
+    <div className="flex size-24 items-center justify-center rounded-xl bg-[#6d3fd9]">
+      <img src="./brand/mark-white.svg" alt="" width="64" height="64" />
+    </div>
+  </Rule>
+  <Rule caption="Stretch or squash it">
+    <img src="./brand/mark.svg" alt="" width="80" height="80" className="scale-x-150" />
+  </Rule>
+  <Rule caption="Change its colours">
+    <img src="./brand/mark.svg" alt="" width="80" height="80" className="hue-rotate-150" />
+  </Rule>
+  <Rule caption="Rotate it">
+    <img src="./brand/mark.svg" alt="" width="80" height="80" className="rotate-[-18deg]" />
+  </Rule>
+  <Rule caption="Add shadows or effects">
+    <img src="./brand/mark.svg" alt="" width="80" height="80" className="drop-shadow-[6px_10px_6px_rgba(0,0,0,0.55)]" />
+  </Rule>
+  <Rule caption="Put it on a busy picture">
+    <div className="flex size-full items-center justify-center bg-[repeating-linear-gradient(45deg,#e04fd6_0_10px,#ffc800_10px_20px,#1769aa_20px_30px)]">
+      <img src="./brand/mark.svg" alt="" width="72" height="72" />
+    </div>
+  </Rule>
+  <Rule caption="Rewrite the wordmark in another font">
+    <span className="font-serif italic" style={{ fontSize: 30, color: '#4b4b4b' }}>Puni<span style={{ color: '#6d3fd9', fontSize: 30 }}>UI</span></span>
+  </Rule>
+</div>
+
+## Using the files
+
+Copy what you need from `public/brand/`. In a page, use the SVGs with an `alt` of "PuniUI", or an empty `alt` when the name is written next to it. The one-colour files use `currentColor` when inlined, so they follow the text colour.
+
+<Source language="html" code={"<!-- Header -->\n<a href=\"/\">\n  <img src=\"/brand/lockup-horizontal.svg\" alt=\"PuniUI\" height=\"32\" />\n</a>\n\n<!-- Favicons -->\n<link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon-32.png\" />\n<link rel=\"apple-touch-icon\" href=\"/apple-touch-icon.png\" />"} />
