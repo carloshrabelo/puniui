@@ -27,7 +27,7 @@
   --secondary: #ffffff;
   --secondary-foreground: #0b7f9e; /* 4.6:1 */
   --muted: #f7f7f7;
-  --muted-foreground: #6f6f6f; /* 4.69:1 */
+  --muted-foreground: #696969; /* 5.1:1; also 4.7:1 on a primary/10 selected row */
   --accent: #f7f7f7;
   --accent-foreground: #4b4b4b;
   --destructive: #c62828;
@@ -44,11 +44,11 @@
 
   /* Status colours. -shadow: base of 3D controls; -ink: the colour as text on the background or a card. */
   --destructive-shadow: #8e1c1c;
-  --destructive-ink: #c62828; /* 5.3:1 */
+  --destructive-ink: #b92323; /* 5.9:1; also 5:1 on a destructive/15 tint */
   --success: #2b7a3b;
   --success-foreground: #ffffff; /* 5.3:1 */
   --success-shadow: #1d5428;
-  --success-ink: #2b7a3b; /* 5:1 */
+  --success-ink: #22662f; /* 6.5:1; also 5.3:1 on a success/15 tint */
   --warning: #ffc800;
   --warning-foreground: #3d2c00; /* 8.7:1 */
   --warning-shadow: #d9a400;
