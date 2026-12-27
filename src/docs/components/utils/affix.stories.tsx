@@ -20,7 +20,12 @@ const meta = {
     const [affixed, setAffixed] = useState(false)
     return (
       <div className="flex flex-col gap-3">
-        <div className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card px-4">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Scrolling area"
+          className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card px-4"
+        >
           <Lines count={3} />
           <Affix {...args} onChange={setAffixed} className="data-affixed:shadow-md">
             <div className="flex items-center gap-2 rounded-2xl border-2 border-b-4 border-border bg-card p-2">
@@ -45,7 +50,12 @@ export const Basic: Story = {}
 
 export const Bottom: Story = {
   render: () => (
-    <div className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card px-4">
+    <div
+      tabIndex={0}
+      role="region"
+      aria-label="Scrolling area"
+      className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card px-4"
+    >
       <Lines count={20} />
       <Affix offsetBottom={8}>
         <Button fullWidth>Buy tickets</Button>
@@ -60,7 +70,13 @@ export const OtherTarget: Story = {
   render: function Render() {
     const scroller = useRef<HTMLDivElement>(null)
     return (
-      <div ref={scroller} className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card p-4">
+      <div
+        ref={scroller}
+        tabIndex={0}
+        role="region"
+        aria-label="Scrolling area"
+        className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card p-4"
+      >
         <Lines count={2} />
         <div className="overflow-hidden rounded-2xl border-2 border-border p-4">
           <Affix target={scroller} offsetTop={8} className="rounded-2xl data-affixed:shadow-md">

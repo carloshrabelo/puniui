@@ -19,11 +19,12 @@ function Controls() {
 
 /** Part of the page with its own primary: the variables set on an element apply to everything inside. */
 function Scoped() {
-  const pink = { '--primary': '#c2185b', '--primary-shadow': '#880e4f', '--primary-ink': '#c2185b', '--ring': '#c2185b' } as CSSProperties
+  // The ink (the colour as text) needs a lighter shade on the dark background, so it is set per mode.
+  const pink = { '--primary': '#c2185b', '--primary-shadow': '#880e4f', '--ring': '#c2185b' } as CSSProperties
   return (
     <div className="flex flex-col gap-4">
       <Controls />
-      <div style={pink} className="rounded-2xl border-2 border-dashed p-4">
+      <div style={pink} className="rounded-2xl border-2 border-dashed p-4 [--primary-ink:#c2185b] dark:[--primary-ink:#f48fb1]">
         <Controls />
       </div>
     </div>
@@ -35,15 +36,15 @@ function Runtime() {
   const [primary, setPrimary] = useState('#6d3fd9')
   return (
     <div
-      className="flex flex-col gap-4"
       style={
         {
           '--primary': primary,
           '--primary-shadow': `color-mix(in oklab, ${primary}, black 30%)`,
-          '--primary-ink': primary,
           '--ring': primary,
         } as CSSProperties
       }
+      // As text, the colour itself in light mode and a lighter mix of it on the dark background.
+      className="flex flex-col gap-4 [--primary-ink:var(--primary)] dark:[--primary-ink:color-mix(in_oklab,var(--primary),white_45%)]"
     >
       <label className="flex items-center gap-3 text-sm font-bold">
         Primary colour

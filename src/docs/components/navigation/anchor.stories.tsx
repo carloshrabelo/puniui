@@ -46,7 +46,7 @@ const meta = {
     return (
       <div className="flex flex-col gap-3">
         <div className="flex h-80 gap-6 rounded-2xl border-2 border-border bg-card p-4">
-          <div ref={scroller} className="min-w-0 flex-1 overflow-y-auto pr-2">
+          <div ref={scroller} tabIndex={0} role="region" aria-label="Event guide" className="min-w-0 flex-1 overflow-y-auto pr-2">
             <Sections />
           </div>
           <Anchor {...args} container={scroller} onChange={setCurrent} className="w-40 shrink-0" />
@@ -71,7 +71,7 @@ export const Horizontal: Story = {
     return (
       <div className="flex h-80 flex-col rounded-2xl border-2 border-border bg-card">
         <Anchor items={flat} direction="horizontal" container={scroller} offset={8} className="shrink-0 px-4" />
-        <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto px-4">
+        <div ref={scroller} tabIndex={0} role="region" aria-label="Event guide" className="min-h-0 flex-1 overflow-y-auto px-4">
           <Sections prefix="h-" />
         </div>
       </div>

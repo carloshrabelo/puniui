@@ -20,11 +20,13 @@ function Item({ index }: { index: number }) {
 
 function Demo() {
   return (
-    <ul data-testid="scroller" className="m-0 flex h-64 list-none flex-col gap-3 overflow-y-auto p-1">
-      {Array.from({ length: 10 }, (_, index) => (
-        <Item key={index} index={index} />
-      ))}
-    </ul>
+    <div data-testid="scroller" tabIndex={0} role="region" aria-label="Event list" className="h-64 overflow-y-auto p-1">
+      <ul className="m-0 flex list-none flex-col gap-3 p-0">
+        {Array.from({ length: 10 }, (_, index) => (
+          <Item key={index} index={index} />
+        ))}
+      </ul>
+    </div>
   )
 }
 

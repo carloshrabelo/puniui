@@ -33,11 +33,12 @@ function Reusable() {
 
 /** Theme: override the variables on an element, and every component inside picks them up. */
 function Themed() {
-  const teal = { '--primary': '#0f766e', '--primary-shadow': '#115e59', '--primary-ink': '#0f766e', '--ring': '#0f766e' } as CSSProperties
+  // The ink (the colour as text) needs a lighter shade on the dark background, so it is set per mode.
+  const teal = { '--primary': '#0f766e', '--primary-shadow': '#115e59', '--ring': '#0f766e' } as CSSProperties
   return (
     <div className="flex flex-wrap items-center gap-6">
       <Button>Purple</Button>
-      <div style={teal} className="flex flex-wrap items-center gap-3">
+      <div style={teal} className="flex flex-wrap items-center gap-3 [--primary-ink:#0f766e] dark:[--primary-ink:#5eead4]">
         <Button>Teal</Button>
         <a href="#teal" className="font-bold text-primary-ink">
           A teal link

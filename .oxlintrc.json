@@ -9,6 +9,8 @@
   "ignorePatterns": ["storybook-static/**", "node_modules/**"],
   "rules": {
     "react/rules-of-hooks": "error",
+    // A scrolling region has to be focusable for keyboard users (axe: scrollable-region-focusable), with role="region" and a name.
+    "jsx-a11y/no-noninteractive-tabindex": ["error", { "roles": ["tabpanel", "region"] }],
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
     "typescript/no-floating-promises": "error",

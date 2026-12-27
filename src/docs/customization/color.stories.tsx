@@ -74,7 +74,9 @@ function StatusColours() {
                   <span className="text-sm font-bold" style={{ color: ink }}>
                     -ink {ratio(ink, background)}
                   </span>
-                  <span className="text-xs opacity-70">on a card {ratio(ink, card)}</span>
+                  <span className="text-xs" style={{ color: value('muted-foreground', mode) }}>
+                    on a card {ratio(ink, card)}
+                  </span>
                 </div>
               )
             })}
