@@ -26,6 +26,8 @@ const meta = {
     hour12: false,
     seconds: false,
     minuteStep: 1,
+    min: undefined,
+    max: undefined,
     size: 'medium',
     disabled: false,
     error: false,
@@ -54,6 +56,24 @@ export const Steps: Story = {
     <div className="flex flex-wrap gap-4">
       <Controlled label="Class starts" minuteStep={15} value="19:00" />
       <Controlled label="Track length" seconds secondStep={5} value="00:03:45" />
+    </div>
+  ),
+}
+
+export const MinAndMax: Story = {
+  name: 'Minimum and maximum',
+  render: () => (
+    <div className="flex flex-wrap gap-4">
+      <Controlled
+        label="Class starts"
+        min="18:00"
+        max="22:00"
+        minuteStep={15}
+        value="19:00"
+        helperText="Evening classes, 18:00 to 22:00."
+      />
+      <Controlled label="Party ends" min="22:00" max="04:00" minuteStep={30} value="02:00" helperText="Late night, 22:00 to 04:00." />
+      <Controlled label="Doors open" min="20:00" max="23:00" value="23:30" />
     </div>
   ),
 }

@@ -34,6 +34,15 @@ export type TimeFieldProps = FieldOwnProps & {
   minuteStep?: number
   /** Seconds offered in the picker. */
   secondStep?: number
+  /**
+   * Earliest time that can be picked, `HH:mm` (inclusive). With `max` earlier than `min` the range crosses midnight:
+   * `min="22:00" max="02:00"` allows 22:00 to 02:00.
+   */
+  min?: IsoTime
+  /** Latest time that can be picked, `HH:mm` (inclusive). */
+  max?: IsoTime
+  /** Message shown when the time is outside `min` and `max`, which also blocks form submission. */
+  outOfRangeText?: (min: string, max: string) => string
   /** Locale of the time shown in the field. */
   locale?: string
   disabled?: boolean
@@ -49,6 +58,16 @@ export type TimeFieldProps = FieldOwnProps & {
 }
 
 type Column = { key: 'h' | 'm' | 's' | 'p'; label: string; options: { value: number; text: string }[] }
+
+const toSeconds = (time: IsoTime) => {
+  const [h, m, s] = timeParts(time)
+  return h * 3600 + m * 60 + s
+}
+
+/** Whether a span of seconds of the day [from, to] has any second inside min–max (which may cross midnight). */
+function overlaps(from: number, to: number, min: number, max: number) {
+  return min <= max ? to >= min && from <= max : to >= min || from <= max
+}
 
 const range = (count: number, step = 1) => Array.from({ length: Math.ceil(count / step) }, (_, i) => i * step)
 const two = (n: number) => String(n).padStart(2, '0')
@@ -70,6 +89,9 @@ export function TimeField({
   seconds = false,
   minuteStep = 1,
   secondStep = 1,
+  min,
+  max,
+  outOfRangeText = (from, to) => `Choose a time between ${from} and ${to}.`,
   locale = 'en',
   disabled,
   placeholder,
@@ -86,6 +108,20 @@ export function TimeField({
   const rootRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
+
+  // Seconds of the day of the limits; a missing limit is the start or the end of the day.
+  const minS = min ? toSeconds(min) : 0
+  const maxS = max ? toSeconds(max) : 86399
+  const limited = min !== undefined || max !== undefined
+  const allows = (from: number, to = from) => !limited || overlaps(from, to, minS, maxS)
+  const outOfRange = value !== null && !allows(toSeconds(value))
+  const rangeText = () =>
+    outOfRangeText(formatTime(min ?? '00:00', locale, { hour12, seconds }), formatTime(max ?? '23:59', locale, { hour12, seconds }))
+
+  // An out-of-range time blocks the form like a native constraint.
+  useEffect(() => {
+    inputRef.current?.setCustomValidity(outOfRange ? rangeText() : '')
+  })
 
   const commit = () => {
     if (draft === null) return
@@ -128,6 +164,29 @@ export function TimeField({
         ]
       : []),
   ]
+  // Whether an option can be picked, given the parts already chosen: an hour or minute stays available while any
+  // second inside it is in range.
+  const [ch0, cm0] = value ? timeParts(value) : [-1, -1]
+  const optionAllowed = (key: Column['key'], option: number) => {
+    if (!limited) return true
+    if (key === 'h') {
+      const hour = hour12 ? option + (ch0 >= 12 ? 12 : 0) : option
+      return allows(hour * 3600, hour * 3600 + 3599)
+    }
+    if (key === 'p') return allows(option * 43200, option * 43200 + 43199)
+    if (ch0 === -1) return true
+    if (key === 'm') return allows(ch0 * 3600 + option * 60, ch0 * 3600 + option * 60 + 59)
+    return allows(ch0 * 3600 + cm0 * 60 + option)
+  }
+
+  /** The time itself when allowed, otherwise the closer limit (a picked hour keeps its place in the range). */
+  const clamp = (time: IsoTime): IsoTime => {
+    const t = toSeconds(time)
+    if (allows(t)) return time
+    const distance = (a: number, b: number) => Math.min(Math.abs(a - b), 86400 - Math.abs(a - b))
+    return distance(t, minS) <= distance(t, maxS) ? (min ?? '00:00') : (max ?? '23:59')
+  }
+
   const selectedIn = (key: Column['key']) =>
     key === 'h' ? (hour12 ? (h === -1 ? -1 : h % 12) : h) : key === 'm' ? m : key === 's' ? s : h === -1 ? -1 : h >= 12 ? 1 : 0
 
@@ -142,7 +201,7 @@ export function TimeField({
           : key === 's'
             ? toIsoTime(ch, cm, picked)
             : toIsoTime((ch % 12) + (picked === 1 ? 12 : 0), cm, seconds ? cs : undefined)
-    onChange(next)
+    onChange(clamp(next))
   }
 
   // On open, scroll each column to its selected option (inside the column, not the page).
@@ -162,16 +221,19 @@ export function TimeField({
       option?.focus()
       option?.scrollIntoView({ block: 'nearest' })
     }
-    const move = (to: number) => {
+    // Moves to the nearest option that can be picked, in the direction of travel; stays put when there is none.
+    const move = (to: number, step: 1 | -1) => {
       event.preventDefault()
-      const at = Math.max(0, Math.min(options.length - 1, to))
+      let at = Math.max(0, Math.min(options.length - 1, to))
+      while (at >= 0 && at < options.length && !optionAllowed(columns[column].key, options[at].value)) at += step
+      if (at < 0 || at >= options.length) return
       pick(columns[column].key, options[at].value)
       focusOption(lists[column], at)
     }
-    if (event.key === 'ArrowDown') move(index + 1)
-    else if (event.key === 'ArrowUp') move(index - 1)
-    else if (event.key === 'Home') move(0)
-    else if (event.key === 'End') move(options.length - 1)
+    if (event.key === 'ArrowDown') move(index + 1, 1)
+    else if (event.key === 'ArrowUp') move(index - 1, -1)
+    else if (event.key === 'Home') move(0, 1)
+    else if (event.key === 'End') move(options.length - 1, -1)
     else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault()
       const target = lists[column + (event.key === 'ArrowRight' ? 1 : -1)]
@@ -179,7 +241,7 @@ export function TimeField({
       selected?.focus()
     } else if (event.key === ' ') {
       event.preventDefault()
-      pick(columns[column].key, options[index].value)
+      if (optionAllowed(columns[column].key, options[index].value)) pick(columns[column].key, options[index].value)
     } else if (event.key === 'Enter' || event.key === 'Escape') {
       event.preventDefault()
       close(true)
@@ -190,8 +252,8 @@ export function TimeField({
     <Field
       label={label}
       hideLabel={hideLabel}
-      helperText={helperText}
-      error={error}
+      helperText={outOfRange ? rangeText() : helperText}
+      error={error || outOfRange}
       required={required}
       fullWidth={fullWidth}
       className={className}
@@ -208,7 +270,7 @@ export function TimeField({
               disabled={disabled}
               required={required}
               placeholder={placeholder ?? (hour12 ? '9:30 PM' : '21:30')}
-              aria-invalid={error || undefined}
+              aria-invalid={error || outOfRange || undefined}
               aria-describedby={describedBy}
               value={draft ?? shown}
               onChange={(event) => setDraft(event.target.value)}
@@ -260,17 +322,23 @@ export function TimeField({
                     >
                       {column.options.map((option, index) => {
                         const isSelected = option.value === selected
+                        const allowed = optionAllowed(column.key, option.value)
                         return (
                           <div
                             key={option.value}
                             role="option"
                             aria-selected={isSelected}
+                            aria-disabled={!allowed || undefined}
                             tabIndex={index === focusAt ? 0 : -1}
-                            onClick={() => pick(column.key, option.value)}
+                            onClick={() => allowed && pick(column.key, option.value)}
                             onKeyDown={(event) => onOptionKey(event, columnIndex, index)}
                             className={cn(
                               'flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-xl text-sm font-bold tabular-nums transition-colors outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
-                              isSelected ? 'bg-primary text-primary-foreground' : 'hover:bg-accent',
+                              isSelected
+                                ? 'bg-primary text-primary-foreground'
+                                : allowed
+                                  ? 'hover:bg-accent'
+                                  : 'cursor-not-allowed opacity-40',
                             )}
                           >
                             {option.text}
@@ -285,6 +353,10 @@ export function TimeField({
                 <Button
                   size="small"
                   variant="ghost"
+                  disabled={(() => {
+                    const now = new Date()
+                    return !allows(now.getHours() * 3600 + now.getMinutes() * 60)
+                  })()}
                   onClick={() => {
                     const now = new Date()
                     onChange(toIsoTime(now.getHours(), now.getMinutes(), seconds ? now.getSeconds() : undefined))

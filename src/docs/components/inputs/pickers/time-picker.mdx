@@ -32,6 +32,14 @@ The value is always `HH:mm` on a 24-hour clock (`HH:mm:ss` with `seconds`), with
 
 <Canvas of={TimePickerStories.Steps} />
 
+## Minimum and maximum
+
+`min` and `max` (`HH:mm`, both inclusive) limit the times that can be picked. In the picker, hours, minutes and AM or PM that have no time inside the range are disabled and skipped by the arrow keys, and a pick that would leave the range moves to the closer limit. Now is disabled when the current time is outside. A time typed outside the range stays in the field, shows `outOfRangeText` ("Choose a time between 18:00 and 22:00."), marks the field invalid and blocks form submission until it is fixed.
+
+When `max` is earlier than `min`, the range crosses midnight: `min="22:00" max="04:00"` allows 22:00 to 04:00, as for a party that ends the next morning.
+
+<Canvas of={TimePickerStories.MinAndMax} />
+
 ## States
 
 Like the other fields: `helperText`, `error`, `disabled` and `required`.
@@ -44,7 +52,7 @@ For a date and a time together, use `DateTimeField` on the [Date Picker](?path=/
 
 ## Accessibility
 
-The field is a text input: type the time, Enter commits it, and Alt+↓ opens the list. The button next to it is named by `openLabel` ("Choose a time") and opens a `role="dialog"` with one `role="listbox"` per column (Hours, Minutes, Seconds, AM or PM). In a column, ↑/↓ move, Home/End jump, ←/→ go to the next column, Space picks, and Enter or Esc close and return the focus to the field. Errors and helper text are linked with `aria-invalid` and `aria-describedby`.
+The field is a text input: type the time, Enter commits it, and Alt+↓ opens the list. The button next to it is named by `openLabel` ("Choose a time") and opens a `role="dialog"` with one `role="listbox"` per column (Hours, Minutes, Seconds, AM or PM). In a column, ↑/↓ move, Home/End jump, ←/→ go to the next column, Space picks, and Enter or Esc close and return the focus to the field. Errors and helper text are linked with `aria-invalid` and `aria-describedby`. With `min` and `max`, options outside the range are `aria-disabled`, and a typed time outside it is read as invalid with the `outOfRangeText` message.
 
 ### Keyboard
 
