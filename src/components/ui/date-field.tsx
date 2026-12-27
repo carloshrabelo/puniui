@@ -1,5 +1,5 @@
 import { type KeyboardEvent, type ReactNode, type RefObject, useCallback, useEffect, useId, useRef, useState } from 'react'
-import { useMediaQuery, XL_QUERY } from '../../hooks/use-media-query'
+import { useMediaQuery } from '../../hooks/use-media-query'
 import {
   formatMonthName,
   formatPeriod,
@@ -14,6 +14,7 @@ import { cn } from '../../lib/utils'
 import { BottomSheet } from './bottom-sheet'
 import { IconButton } from './button'
 import { CalendarPicker, type CalendarPickerProps } from './calendar-picker'
+import { DATE_POPOVER_QUERY, DatePicker } from './date-picker'
 import { Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { CalendarIcon, CaretLeftIcon, CaretRightIcon } from './icons'
 import { TimeField, type TimeFieldProps } from './time-field'
@@ -31,11 +32,11 @@ export type PickerPopupProps = {
 }
 
 /**
- * The layer of every picker: a popover under the button from `xl` up (Esc or a click outside closes it), and a bottom
- * sheet below that.
+ * The layer of the period pickers: a popover under the button from 576px up (Esc or a click outside closes it), and a
+ * bottom sheet below that.
  */
 export function PickerPopup({ onClose, containerRef, label = 'Choose', popoverClassName, children }: PickerPopupProps) {
-  const isXl = useMediaQuery(XL_QUERY)
+  const isXl = useMediaQuery(DATE_POPOVER_QUERY)
 
   useEffect(() => {
     if (!isXl) return
@@ -189,24 +190,32 @@ export type DateFieldProps = PickerOptions &
     className?: string
   }
 
-/** A date in a button that looks like a field ("Wed, 12/16/2026") and opens the calendar. */
-export function DateField({ value, onChange, locale, weekStartsOn, today, previousMonthLabel, nextMonthLabel, ...field }: DateFieldProps) {
-  const options = { locale, weekStartsOn, today, previousMonthLabel, nextMonthLabel }
+/**
+ * A date in a button that looks like a field ("Wed, 12/16/2026") and opens the calendar. A `DatePicker` with
+ * `trigger="button"`, kept for its simpler `value` and `onChange`.
+ */
+export function DateField({
+  value,
+  onChange,
+  locale = 'en',
+  weekStartsOn = 1,
+  today,
+  previousMonthLabel,
+  nextMonthLabel,
+  ...field
+}: DateFieldProps) {
   return (
-    <TriggerField
+    <DatePicker
       {...field}
+      trigger="button"
       value={value}
-      display={formatShortDate(value, locale ?? 'en')}
-      renderPopup={(close, containerRef) => (
-        <DatePickerPopup
-          label={popupName(field.label, 'Choose a date')}
-          value={value}
-          onSelect={onChange}
-          onClose={close}
-          containerRef={containerRef}
-          {...options}
-        />
-      )}
+      onChange={(next) => next && onChange(next)}
+      locale={locale}
+      firstWeekday={weekStartsOn}
+      today={today}
+      previousMonthLabel={previousMonthLabel}
+      nextMonthLabel={nextMonthLabel}
+      dateFormat={formatShortDate}
     />
   )
 }

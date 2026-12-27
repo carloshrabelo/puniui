@@ -136,3 +136,101 @@ export function formatTime(time: IsoTime, locale: string, options: { hour12?: bo
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(2000, 0, 1, h, m, s)))
 }
+
+/** True when the text is a real calendar day written as `YYYY-MM-DD`. */
+export function isIsoDate(text: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false
+  return noonUtc(text).toISOString().slice(0, 10) === text
+}
+
+/** `YYYY-MM-DD` from a year, a month (1–12) and a day, or null when that day does not exist. */
+export function isoFromParts(year: number, month: number, day: number): IsoDate | null {
+  const text = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+  return isIsoDate(text) ? text : null
+}
+
+/** The day of the week, 0 = Sunday … 6 = Saturday. */
+export const dayOfWeek = (day: IsoDate) => noonUtc(day).getUTCDay()
+
+/** First day of the week in the locale's calendar (0 = Sunday … 6 = Saturday), or Monday when the browser can't tell. */
+export function localeFirstWeekday(locale: string): number {
+  try {
+    const info = new Intl.Locale(locale) as Intl.Locale & {
+      getWeekInfo?: () => { firstDay: number }
+      weekInfo?: { firstDay: number }
+    }
+    const firstDay = info.getWeekInfo?.().firstDay ?? info.weekInfo?.firstDay
+    // Intl counts 1 = Monday … 7 = Sunday.
+    if (firstDay) return firstDay % 7
+  } catch {
+    // An unknown locale: use the default.
+  }
+  return 1
+}
+
+/** How the locale writes a day with digits: the order of day, month and year, and the separator ("dd/mm/yyyy"). */
+export type DatePattern = { order: ('day' | 'month' | 'year')[]; separator: string }
+
+export function localeDatePattern(locale: string): DatePattern {
+  const parts = new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' }).formatToParts(
+    noonUtc('2026-12-31'),
+  )
+  const order = parts
+    .filter((part) => part.type === 'day' || part.type === 'month' || part.type === 'year')
+    .map((part) => part.type) as DatePattern['order']
+  const separator = parts.find((part) => part.type === 'literal')?.value.trim() || '/'
+  return { order: order.length === 3 ? order : ['month', 'day', 'year'], separator }
+}
+
+/** The input mask for the locale's numeric dates, e.g. "99/99/9999" or "9999-99-99". */
+export function localeDateMask(locale: string): string {
+  const { order, separator } = localeDatePattern(locale)
+  return order.map((part) => (part === 'year' ? '9999' : '99')).join(separator.replace(/[9A*\\]/g, (char) => `\\${char}`))
+}
+
+/** "DD/MM/YYYY", the hint for the locale's numeric dates. */
+export function localeDatePlaceholder(locale: string): string {
+  const { order, separator } = localeDatePattern(locale)
+  return order.map((part) => (part === 'year' ? 'YYYY' : part === 'month' ? 'MM' : 'DD')).join(separator)
+}
+
+/** The day in the locale's numeric format, as the mask writes it: "31/12/2026". */
+export function formatNumericDate(day: IsoDate, locale: string): string {
+  const { order, separator } = localeDatePattern(locale)
+  const values = { year: day.slice(0, 4), month: day.slice(5, 7), day: day.slice(8, 10) }
+  return order.map((part) => values[part]).join(separator)
+}
+
+/**
+ * Reads a typed day: `YYYY-MM-DD`, or the locale's numeric format with a four-digit year ("31/12/2026" in en-GB,
+ * "12/31/2026" in en-US). Returns null when it is not a real day.
+ */
+export function parseDate(text: string, locale: string): IsoDate | null {
+  const trimmed = text.trim()
+  if (isIsoDate(trimmed)) return trimmed
+  const numbers = trimmed.match(/\d+/g)
+  if (!numbers || numbers.length !== 3) return null
+  const { order } = localeDatePattern(locale)
+  const values: Record<string, number> = {}
+  order.forEach((part, i) => (values[part] = Number(numbers[i])))
+  if (String(values.year).length !== 4) return null
+  return isoFromParts(values.year, values.month, values.day)
+}
+
+/** How a picker shows a day: `Intl.DateTimeFormat` options, or a function. */
+export type DateFormat = Intl.DateTimeFormatOptions | ((day: IsoDate, locale: string) => string)
+
+/** The day in the given format; "Dec 31, 2026" by default. */
+export function formatDate(day: IsoDate, locale: string, dateFormat: DateFormat = { dateStyle: 'medium' }): string {
+  if (typeof dateFormat === 'function') return dateFormat(day, locale)
+  return format(day, locale, dateFormat)
+}
+
+/** "Dec 23 – 28, 2026": two days as one range, in the given format. */
+export function formatDateRange(start: IsoDate, end: IsoDate, locale: string, dateFormat: DateFormat = { dateStyle: 'medium' }): string {
+  if (typeof dateFormat === 'function') return `${dateFormat(start, locale)} – ${dateFormat(end, locale)}`
+  return new Intl.DateTimeFormat(locale, { ...dateFormat, timeZone: 'UTC' }).formatRange(noonUtc(start), noonUtc(end))
+}
+
+/** Last day of the day's month. */
+export const monthEnd = (day: IsoDate): IsoDate => addDays(shiftMonth(day, 1), -1)
