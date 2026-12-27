@@ -23,14 +23,16 @@ The accents only change five tokens (`--primary`, `--primary-foreground`, `--pri
 
 ## Event agenda
 
-The Lisbon Dance agenda as a phone app, in a phone-sized frame that scrolls on its own. Pick a day in the week strip, filter by style, open the filters, save events with the heart, and switch tabs at the bottom.
+The Lisbon Dance agenda as a phone app, like the one at [lisbondance.com](https://lisbondance.com/). On a phone it fills the width; on a wider screen it sits in a phone frame. The top bar and the week strip stay put while the events scroll under them, and the bottom navigation stays at the bottom. Try the search, the filters, a tap on a card, the heart, the speed dial and the tabs.
 
 <Story of={ShowcaseStories.EventAgenda} />
 
-- **Top**: an [App Bar](?path=/docs/components-surfaces-app-bar--docs) with a filter button that opens a [Bottom Sheet](?path=/docs/components-navigation-drawer--docs) with a [Switch](?path=/docs/components-inputs-selection-switch--docs) and a [Radio Group](?path=/docs/components-inputs-selection-radio-group--docs); a badge counts the active filters.
-- **Days and styles**: a week strip of pressed buttons, and style [Chips](?path=/docs/components-data-display-chip--docs) that toggle.
-- **Events**: [Cards](?path=/docs/components-surfaces-card--docs) with the time, the venue and the prices as [Tags](?path=/docs/components-data-display-tag--docs), and [Empty](?path=/docs/components-data-display-empty--docs) with a reset when nothing matches.
-- **Actions**: a [Speed Dial](?path=/docs/components-navigation-speed-dial--docs) and a [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs) placed in the frame (`fixed={false}`) that switches between Agenda, Map, Saved and Profile.
+- **Top**: an [App Bar](?path=/docs/components-surfaces-app-bar--docs) with a search that opens a [Text Field](?path=/docs/components-inputs-text-numbers-text-field--docs) and marks what matched with [Highlight](?path=/docs/components-data-display-highlight--docs), and a filter button whose badge counts the active filters.
+- **Week**: a strip of days that scrolls sideways with snap points, marks today and the days with events, and moves to another week with the arrows (with [Skeleton](?path=/docs/components-feedback-skeleton--docs) cards while it loads). Picking a day scrolls the list to it, and scrolling the list picks the day under the sticky day headers ("Tonight", "Tomorrow", then dates).
+- **Styles**: one row of style [Chips](?path=/docs/components-data-display-chip--docs) with an emoji and a colour each, scrolling sideways and fading at the edges.
+- **Events**: [Cards](?path=/docs/components-surfaces-card--docs) with a cover, a "Tonight", "Starting soon" or "Sold out" badge, the host, the venue and its neighbourhood, member and non-member prices as [Tags](?path=/docs/components-data-display-tag--docs), and the people going as an [Avatar](?path=/docs/components-data-display-avatar--docs) group. The title is the button that opens the details; the heart saves, with a [Snackbar](?path=/docs/components-feedback-snackbar--docs) that can undo it. [Empty](?path=/docs/components-data-display-empty--docs) clears the filters when nothing matches.
+- **Sheets**: [Bottom Sheets](?path=/docs/components-navigation-drawer--docs) for the details (description, a small map, add to calendar, share, buy a ticket), the filters (styles, free only with a [Switch](?path=/docs/components-inputs-selection-switch--docs), a maximum price [Slider](?path=/docs/components-inputs-selection-slider--docs), the time of day as a [Segmented](?path=/docs/components-inputs-buttons-toggle-button--docs) control and the neighbourhood as a [Select](?path=/docs/components-inputs-selection-select--docs), with the number of events they leave on the button) and the suggestion forms.
+- **Tabs**: a [Bottom Navigation](?path=/docs/components-navigation-bottom-navigation--docs) placed in the frame (`fixed={false}`) between the agenda, a map of Lisbon whose pins and neighbourhood buttons pick the events listed under it, the saved events and a profile with the favourite styles and notification switches. On the agenda, a [Speed Dial](?path=/docs/components-navigation-speed-dial--docs) suggests an event or a venue, or shares the week.
 
 ## Booking checkout
 
