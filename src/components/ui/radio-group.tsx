@@ -85,7 +85,9 @@ export function RadioGroup<T extends string>({
   const autoName = useId()
   const helperId = `${autoName}-helper`
   return (
+    // role="radiogroup" (not the fieldset's implicit group) is what allows aria-required and aria-invalid.
     <fieldset
+      role="radiogroup"
       disabled={disabled}
       aria-describedby={helperText ? helperId : undefined}
       aria-invalid={error || undefined}

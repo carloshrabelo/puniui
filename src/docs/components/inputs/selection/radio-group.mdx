@@ -28,7 +28,7 @@ With `error`, the rings and the helper text turn red.
 
 ## Accessibility
 
-The group is a `<fieldset>` with the label as its `<legend>`, and each option a native radio button. Tab enters the group at the chosen option and the arrow keys move between options. A single `Radio` is exported too, for layouts the group does not cover.
+The group is a `<fieldset role="radiogroup">` with the label as its `<legend>` (the role lets it carry `aria-required` and `aria-invalid`), and each option a native radio button. Tab enters the group at the chosen option and the arrow keys move between options. A single `Radio` is exported too, for layouts the group does not cover.
 
 With more than five or six options, a [Select](?path=/docs/components-inputs-selection-select--docs) takes less room. To pick among two or three options in a toolbar, see [Toggle Button](?path=/docs/components-inputs-buttons-toggle-button--docs).
 

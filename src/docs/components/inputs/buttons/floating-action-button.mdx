@@ -32,7 +32,7 @@ With `variant="extended"`, the label shows next to the icon. A round button uses
 
 ## Badge
 
-`badge` puts a small counter on the corner. It is decorative, so say it in `label` too ("Filters (3 on)").
+`badge` puts a small counter on the corner, and is added to the name: `label="Filters" badge={3}` reads "Filters, 3". `badgeLabel` changes what screen readers hear for it ("Filters, 3 on").
 
 <Canvas of={FabStories.Badge} />
 
@@ -60,7 +60,7 @@ To offer a few related actions from one button, use a [Speed Dial](?path=/docs/c
 
 ## Accessibility
 
-A round FAB has no visible text, so its `label` is its accessible name; an extended FAB is named by its text. The icon is decorative. A badge on a FAB should also be in the label ("Messages, 3 new"). `FabBar` collapses into a FAB as you scroll; it is a `role="group"` named by its `label`. The show and hide animations stop with reduced motion. Keep a FAB clear of content it could cover at the bottom of the page.
+A round FAB has no visible text, so its `label` is its accessible name; an extended FAB is named by its text. The icon is decorative. The name is built from the content: the label (read but not shown on a round FAB), then the badge or its `badgeLabel`, so the visible count is always part of the name. `FabBar` collapses into a FAB as you scroll; it is a `role="group"` named by its `label`. The show and hide animations stop with reduced motion. Keep a FAB clear of content it could cover at the bottom of the page.
 
 ## API
 

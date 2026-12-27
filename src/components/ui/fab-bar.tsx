@@ -10,12 +10,14 @@ export type FabBarProps = {
   children: ReactNode
   /** Icon of the floating button the bar turns into. */
   icon: ReactNode
-  /** Name of the floating button, e.g. "Show calendars (3 on)". */
+  /** Name of the floating button, e.g. "Show calendars"; the badge is added to it. */
   openLabel: string
   /** Name of the button that hides the bar. */
   closeLabel?: string
   /** Counter on the floating button, e.g. how many filters are on. */
   badge?: ReactNode
+  /** What screen readers hear for the badge, e.g. "3 on". */
+  badgeLabel?: string
   fabColor?: FabProps['color']
   /** Open (the bar) or closed (the floating button). Leave it out to let the component keep it. */
   open?: boolean
@@ -38,6 +40,7 @@ export function FabBar({
   openLabel,
   closeLabel = 'Hide',
   badge,
+  badgeLabel,
   fabColor,
   open: controlled,
   defaultOpen = true,
@@ -70,6 +73,7 @@ export function FabBar({
           label={openLabel}
           icon={icon}
           badge={badge}
+          badgeLabel={badgeLabel}
           color={fabColor}
           aria-expanded={false}
           onClick={() => set(true)}

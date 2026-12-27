@@ -5,7 +5,7 @@ import { buttonVariants, colorVars } from './button'
 import { usePresence } from '../../hooks/use-presence'
 
 export type FabProps = Omit<ComponentProps<'button'>, 'color' | 'children'> & {
-  /** Accessible name and tooltip of a round button; the visible text of an extended one. Include what the badge says. */
+  /** Accessible name and tooltip of a round button; the visible text of an extended one. The badge is added to the name. */
   label: string
   icon: ReactNode
   /** Round with only the icon (default), or a pill with the icon and the label. */
@@ -13,8 +13,10 @@ export type FabProps = Omit<ComponentProps<'button'>, 'color' | 'children'> & {
   /** `default` is the white secondary look; the others fill the button with the colour. */
   color?: 'default' | keyof typeof colorVars
   size?: 'small' | 'medium' | 'large'
-  /** A small counter on the corner, e.g. how many filters are on. Decorative: say it in `label` too. */
+  /** A small counter on the corner, e.g. how many filters are on. It is part of the name: "Filters, 3". */
   badge?: ReactNode
+  /** What screen readers hear for the badge instead of its text, e.g. "3 on" for a badge showing 3. */
+  badgeLabel?: string
 }
 
 const circular = { small: 'size-10 p-0', medium: 'size-14 p-0', large: 'size-16 p-0' }
@@ -31,6 +33,7 @@ export function Fab({
   color = 'primary',
   size = 'medium',
   badge,
+  badgeLabel,
   type = 'button',
   className,
   ...props
@@ -40,7 +43,6 @@ export function Fab({
   return (
     <button
       type={type}
-      aria-label={round ? label : undefined}
       title={round ? label : undefined}
       className={cn(
         buttonVariants({ variant: plain ? 'secondary' : 'primary', color: plain ? undefined : color }),
@@ -54,14 +56,18 @@ export function Fab({
       {...props}
     >
       <span className="inline-flex shrink-0">{icon}</span>
-      {!round && label}
+      {/* The name is the label then the badge, built from the content so the visible count is part of it. */}
+      {round ? <span className="sr-only">{label}</span> : label}
       {badge !== undefined && (
-        <span
-          aria-hidden="true"
-          className="absolute -top-1 -right-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-card bg-badge px-1 text-xs font-extrabold text-badge-foreground tabular-nums"
-        >
-          {badge}
-        </span>
+        <>
+          <span className="sr-only">, {badgeLabel}</span>
+          <span
+            aria-hidden={badgeLabel ? true : undefined}
+            className="absolute -top-1 -right-1 inline-flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-card bg-badge px-1 text-xs font-extrabold text-badge-foreground tabular-nums"
+          >
+            {badge}
+          </span>
+        </>
       )}
     </button>
   )

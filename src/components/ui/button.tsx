@@ -127,8 +127,8 @@ export function Button(props: ButtonProps) {
   const content = (
     <>
       {showStart && <span className="inline-flex shrink-0">{showStart}</span>}
-      {/* Centered loading keeps the text in place (invisible) so the button keeps its width. */}
-      <span className={cn('inline-flex items-center', centered && 'invisible')}>{children}</span>
+      {/* Centered loading keeps the text in place, transparent, so the button keeps its width and its accessible name. */}
+      <span className={cn('inline-flex items-center', centered && 'opacity-0')}>{children}</span>
       {showEnd && <span className="inline-flex shrink-0">{showEnd}</span>}
       {centered && <span className="absolute inset-0 inline-flex items-center justify-center">{indicator}</span>}
     </>

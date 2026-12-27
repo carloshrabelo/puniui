@@ -1,4 +1,4 @@
-import type { HTMLAttributes, ReactNode, TdHTMLAttributes, ThHTMLAttributes } from 'react'
+import { type HTMLAttributes, type ReactNode, type TdHTMLAttributes, type ThHTMLAttributes, useCallback, useId, useState } from 'react'
 import { cn } from '../../lib/utils'
 import { focusRing } from './button'
 
@@ -31,8 +31,31 @@ export function Table({
   children,
   ...props
 }: TableProps) {
+  const captionId = useId()
+  // When the table does not fit and its frame scrolls, the frame becomes a named, focusable region, so keyboard users can
+  // scroll it too. A table that fits adds no tab stop.
+  const [scrolls, setScrolls] = useState(false)
+  const frameRef = useCallback((frame: HTMLDivElement | null) => {
+    if (!frame) return
+    const check = () => setScrolls(frame.scrollWidth > frame.clientWidth || frame.scrollHeight > frame.clientHeight)
+    const observer = new ResizeObserver(check)
+    observer.observe(frame)
+    if (frame.firstElementChild) observer.observe(frame.firstElementChild)
+    return () => observer.disconnect()
+  }, [])
   return (
-    <div className={cn('overflow-auto rounded-2xl border-2 border-b-4 border-border bg-card text-card-foreground', containerClassName)}>
+    <div
+      ref={frameRef}
+      role={scrolls ? 'region' : undefined}
+      // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrolling region must be focusable (axe: scrollable-region-focusable)
+      tabIndex={scrolls ? 0 : undefined}
+      aria-labelledby={scrolls && caption !== undefined ? captionId : undefined}
+      className={cn(
+        'overflow-auto rounded-2xl border-2 border-b-4 border-border bg-card text-card-foreground',
+        focusRing,
+        containerClassName,
+      )}
+    >
       <table
         data-size={size}
         data-sticky={stickyHeader || undefined}
@@ -46,7 +69,9 @@ export function Table({
         {...props}
       >
         {caption !== undefined && (
-          <caption className={cn('px-4 py-3 text-left font-display text-lg font-bold', !showCaption && 'sr-only')}>{caption}</caption>
+          <caption id={captionId} className={cn('px-4 py-3 text-left font-display text-lg font-bold', !showCaption && 'sr-only')}>
+            {caption}
+          </caption>
         )}
         {children}
       </table>

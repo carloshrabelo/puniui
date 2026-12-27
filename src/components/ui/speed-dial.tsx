@@ -157,7 +157,7 @@ export function SpeedDial({
               onClick={() => !action.disabled && run(action)}
               className={cn(
                 'cursor-pointer rounded-lg border-2 border-border bg-card px-2 py-1 text-sm font-bold whitespace-nowrap text-card-foreground shadow-md',
-                action.disabled && 'cursor-not-allowed opacity-60',
+                action.disabled && 'cursor-not-allowed text-muted-foreground',
               )}
             >
               {action.label}

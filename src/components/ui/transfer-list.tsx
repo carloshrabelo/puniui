@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { cn } from '../../lib/utils'
 import { IconButton } from './button'
+import { VisuallyHidden } from './visually-hidden'
 import { Checkbox } from './checkbox'
 import { CaretDoubleLeftIcon, CaretDoubleRightIcon, CaretLeftIcon, CaretRightIcon } from './icons'
 
@@ -14,6 +15,8 @@ export type TransferListProps = {
   leftTitle?: string
   rightTitle?: string
   labels?: { moveAllRight?: string; moveRight?: string; moveLeft?: string; moveAllLeft?: string; selectAll?: string }
+  /** What screen readers hear after a move, e.g. "2 items moved to Chosen". */
+  movedText?: (count: number, to: string) => string
   className?: string
 }
 
@@ -33,8 +36,11 @@ export function TransferList({
   leftTitle = 'Choices',
   rightTitle = 'Chosen',
   labels,
+  movedText = (count, to) => `${count} ${count === 1 ? 'item' : 'items'} moved to ${to}`,
   className,
 }: TransferListProps) {
+  // The last move, read by screen readers from a polite live region: the buttons give no other sign that it worked.
+  const [announcement, setAnnouncement] = useState('')
   const text = { ...defaultLabels, ...labels }
   const [checked, setChecked] = useState<string[]>([])
   const left = items.filter((item) => !chosen.includes(item.value))
@@ -48,6 +54,7 @@ export function TransferList({
         : chosen.filter((v) => !values.includes(v)),
     )
     setChecked((current) => current.filter((v) => !values.includes(v)))
+    setAnnouncement(movedText(values.length, toRight ? rightTitle : leftTitle))
   }
   const toggle = (value: string) =>
     setChecked((current) => (current.includes(value) ? current.filter((v) => v !== value) : [...current, value]))
@@ -141,6 +148,7 @@ export function TransferList({
         />
       </div>
       {list(rightTitle, right)}
+      <VisuallyHidden role="status">{announcement}</VisuallyHidden>
     </div>
   )
 }

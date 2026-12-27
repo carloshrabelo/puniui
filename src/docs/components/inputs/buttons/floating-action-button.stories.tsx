@@ -73,8 +73,8 @@ export const Positioned: Story = {
 export const Badge: Story = {
   render: () => (
     <div className="flex items-center gap-4 pt-2 pb-1">
-      <Fab label="Filters (3 on)" badge={3} icon={<FunnelIcon weight="bold" className="size-6" />} />
-      <Fab label="Filters (12 on)" badge={12} color="default" icon={<FunnelIcon weight="bold" className="size-6" />} />
+      <Fab label="Filters" badge={3} badgeLabel="3 on" icon={<FunnelIcon weight="bold" className="size-6" />} />
+      <Fab label="Filters" badge={12} badgeLabel="12 on" color="default" icon={<FunnelIcon weight="bold" className="size-6" />} />
     </div>
   ),
 }
@@ -105,7 +105,13 @@ export const BackToTop: Story = {
     const scroller = useRef<HTMLDivElement>(null)
     return (
       <div className="relative">
-        <div ref={scroller} className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card p-4">
+        <div
+          ref={scroller}
+          tabIndex={0}
+          role="region"
+          aria-label="Event list"
+          className="h-72 overflow-y-auto rounded-2xl border-2 border-border bg-card p-4"
+        >
           {Array.from({ length: 30 }, (_, index) => (
             <p key={index} className="m-0 py-2 text-sm">
               Event {index + 1}: social dance at 22:00

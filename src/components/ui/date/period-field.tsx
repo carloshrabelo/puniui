@@ -57,20 +57,21 @@ export function PeriodPicker({
 
   const year = Number(shown.slice(0, 4))
   const firstYear = year - (year % 12)
-  const items: { start: IsoDate; label: string; name: string }[] =
+  // `hint` is read after the visible label (the year of a month or quarter), so the name starts with what is shown.
+  const items: { start: IsoDate; label: string; hint?: string }[] =
     period === 'month'
       ? Array.from({ length: 12 }, (_, i) => {
           const start = `${year}-${String(i + 1).padStart(2, '0')}-01`
-          return { start, label: formatMonthName(start, locale), name: formatPeriod(start, 'month', locale) }
+          return { start, label: formatMonthName(start, locale), hint: String(year) }
         })
       : period === 'quarter'
         ? Array.from({ length: 4 }, (_, i) => {
             const start = `${year}-${String(i * 3 + 1).padStart(2, '0')}-01`
-            return { start, label: `Q${i + 1}`, name: formatPeriod(start, 'quarter', locale) }
+            return { start, label: `Q${i + 1}`, hint: String(year) }
           })
         : Array.from({ length: 12 }, (_, i) => {
             const start = `${firstYear + i}-01-01`
-            return { start, label: String(firstYear + i), name: String(firstYear + i) }
+            return { start, label: String(firstYear + i) }
           })
   const columns = period === 'quarter' ? 4 : 3
   const step = period === 'year' ? 12 : 1
@@ -126,7 +127,6 @@ export function PeriodPicker({
               tabIndex={index === focusIndex ? 0 : -1}
               aria-pressed={isSelected}
               aria-current={item.start === current ? 'date' : undefined}
-              aria-label={item.name}
               onClick={() => onSelect(item.start)}
               className={cn(
                 'flex h-11 cursor-pointer items-center justify-center rounded-xl text-sm font-bold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring',
@@ -135,6 +135,7 @@ export function PeriodPicker({
               )}
             >
               {item.label}
+              {item.hint && <span className="sr-only"> {item.hint}</span>}
             </button>
           )
         })}

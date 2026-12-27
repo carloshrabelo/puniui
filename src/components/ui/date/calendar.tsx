@@ -282,14 +282,15 @@ export function Calendar({
             return {
               key: day,
               label: formatMonthName(day, locale),
-              name: formatMonthYear(day, locale),
+              // Read after the visible month, so the name starts with what is shown.
+              hint: String(year),
               current: day.slice(0, 7) === focused.slice(0, 7),
             }
           })
         : Array.from({ length: 12 }, (_, i) => ({
             key: String(firstYear + i),
             label: String(firstYear + i),
-            name: String(firstYear + i),
+            hint: undefined,
             current: firstYear + i === year,
           }))
     const choose = (key: string) => {
@@ -329,7 +330,6 @@ export function Calendar({
             <button
               key={item.key}
               type="button"
-              aria-label={item.name}
               aria-pressed={item.current}
               data-focus-target={item.current}
               tabIndex={item.current ? 0 : -1}
@@ -337,6 +337,7 @@ export function Calendar({
               className={cn(cellBase, 'h-12 rounded-xl', item.current ? 'bg-primary text-primary-foreground' : 'hover:bg-accent')}
             >
               {item.label}
+              {item.hint && <span className="sr-only"> {item.hint}</span>}
             </button>
           ))}
         </div>
@@ -438,7 +439,7 @@ export function Calendar({
                               : inBand || (previewing && isEnd)
                                 ? cn('text-foreground', previewing ? 'bg-primary/15' : 'bg-primary/25')
                                 : outside
-                                  ? 'text-muted-foreground/60 hover:bg-accent'
+                                  ? 'text-muted-foreground hover:bg-accent'
                                   : 'text-foreground hover:bg-accent',
                             disabled && 'cursor-not-allowed text-muted-foreground/50 line-through hover:bg-transparent',
                             day === today && !filled && 'ring-2 ring-primary/50 ring-inset',
