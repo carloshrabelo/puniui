@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PuniUI">
+  <rect x="46" y="62" width="36" height="62" rx="18" fill="#4e2aa6"/>
+  <rect x="46" y="56" width="36" height="62" rx="18" fill="#6d3fd9"/>
+  <ellipse cx="64" cy="36" rx="34" ry="24" fill="#b0329f"/>
+  <ellipse cx="64" cy="30" rx="34" ry="24" fill="#e04fd6"/>
+  <ellipse cx="50" cy="22" rx="9" ry="5" fill="#fff" opacity=".4" transform="rotate(-15 50 22)"/>
+</svg>

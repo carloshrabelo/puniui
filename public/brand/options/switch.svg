@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PuniUI">
+  <rect x="6" y="34" width="116" height="70" rx="35" fill="#4e2aa6"/>
+  <rect x="6" y="26" width="116" height="68" rx="34" fill="#6d3fd9"/>
+  <circle cx="34" cy="60" r="8" fill="#c98af5"/>
+  <circle cx="86" cy="60" r="27" fill="#fff"/>
+  <circle cx="86" cy="60" r="10" fill="#6d3fd9"/>
+  <circle cx="106" cy="40" r="8" fill="#e04fd6"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PuniUI">
+  <path d="M12 30a14 14 0 0 1 28 0v40a14 14 0 0 0 28 0V30a14 14 0 0 1 28 0v40a42 42 0 0 1-84 0Z" fill="#4e2aa6" transform="translate(0 8)"/>
+  <path d="M12 30a14 14 0 0 1 28 0v40a14 14 0 0 0 28 0V30a14 14 0 0 1 28 0v40a42 42 0 0 1-84 0Z" fill="#6d3fd9"/>
+  <rect x="102" y="38" width="20" height="82" rx="10" fill="#b0329f"/>
+  <rect x="102" y="30" width="20" height="82" rx="10" fill="#e04fd6"/>
+  <circle cx="112" cy="14" r="10" fill="#e04fd6"/>
+</svg>

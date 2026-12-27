@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PuniUI">
+  <path d="M40 10h48a32 32 0 0 1 32 32v24a32 32 0 0 1-32 32H44l-22 18 4-22A32 32 0 0 1 8 66V42a32 32 0 0 1 32-32Z" fill="#4e2aa6" transform="translate(0 6)"/>
+  <path d="M40 10h48a32 32 0 0 1 32 32v24a32 32 0 0 1-32 32H44l-22 18 4-22A32 32 0 0 1 8 66V42a32 32 0 0 1 32-32Z" fill="#6d3fd9"/>
+  <path d="M46 86V34h14a15 15 0 0 1 0 30H46" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="84" y="34" width="11" height="40" rx="5.5" fill="#e04fd6"/>
+</svg>

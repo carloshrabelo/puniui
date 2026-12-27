@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PuniUI">
+  <path d="M64 18c26 22 46 42 46 64a46 32 0 0 1-92 0c0-22 20-42 46-64Z" fill="#4e2aa6" transform="translate(0 8)"/>
+  <path d="M64 12c26 22 46 42 46 64a46 32 0 0 1-92 0c0-22 20-42 46-64Z" fill="#6d3fd9"/>
+  <ellipse cx="44" cy="58" rx="7" ry="11" fill="#fff" opacity=".3" transform="rotate(25 44 58)"/>
+  <path d="M56 106V66h11a12 12 0 0 1 0 24H56" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
