@@ -18,6 +18,13 @@ export function shiftMonth(day: IsoDate, months: number): IsoDate {
   return new Date(Date.UTC(year, month - 1 + months, 1, 12)).toISOString().slice(0, 10)
 }
 
+/** The same day `months` later (or earlier), kept inside the month: Jan 31 + 1 month is Feb 28 (or 29). */
+export function addMonths(day: IsoDate, months: number): IsoDate {
+  const [year, month, date] = day.split('-').map(Number)
+  const lastDay = new Date(Date.UTC(year, month - 1 + months + 1, 0, 12)).getUTCDate()
+  return new Date(Date.UTC(year, month - 1 + months, Math.min(date, lastDay), 12)).toISOString().slice(0, 10)
+}
+
 /** Position of the day in a week that starts on `weekStartsOn` (0 = Sunday … 6 = Saturday). */
 export const weekdayIndex = (day: IsoDate, weekStartsOn: number) => (noonUtc(day).getUTCDay() - weekStartsOn + 7) % 7
 

@@ -1,6 +1,7 @@
 import { type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from 'react'
 import {
   addDays,
+  addMonths,
   formatDayOfMonth,
   formatFullDate,
   formatMonthName,
@@ -186,8 +187,9 @@ export function Calendar({
     if (event.key in steps) next = addDays(focused, steps[event.key])
     else if (event.key === 'Home') next = addDays(focused, -col)
     else if (event.key === 'End') next = addDays(focused, 6 - col)
-    else if (event.key === 'PageUp') next = event.shiftKey ? shiftYear(focused, -1) : shiftMonth(focused, -1)
-    else if (event.key === 'PageDown') next = event.shiftKey ? shiftYear(focused, 1) : shiftMonth(focused, 1)
+    // The same day in the previous or next month (or year), as in the WAI-ARIA date picker pattern.
+    else if (event.key === 'PageUp') next = addMonths(focused, event.shiftKey ? -12 : -1)
+    else if (event.key === 'PageDown') next = addMonths(focused, event.shiftKey ? 12 : 1)
     if (!next) return
     event.preventDefault()
     moved.current = true
