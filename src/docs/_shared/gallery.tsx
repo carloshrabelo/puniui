@@ -39,7 +39,7 @@ import { Table, TableCell, TableHeadCell } from '../../components/ui/table'
 import { TextField } from '../../components/ui/text-field'
 import { matchesAll } from '../../lib/match-ranges'
 import { cn } from '../../lib/utils'
-import { tokens } from '../customization/theme-tokens'
+import { tokens } from './theme-tokens'
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Theme: the gallery sets every token itself, so it can be light on a dark page (and the other way round).

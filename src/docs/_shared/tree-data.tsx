@@ -1,5 +1,5 @@
 // Shared example data for the Tree and Tree Select stories (not a stories file, so it adds no stories).
-import type { TreeNode } from '../../../components/ui/tree'
+import type { TreeNode } from '../../components/ui/tree'
 
 export const venues: TreeNode[] = [
   {

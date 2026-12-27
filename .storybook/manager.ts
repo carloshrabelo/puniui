@@ -5,7 +5,7 @@ import { createElement, useEffect } from 'react'
 import { Button } from 'storybook/internal/components'
 import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events'
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api'
-import { PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/status'
+import { PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/_shared/status'
 import { STORAGE_KEY, initialMode, themes } from './theme'
 
 addons.setConfig({

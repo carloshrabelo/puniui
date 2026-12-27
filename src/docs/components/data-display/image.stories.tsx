@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Image, ImagePreviewGroup } from '../../../components/ui/image'
-import { photo, photoAlts } from './photos'
+import { photo, photoAlts } from '../../_shared/photos'
 
 const meta = {
   title: 'Components/Data display/Image',

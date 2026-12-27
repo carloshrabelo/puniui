@@ -5,7 +5,7 @@ import { Button, IconButton } from '../../../components/ui/button'
 import { Card, CardActionArea, CardActions, CardHeader, CardMedia } from '../../../components/ui/card'
 import { Chip } from '../../../components/ui/chip'
 import { StarIcon } from '../../../components/ui/icons'
-import { Picture } from '../layout/placeholder'
+import { Picture } from '../../_shared/placeholder'
 
 const MoreIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" className="size-5">

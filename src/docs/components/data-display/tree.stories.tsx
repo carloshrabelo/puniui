@@ -2,7 +2,7 @@ import { FileTextIcon, FolderIcon, MusicNotesIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Tree, type TreeNode } from '../../../components/ui/tree'
-import { venues } from './tree-data'
+import { venues } from '../../_shared/tree-data'
 
 const meta = {
   title: 'Components/Data display/Tree',

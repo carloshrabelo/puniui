@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Carousel } from '../../../components/ui/carousel'
-import { photo, photoAlts } from './photos'
+import { photo, photoAlts } from '../../_shared/photos'
 
 const slides = [0, 1, 2, 3, 4].map((i) => (
   <figure key={i} className="relative m-0 h-56 sm:h-72">

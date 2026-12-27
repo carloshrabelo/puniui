@@ -1,6 +1,6 @@
 // Sample navigation items shared by the Bottom Navigation and Drawer stories.
 import { ChatsTeardropIcon, CompassIcon, SmileyIcon, SneakerMoveIcon } from '@phosphor-icons/react'
-import type { NavItem } from '../../../components/ui/nav-link'
+import type { NavItem } from '../../components/ui/nav-link'
 
 export const duotone = (Icon: typeof SneakerMoveIcon) =>
   function DuotoneIcon({ className }: { className?: string }) {

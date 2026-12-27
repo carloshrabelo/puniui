@@ -2,7 +2,7 @@ import { FlaskIcon } from '@phosphor-icons/react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { BottomNavigation } from '../../../components/ui/bottom-navigation'
-import { duotone, navItems } from './nav-items'
+import { duotone, navItems } from '../../_shared/nav-items'
 
 const meta = {
   title: 'Components/Navigation/Bottom Navigation',

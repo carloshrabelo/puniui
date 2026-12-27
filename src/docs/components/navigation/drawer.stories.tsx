@@ -5,7 +5,7 @@ import { Button } from '../../../components/ui/button'
 import { ToggleChip } from '../../../components/ui/chip'
 import { Drawer, type DrawerPlacement } from '../../../components/ui/drawer'
 import { SideNav } from '../../../components/ui/side-nav'
-import { navItems } from './nav-items'
+import { navItems } from '../../_shared/nav-items'
 
 const meta = {
   title: 'Components/Navigation/Drawer',

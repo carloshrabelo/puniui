@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { TreeSelect } from '../../../components/ui/tree-select'
-import { venues } from '../data-display/tree-data'
+import { venues } from '../../_shared/tree-data'
 
 function Venue({ searchable = false }: { searchable?: boolean }) {
   const [value, setValue] = useState('')

@@ -5,7 +5,7 @@
  */
 import { readdirSync, readFileSync } from 'node:fs'
 import { dirname, join, relative } from 'node:path'
-import { isPageStatus } from '../src/docs/status.ts'
+import { isPageStatus } from '../src/docs/_shared/status.ts'
 
 const docsDir = join(import.meta.dirname, '..', 'src', 'docs')
 const errors: string[] = []

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Masonry } from '../../../components/ui/masonry'
-import { events, Picture } from '../layout/placeholder'
+import { events, Picture } from '../../_shared/placeholder'
 
 const heights = [80, 140, 100, 170, 90, 130, 110, 160, 95]
 

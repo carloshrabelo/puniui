@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { TextField } from '../../components/ui/text-field'
-import { Swatch } from './swatch'
-import { tokens } from './theme-tokens'
+import { Swatch } from '../_shared/swatch'
+import { tokens } from '../_shared/theme-tokens'
 
 /** Every token of theme.css with its light and dark value, read from the file. */
 function ThemeViewer() {

@@ -3,7 +3,7 @@ import { type AnchorHTMLAttributes, useState } from 'react'
 import { BottomNavigation } from '../../components/ui/bottom-navigation'
 import { Breadcrumbs } from '../../components/ui/breadcrumbs'
 import type { RenderNavLink } from '../../components/ui/nav-link'
-import { navItems } from '../components/navigation/nav-items'
+import { navItems } from '../_shared/nav-items'
 
 const meta = {
   title: 'Integrations/Routing libraries',

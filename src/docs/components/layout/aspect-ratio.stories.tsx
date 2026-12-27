@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AspectRatio } from '../../../components/ui/aspect-ratio'
-import { photo, photoAlts } from '../data-display/photos'
+import { photo, photoAlts } from '../../_shared/photos'
 
 const meta = {
   title: 'Components/Layout/Aspect Ratio',

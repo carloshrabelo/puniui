@@ -189,26 +189,27 @@ header status stays in the `.mdx`.
 ## Structure
 
 ```
+.github/workflows/ci.yml  Checks, tests and build on PRs; deploys Storybook to GitHub Pages from main
 .storybook/
-  main.ts          Storybook config (sidebar order via storySorts)
-  navigation.ts    Sidebar order, mirroring the MUI docs navigation
-  manager.ts       Sidebar status tags and theme
-  preview.tsx      Styles, fonts and the light/dark toolbar switch
+  main.ts          Storybook config
+  navigation.ts    Sidebar order
+  manager.ts       Sidebar status tags, icons, light/dark switch
+  preview.tsx      Styles, fonts, dark mode, "On this page" and the edit link
 src/styles/
   theme.css        The PuniUI theme (shadcn/ui tokens for Tailwind CSS v4)
-src/components/ui/ Components
-src/hooks/         Hooks used by the components
-src/lib/utils.ts   cn() class name helper
+src/components/ui/ Components, one file per family
+  date/            DatePicker, DateField, PeriodField, DateTimeField, Calendar
+  rich-text-editor/ The editor, its plugins and their tests
+src/hooks/         Hooks (also used by the components)
+src/lib/           cn() and the helpers some components use (dates, masks, search…)
 src/docs/
-  status.ts        Status definitions and tag styles
-  StatusTag.tsx    Status tag component
-  PageHeader.tsx   Page title + status tag
-  <section>/...    One .mdx file per page, plus a .stories.tsx file for component pages
+  _shared/         Docs helpers: PageHeader, StatusTag, status.ts, swatches, sample data
+  <section>/...    One .mdx file per page, plus a .stories.tsx file with the same name for its demos
+skills/puniui/     Claude Code skill
 scripts/
   check-pages.ts   Status consistency check
-.husky/
-  commit-msg       Runs commitlint on each commit message
-commitlint.config.js
+  build-llms.ts    Writes llms.txt and llms-full.txt into the Storybook build
+.husky/            Pre-commit (oxfmt, tsc, check-pages) and commit-msg (commitlint)
 ```
 
 To add a page, create an `.mdx` file under the matching section folder and add its name to

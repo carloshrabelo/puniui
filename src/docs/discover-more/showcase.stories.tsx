@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Gallery as GalleryApp } from './gallery'
+import { Gallery as GalleryApp } from '../_shared/gallery'
 
 const meta = {
   title: 'Discover more/Showcase',

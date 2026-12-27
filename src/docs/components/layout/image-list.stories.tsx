@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Image } from '../../../components/ui/image'
 import { ImageList, ImageListItem, ImageListItemBar } from '../../../components/ui/image-list'
-import { photo, photoAlts } from '../data-display/photos'
-import { events, Picture } from './placeholder'
+import { photo, photoAlts } from '../../_shared/photos'
+import { events, Picture } from '../../_shared/placeholder'
 
 const HeartIcon = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="size-5">

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { contrast, token } from './theme-tokens'
+import { contrast, token } from '../_shared/theme-tokens'
 
 const value = (name: string, mode: 'light' | 'dark') => {
   const t = token(name)
