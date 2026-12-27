@@ -30,7 +30,8 @@ export function Popover({ open, onClose, anchorEl, placement = 'bottom-start', o
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
 
-  useHotkey('escape', () => onCloseRef.current(), { enabled: open, enableInFields: true, preventDefault: false })
+  // preventDefault: Esc closes only the popover, not a dialog it was opened from.
+  useHotkey('escape', () => onCloseRef.current(), { enabled: open, enableInFields: true })
 
   useEffect(() => {
     if (!open) return

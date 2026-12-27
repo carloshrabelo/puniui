@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState } from 'react'
 import { useHotkey } from '../../hooks/use-hotkey'
 import { cn } from '../../lib/utils'
-import { Portal } from './portal'
+import { Portal, topLayerPopover, topLayerReset, useTopLayer } from './portal'
 import { usePresence } from '../../hooks/use-presence'
 
 export type SnackbarCloseReason = 'timeout' | 'escapeKeyDown'
@@ -60,33 +60,44 @@ export function Snackbar({
 
   useHotkey('escape', () => onCloseRef.current?.('escapeKeyDown'), { enabled: open, enableInFields: true, preventDefault: false })
 
+  const layerRef = useRef<HTMLDivElement>(null)
+  useTopLayer(layerRef, mounted)
+
   const top = anchorOrigin.vertical === 'top'
   return (
     <Portal>
       {/* The live region stays in the page, so the message is announced when it appears. */}
-      <div
-        role="status"
-        aria-live="polite"
-        className={cn('pointer-events-none fixed z-50', position[anchorOrigin.vertical], position[anchorOrigin.horizontal])}
-      >
+      <div role="status" aria-live="polite">
         {mounted && (
+          // In the top layer, so it shows above an open modal too.
           <div
-            onPointerEnter={() => setPaused(true)}
-            onPointerLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
+            ref={layerRef}
+            popover={topLayerPopover}
             className={cn(
-              'pointer-events-auto w-max max-w-[calc(100vw-2rem)] transition duration-200 ease-out motion-reduce:transition-none sm:max-w-md',
-              shown ? 'translate-y-0 scale-100 opacity-100' : cn('scale-95 opacity-0', top ? '-translate-y-2' : 'translate-y-2'),
-              className,
+              'pointer-events-none fixed z-50',
+              topLayerReset,
+              position[anchorOrigin.vertical],
+              position[anchorOrigin.horizontal],
             )}
           >
-            {children ?? (
-              <div className="flex items-center gap-3 rounded-2xl bg-foreground px-4 py-3 text-sm font-semibold text-background shadow-md">
-                <div className="min-w-0 flex-1">{message}</div>
-                {action && <div className="-my-1 -mr-2 flex shrink-0 items-center gap-1">{action}</div>}
-              </div>
-            )}
+            <div
+              onPointerEnter={() => setPaused(true)}
+              onPointerLeave={() => setPaused(false)}
+              onFocus={() => setPaused(true)}
+              onBlur={() => setPaused(false)}
+              className={cn(
+                'pointer-events-auto w-max max-w-[calc(100vw-2rem)] transition duration-200 ease-out motion-reduce:transition-none sm:max-w-md',
+                shown ? 'translate-y-0 scale-100 opacity-100' : cn('scale-95 opacity-0', top ? '-translate-y-2' : 'translate-y-2'),
+                className,
+              )}
+            >
+              {children ?? (
+                <div className="flex items-center gap-3 rounded-2xl bg-foreground px-4 py-3 text-sm font-semibold text-background shadow-md">
+                  <div className="min-w-0 flex-1">{message}</div>
+                  {action && <div className="-my-1 -mr-2 flex shrink-0 items-center gap-1">{action}</div>}
+                </div>
+              )}
+            </div>
           </div>
         )}
       </div>

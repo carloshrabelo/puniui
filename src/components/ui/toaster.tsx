@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { REDUCED_MOTION_QUERY } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
-import { Portal } from './portal'
+import { Portal, topLayerPopover, topLayerReset, useTopLayer } from './portal'
 import { Spinner } from './spinner'
 
 export type ToastColor = 'default' | 'success' | 'error' | 'info' | 'warning'
@@ -285,8 +285,13 @@ function Stack({ placement, items, closeLabel, label }: { placement: ToastPlacem
   const [hovered, setHovered] = useState(false)
   const [focused, setFocused] = useState(false)
   const top = placement.startsWith('top')
+  const stackRef = useRef<HTMLOListElement>(null)
+  // In the top layer, so toasts show above an open modal; a new toast raises the stack above a dialog opened since.
+  useTopLayer(stackRef, items.length > 0, items.map((item) => item.id).join())
   return (
     <ol
+      ref={stackRef}
+      popover={topLayerPopover}
       aria-label={label}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
@@ -295,7 +300,8 @@ function Stack({ placement, items, closeLabel, label }: { placement: ToastPlacem
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false)
       }}
       className={cn(
-        'pointer-events-none fixed z-50 m-0 flex list-none gap-2 p-0',
+        'pointer-events-none fixed z-50 flex list-none gap-2',
+        topLayerReset,
         // The newest toast sits next to the edge.
         top ? 'flex-col-reverse' : 'flex-col',
         stackPosition[placement],

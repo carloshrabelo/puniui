@@ -76,7 +76,8 @@ export function Modal({
       }}
       className={cn(
         'm-auto max-h-none max-w-none bg-transparent p-4 text-foreground transition duration-200 ease-out backdrop:bg-black/50 backdrop:transition-opacity backdrop:duration-200 motion-reduce:transition-none',
-        shown ? 'scale-100 opacity-100 backdrop:opacity-100' : 'scale-95 opacity-0 backdrop:opacity-0',
+        // scale-none, not scale-100: any scale makes the dialog the box that fixed layers inside it (Popper) are placed in.
+        shown ? 'scale-none opacity-100 backdrop:opacity-100' : 'scale-95 opacity-0 backdrop:opacity-0',
         className,
       )}
     >

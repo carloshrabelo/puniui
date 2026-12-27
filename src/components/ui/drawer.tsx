@@ -94,7 +94,7 @@ export function Drawer({
       disableBackdropClick={disableBackdropClick}
       // The <dialog> itself stays still (no fade or zoom); only the panel moves. `overflow-visible`: a <dialog> scrolls
       // its overflow by default, so a panel pushed out to the right or bottom would scroll into place instead of sliding.
-      className={cn(edge[placement], 'scale-100 overflow-visible opacity-100')}
+      className={cn(edge[placement], 'scale-none overflow-visible opacity-100')}
     >
       <div
         className={cn(
