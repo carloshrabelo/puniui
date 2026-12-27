@@ -81,7 +81,7 @@ const clampRange = ({ start, end }: TextRange, length: number): TextRange => {
 }
 
 const TOOL =
-  'inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent [&_svg]:size-[18px]'
+  'touch-target inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent [&_svg]:size-[18px]'
 
 /**
  * A text editor with plugins. The value is plain text (WhatsApp-style `*bold*` by default, or Markdown), and the
@@ -564,7 +564,7 @@ export function RichTextEditor({
           </div>
           {listOpen && suggesting && suggester && (
             <div
-              className="absolute z-30 w-72 max-w-full rounded-xl border-2 border-border bg-popover p-1 text-popover-foreground shadow-md"
+              className="absolute z-30 w-72 max-w-[min(100%,calc(100vw-1rem))] rounded-xl border-2 border-border bg-popover p-1 text-popover-foreground shadow-md"
               style={{ top: suggesting.top, left: suggesting.left }}
             >
               {suggester.variants && suggester.variants.length > 0 && (

@@ -61,7 +61,10 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
       ref={groupRef}
       role="radiogroup"
       aria-label={label}
-      className={cn('relative inline-flex gap-1 rounded-2xl border-2 border-b-4 border-border bg-card p-1', className)}
+      className={cn(
+        'relative inline-flex max-w-full gap-1 overflow-x-auto rounded-2xl border-2 border-b-4 border-border bg-card p-1',
+        className,
+      )}
     >
       <span
         ref={pillRef}
@@ -82,7 +85,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
             aria-checked={selected}
             onClick={() => onChange(option.value)}
             className={cn(
-              'relative inline-flex h-10 min-w-20 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-3 text-sm font-bold whitespace-nowrap transition duration-300 focus-visible:outline-2 focus-visible:outline-ring',
+              'relative inline-flex h-10 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl px-2.5 text-sm sm:min-w-20 sm:px-3 font-bold whitespace-nowrap transition duration-300 focus-visible:outline-2 focus-visible:outline-ring',
               selected
                 ? strong(option)
                   ? 'text-primary-foreground'

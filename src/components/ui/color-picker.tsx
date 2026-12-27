@@ -122,7 +122,7 @@ export function ColorPanel({ value, onChange, alpha = false, presets, presetsLab
   const opaque = toHex({ ...rgba, a: 1 })
 
   return (
-    <div className={cn('flex w-72 flex-col gap-3', disabled && 'pointer-events-none opacity-60', className)}>
+    <div className={cn('flex w-72 max-w-full flex-col gap-3', disabled && 'pointer-events-none opacity-60', className)}>
       <div
         ref={areaRef}
         role="slider"
@@ -364,7 +364,7 @@ export function ColorPicker({
             <div
               role="dialog"
               aria-label={label}
-              className="absolute top-full left-0 z-30 mt-2 rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md"
+              className="absolute top-full left-0 z-30 mt-2 max-w-[calc(100vw-1rem)] rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md"
             >
               <ColorPanel value={value} onChange={onChange} alpha={alpha} presets={presets} presetsLabel={presetsLabel} />
             </div>

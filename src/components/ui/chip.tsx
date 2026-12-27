@@ -80,7 +80,7 @@ export function Chip({ icon, children, colors, onClose, closeLabel, closeFocusab
             event.stopPropagation()
             onClose()
           }}
-          className="ml-1 inline-flex size-5 cursor-pointer items-center justify-center rounded-full opacity-70 transition hover:bg-black/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
+          className="touch-target ml-1 inline-flex size-5 cursor-pointer items-center justify-center rounded-full opacity-70 transition hover:bg-black/15 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none"
         >
           <XIcon className="size-3" />
         </button>

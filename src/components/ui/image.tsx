@@ -333,10 +333,13 @@ export function Image({
         {picture}
         <span
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center gap-1.5 bg-black/40 text-sm font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none"
+          className="absolute inset-0 flex items-center justify-center bg-black/40 text-sm font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 motion-reduce:transition-none [@media(hover:none)]:items-end [@media(hover:none)]:justify-end [@media(hover:none)]:bg-transparent [@media(hover:none)]:p-2 [@media(hover:none)]:opacity-100"
         >
-          <EyeIcon className="size-5" />
-          {previewHint}
+          {/* Touch screens have no hover: the hint stays visible as a small badge in the corner. */}
+          <span className="flex items-center gap-1.5 [@media(hover:none)]:rounded-full [@media(hover:none)]:bg-black/55 [@media(hover:none)]:p-1.5">
+            <EyeIcon className="size-5" />
+            <span className="[@media(hover:none)]:sr-only">{previewHint}</span>
+          </span>
         </span>
       </button>
       {!group && (

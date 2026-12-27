@@ -322,7 +322,7 @@ export function Calendar({
       buttons[buttons.indexOf(document.activeElement as HTMLButtonElement) + moves[event.key]]?.focus()
     }
     return (
-      <div ref={rootRef} className={cn('w-full min-w-64 space-y-2', className)}>
+      <div ref={rootRef} className={cn('w-full min-w-[min(16rem,100%)] space-y-2', className)}>
         {header(view === 'months' ? String(year) : `${firstYear} – ${firstYear + 11}`, 0)}
         <div role="group" aria-labelledby={titleId} onKeyDown={onGridKeyDown} className="grid grid-cols-3 gap-1">
           {items.map((item) => (
@@ -352,7 +352,7 @@ export function Calendar({
           const weeks = Array.from({ length: 6 }, (_, w) => Array.from({ length: 7 }, (_, d) => addDays(first, w * 7 + d)))
           const gridLabel = formatMonthYear(month, locale)
           return (
-            <div key={month} className="min-w-64 flex-1 space-y-1">
+            <div key={month} className="min-w-[min(16rem,100%)] flex-1 space-y-1">
               {header(gridLabel, index)}
               <div
                 key={`${month}-grid`}

@@ -60,7 +60,7 @@ export function PickerPopup({ onClose, containerRef, label = 'Choose', popoverCl
         role="dialog"
         aria-label={label}
         className={cn(
-          'absolute top-full left-0 z-30 mt-2 w-80 rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md',
+          'absolute top-full left-0 z-30 mt-2 w-80 max-w-[calc(100vw-1rem)] rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md',
           popoverClassName,
         )}
       >

@@ -56,7 +56,7 @@ export type PaginationProps = {
 const defaultItemLabel: NonNullable<PaginationProps['getItemLabel']> = (type, page, selected) =>
   type === 'page' ? `${selected ? '' : 'Go to '}page ${page}` : `Go to ${type} page`
 
-const sizes = { small: 'size-8 text-xs', medium: 'size-10 text-sm', large: 'size-12 text-base' }
+const sizes = { small: 'touch-target size-8 text-xs', medium: 'size-10 text-sm', large: 'size-12 text-base' }
 
 const arrow = (d: string) => (
   <svg

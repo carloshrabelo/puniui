@@ -26,7 +26,7 @@ export function Switch({ checked, onChange, label, labelledBy, describedBy, disa
       disabled={disabled}
       onClick={() => onChange(!checked)}
       className={cn(
-        'relative h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors disabled:cursor-not-allowed disabled:opacity-60',
+        'touch-target h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 transition-colors disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transition-none',
         focusRing,
         checked ? 'border-primary bg-primary' : 'border-border bg-muted',
         label === undefined && className,
@@ -34,7 +34,10 @@ export function Switch({ checked, onChange, label, labelledBy, describedBy, disa
     >
       <span
         aria-hidden="true"
-        className={cn('absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform', checked && 'translate-x-5')}
+        className={cn(
+          'absolute top-0.5 left-0.5 size-5 rounded-full bg-white shadow transition-transform motion-reduce:transition-none',
+          checked && 'translate-x-5',
+        )}
       />
     </button>
   )

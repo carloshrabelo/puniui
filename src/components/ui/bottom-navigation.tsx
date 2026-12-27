@@ -69,7 +69,7 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
           className="pointer-events-none absolute top-0 left-0 h-8 w-14 rounded-full bg-primary/15 opacity-0"
         />
         {items.map(({ href, label: itemLabel, icon: Icon, active, className: itemClassName }) => (
-          <li key={href} className="flex-1">
+          <li key={href} className="min-w-0 flex-1">
             {renderLink({
               href,
               'aria-current': active ? 'page' : undefined,
@@ -80,7 +80,7 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
               ),
               children: (
                 <>
-                  <span data-icon-slot="" className="flex h-8 w-14 items-center justify-center">
+                  <span data-icon-slot="" className="flex h-8 w-14 max-w-full items-center justify-center">
                     {Icon && (
                       <Icon
                         className={cn(
@@ -90,7 +90,7 @@ export function BottomNavigation({ label, items, renderLink = defaultRenderLink,
                       />
                     )}
                   </span>
-                  {itemLabel}
+                  <span className="max-w-full truncate px-0.5">{itemLabel}</span>
                 </>
               ),
             })}

@@ -253,7 +253,7 @@ function ToastItem({ toast: item, paused, closeText }: { toast: Toast; paused: b
         'pointer-events-auto max-w-[calc(100vw-2rem)] border-2 border-b-4 border-border bg-popover text-popover-foreground shadow-md transition duration-200 ease-out motion-reduce:transition-none',
         item.kind === 'message'
           ? 'flex w-max items-center gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-semibold sm:max-w-md'
-          : 'flex w-80 items-start gap-3 rounded-2xl p-4',
+          : 'flex w-[calc(100vw-2rem)] items-start gap-3 rounded-2xl p-4 sm:w-80',
         visible ? 'translate-y-0 scale-100 opacity-100' : cn('scale-95 opacity-0', top ? '-translate-y-2' : 'translate-y-2'),
       )}
     >

@@ -22,7 +22,7 @@ export function Tooltip({ label, children, side = 'top', align = 'end', classNam
       <span
         aria-hidden="true"
         className={cn(
-          'pointer-events-none absolute z-20 rounded-lg bg-foreground px-2 py-1 text-xs font-bold whitespace-nowrap text-background opacity-0 transition-opacity delay-150 group-focus-within/tooltip:opacity-100 group-hover/tooltip:opacity-100',
+          'pointer-events-none absolute z-20 rounded-lg bg-foreground px-2 py-1 text-xs font-bold w-max max-w-[min(16rem,calc(100vw-2rem))] text-background opacity-0 transition-opacity delay-150 group-focus-within/tooltip:opacity-100 group-hover/tooltip:opacity-100',
           side === 'top' ? 'bottom-full mb-1' : 'top-full mt-1',
           align === 'end' ? 'right-0' : 'left-0',
         )}

@@ -120,7 +120,12 @@ export function OtpField({
       <span id={labelId} className={cn('text-sm font-bold', hideLabel && 'sr-only')}>
         {label}
       </span>
-      <div role="group" aria-labelledby={labelId} aria-describedby={helperText ? helperId : undefined} className="flex gap-2">
+      <div
+        role="group"
+        aria-labelledby={labelId}
+        aria-describedby={helperText ? helperId : undefined}
+        className="flex max-w-full gap-1.5 sm:gap-2"
+      >
         {Array.from({ length }, (_, index) => (
           <input
             key={index}
@@ -153,7 +158,7 @@ export function OtpField({
             }}
             onKeyDown={onKeyDown(index)}
             className={cn(
-              'rounded-xl border-2 border-b-4 bg-card text-center font-extrabold text-card-foreground tabular-nums uppercase caret-primary transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-60',
+              'min-w-0 rounded-xl border-2 border-b-4 bg-card text-center font-extrabold text-card-foreground tabular-nums uppercase caret-primary transition-colors outline-none disabled:cursor-not-allowed disabled:opacity-60',
               sizes[size],
               error
                 ? 'border-destructive'

@@ -191,7 +191,7 @@ export function Carousel({
               aria-label={getDotLabel(i, count)}
               aria-current={i === index || undefined}
               onClick={() => goTo(i)}
-              className="group flex size-6 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-ring"
+              className="group touch-target flex size-6 cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-ring"
             >
               <span
                 className={cn(

@@ -85,7 +85,14 @@ export function Stepper({
         )
         const optional = step.optional && (typeof step.optional === 'string' ? step.optional : optionalText)
         const text = (
-          <span className={cn('flex flex-col', below && 'items-center text-center')}>
+          <span
+            className={cn(
+              'flex flex-col',
+              below && 'items-center text-center',
+              // A horizontal stepper on a phone shows only the current step's text; the others stay for screen readers.
+              !vertical && !below && !active && 'sr-only sm:not-sr-only',
+            )}
+          >
             <span
               className={cn(
                 'text-sm font-bold',
@@ -114,7 +121,7 @@ export function Stepper({
                 ? 'my-1 ml-[15px] min-h-6 w-0.5 flex-1'
                 : below
                   ? 'absolute top-4 left-[calc(50%+24px)] h-0.5 w-[calc(100%-48px)]'
-                  : 'mx-3 h-0.5 min-w-6 flex-1',
+                  : 'mx-2 h-0.5 min-w-4 flex-1 sm:mx-3 sm:min-w-6',
             )}
           />
         )

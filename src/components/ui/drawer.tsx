@@ -31,7 +31,8 @@ const surface: Record<DrawerPlacement, string> = {
 }
 
 const sizes: Record<'horizontal' | 'vertical', Record<DrawerSize, string>> = {
-  horizontal: { small: 'w-80', medium: 'w-[28rem]', large: 'w-[42rem]' },
+  // Full width on phones (but never wider than the screen), the chosen width from the sm breakpoint.
+  horizontal: { small: 'w-full sm:w-80', medium: 'w-full sm:w-[28rem]', large: 'w-full sm:w-[42rem]' },
   vertical: { small: 'h-[30dvh]', medium: 'h-[50dvh]', large: 'h-[80dvh]' },
 }
 

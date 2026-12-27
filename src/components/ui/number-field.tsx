@@ -84,7 +84,7 @@ export function NumberField({
     }
   }
 
-  const button = 'size-8 shrink-0'
+  const button = 'touch-target size-8 shrink-0'
   return (
     <Field
       id={id}
