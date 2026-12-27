@@ -3,7 +3,7 @@ import '@fontsource-variable/nunito'
 import { Moon, Sun } from '@phosphor-icons/react'
 import { createElement, useEffect } from 'react'
 import { Button } from 'storybook/internal/components'
-import { DOCS_RENDERED, STORIES_EXPAND_ALL, STORY_RENDERED } from 'storybook/internal/core-events'
+import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events'
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api'
 import { PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/status'
 import { STORAGE_KEY, initialMode, themes } from './theme'
@@ -28,17 +28,23 @@ addons.setConfig({
   },
 })
 
-// Opens every sidebar group on load. Storybook has no option for this, so it sends the same event as the "expand all"
-// shortcut once the first page has rendered (by then the sidebar is mounted). Groups closed afterwards stay closed.
+// Opens the sections and folders of the sidebar on load, and leaves the components closed (the one being viewed opens
+// by itself). Storybook can only expand everything, so this presses the caret of each closed folder once the sidebar is
+// mounted, again for the folders that appear inside, a few frames at a time. Folders closed afterwards stay closed.
 addons.register('puniui/expand-sidebar', (api) => {
-  let expanded = false
-  const expandOnce = () => {
-    if (expanded) return
-    expanded = true
-    api.emit(STORIES_EXPAND_ALL)
+  let started = false
+  const openFolders = (rounds = 0) => {
+    const closed = document.querySelectorAll<HTMLElement>('.sidebar-item[data-nodetype="group"][aria-expanded="false"]')
+    closed.forEach((item) => item.querySelector<HTMLButtonElement>('button')?.click())
+    if (closed.length > 0 && rounds < 20) requestAnimationFrame(() => openFolders(rounds + 1))
   }
-  api.on(DOCS_RENDERED, expandOnce)
-  api.on(STORY_RENDERED, expandOnce)
+  const start = () => {
+    if (started) return
+    started = true
+    requestAnimationFrame(() => openFolders())
+  }
+  api.on(DOCS_RENDERED, start)
+  api.on(STORY_RENDERED, start)
 })
 
 // One button in the toolbar switches everything: Storybook's UI, the docs pages and the components.
