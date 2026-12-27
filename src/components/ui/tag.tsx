@@ -2,22 +2,22 @@ import { Children, type ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 import { QuestionIcon } from './icons'
 
-// Read-only chips for values: a price, a duration, a count, each with what it is for ("€5 members"). Unlike Chip they
+// Read-only tags for values: a price, a duration, a count, each with what it is for ("€5 members"). Unlike Chip they
 // have a flat 2px frame and no 3D base, because nothing about them can be pressed.
 
-export type ValueChipProps = {
+export type TagProps = {
   /** The value, shown in bold with tabular figures: "€5", "90 min". */
   value?: ReactNode
-  /** What the value is for, in a muted colour: "members". Without `value`, the chip shows only the label. */
+  /** What the value is for, in a muted colour: "members". Without `value`, the tag shows only the label. */
   label?: ReactNode
   /**
-   * Shown instead of the label: an icon for what the value is for. The label is then the chip's tooltip and is read by
+   * Shown instead of the label: an icon for what the value is for. The label is then the tag's tooltip and is read by
    * screen readers, so give one.
    */
   icon?: ReactNode
   /** The value is not confirmed: a question mark after it, and this reason as tooltip and screen-reader text. */
   uncertain?: string
-  /** `stacked`: the label under the value, in a smaller chip. */
+  /** `stacked`: the label under the value, in a smaller tag. */
   layout?: 'inline' | 'stacked'
   /** `primary`: filled with the primary colour, to single out one value (the main price). */
   tone?: 'neutral' | 'primary'
@@ -29,7 +29,7 @@ export type ValueChipProps = {
 
 const sizes = { small: 'h-6 px-1.5 text-xs', medium: 'h-7 px-2 text-[13px]' }
 
-function Parts({ value, label, icon, uncertain, tone, stacked }: ValueChipProps & { stacked?: boolean }) {
+function Parts({ value, label, icon, uncertain, tone, stacked }: TagProps & { stacked?: boolean }) {
   const muted = tone === 'primary' ? 'opacity-80' : 'text-muted-foreground'
   return (
     <>
@@ -63,17 +63,7 @@ function Parts({ value, label, icon, uncertain, tone, stacked }: ValueChipProps 
 }
 
 /** A read-only value with its label, e.g. a price: "€5 members". */
-export function ValueChip({
-  value,
-  label,
-  icon,
-  uncertain,
-  layout = 'inline',
-  tone = 'neutral',
-  size = 'medium',
-  dashed,
-  className,
-}: ValueChipProps) {
+export function Tag({ value, label, icon, uncertain, layout = 'inline', tone = 'neutral', size = 'medium', dashed, className }: TagProps) {
   const stacked = layout === 'stacked'
   return (
     <span
@@ -91,37 +81,37 @@ export function ValueChip({
   )
 }
 
-export type ChipGroupProps = {
-  /** ValueChips (or any chips). */
+export type TagGroupProps = {
+  /** Tags (or any other elements). */
   children: ReactNode
   /**
-   * One pill split by dividers instead of separate chips: a value with its details ("€8 | drink included"). The chips
+   * One pill split by dividers instead of separate tags: a value with its details ("€8 | drink included"). The tags
    * inside lose their own frame.
    */
   joined?: boolean
   /** Dashed frame and dividers, for a joined group that is not a value ("See description | Ask the organizer"). */
   dashed?: boolean
   size?: 'small' | 'medium'
-  /** Text after the chips, in a muted colour: notes that are not values ("cash only"). */
+  /** Text after the tags, in a muted colour: notes that are not values ("cash only"). */
   extras?: ReactNode
-  /** Accessible name, when the chips need one as a whole (e.g. "Prices"). It then becomes a list of its chips. */
+  /** Accessible name, when the tags need one as a whole (e.g. "Prices"). It then becomes a list of its tags. */
   label?: string
   className?: string
 }
 
-/** Lays chips out in a wrapping row, or joins them into one pill. */
-export function ChipGroup({ children, joined, dashed, size = 'medium', extras, label, className }: ChipGroupProps) {
+/** Lays tags out in a wrapping row, or joins them into one pill. */
+export function TagGroup({ children, joined, dashed, size = 'medium', extras, label, className }: TagGroupProps) {
   const items = Children.toArray(children)
   const list = label ? { role: 'list', 'aria-label': label } : {}
   const item = label ? { role: 'listitem' } : {}
-  const chips = joined ? (
+  const tags = joined ? (
     <span
       {...list}
       className={cn(
         'inline-flex items-stretch divide-x-2 divide-border overflow-hidden rounded-xl border-2 border-border tabular-nums',
         size === 'small' ? 'h-6' : 'h-7',
         dashed && 'divide-dashed border-dashed',
-        // The chips inside become plain segments: no frame, no rounding, no height of their own.
+        // The tags inside become plain segments: no frame, no rounding, no height of their own.
         '[&>*>span:not(.sr-only)]:h-full [&>*>span:not(.sr-only)]:rounded-none [&>*>span:not(.sr-only)]:border-0',
       )}
     >
@@ -146,7 +136,7 @@ export function ChipGroup({ children, joined, dashed, size = 'medium', extras, l
   )
   return (
     <span className={cn('inline-flex flex-wrap items-center gap-1', className)}>
-      {chips}
+      {tags}
       {extras && <span className={cn('text-muted-foreground', size === 'small' ? 'text-xs' : 'text-[13px]')}>{extras}</span>}
     </span>
   )

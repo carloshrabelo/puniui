@@ -32,19 +32,9 @@ With `onClose`, the chip gets an ✕ that removes it: for active filters or chos
 
 <Canvas of={ChipStories.Editable} />
 
-## Value chips
+## Values
 
-`ValueChip` shows a value with what it is for, such as a price: "€5 members". It is read-only, so it has a flat 2px frame instead of the 3D base. The value is bold with tabular figures; the label is muted.
-
-- `uncertain` marks a value that is not confirmed: a question mark after it, and the reason as tooltip and screen-reader text.
-- `icon` replaces the label visually; the label stays as tooltip and for screen readers, so always give one.
-- `layout="stacked"` puts the label under the value; `tone="primary"` singles out one value; `dashed` is for something that is not a value.
-
-`ChipGroup` lays the chips out in a wrapping row, with `extras` text after them. `joined` turns them into one pill split by dividers, for a value and its details. With a `label`, the group is a list with that name. `formatPrice(amount, { currency, locale, freeText })` formats amounts with `Intl.NumberFormat`, and 0 as "Free".
-
-<Canvas of={ChipStories.ValueChips} />
-
-<Source language="tsx" code={"import { ChipGroup, formatPrice, ValueChip } from './components/ui/value-chip'\n\nconst eur = (amount: number) => formatPrice(amount, { currency: 'EUR' })\n\n<ChipGroup label=\"Prices\" extras=\"cash only\">\n  <ValueChip value={eur(5)} label=\"members\" tone=\"primary\" />\n  <ValueChip value={eur(5)} uncertain=\"price not confirmed\" />\n  <ChipGroup joined>\n    <ValueChip value={eur(8)} />\n    <ValueChip label=\"drink included\" />\n  </ChipGroup>\n</ChipGroup>"} />
+To show a value that can't be pressed, such as a price or a duration, use [Tag](?path=/docs/components-data-display-tag--docs).
 
 ## API
 

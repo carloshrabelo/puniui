@@ -1,0 +1,31 @@
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as TagStories from './tag.stories'
+
+<Meta of={TagStories} />
+
+<PageHeader title="Tag" status="beta" description="Read-only labels for a value and what it is for, such as a price or a duration." />
+
+<Canvas of={TagStories.Basic} />
+
+## Tag or Chip
+
+A Tag only shows information: it can't be pressed, closed or toggled, so it has a flat frame instead of the 3D base. For something the user acts on (a filter, a chosen value with an ✕, a category in their colours), use [Chip](?path=/docs/components-data-display-chip--docs).
+
+## Usage
+
+`Tag` shows a value with what it is for, such as a price: "€5 members". It is read-only, so it has a flat 2px frame instead of the 3D base. The value is bold with tabular figures; the label is muted.
+
+- `uncertain` marks a value that is not confirmed: a question mark after it, and the reason as tooltip and screen-reader text.
+- `icon` replaces the label visually; the label stays as tooltip and for screen readers, so always give one.
+- `layout="stacked"` puts the label under the value; `tone="primary"` singles out one value; `dashed` is for something that is not a value.
+
+`TagGroup` lays the tags out in a wrapping row, with `extras` text after them. `joined` turns them into one pill split by dividers, for a value and its details. With a `label`, the group is a list with that name. `formatPrice(amount, { currency, locale, freeText })` formats amounts with `Intl.NumberFormat`, and 0 as "Free".
+
+<Canvas of={TagStories.Overview} />
+
+<Source language="tsx" code={"import { TagGroup, formatPrice, Tag } from './components/ui/tag'\n\nconst eur = (amount: number) => formatPrice(amount, { currency: 'EUR' })\n\n<TagGroup label=\"Prices\" extras=\"cash only\">\n  <Tag value={eur(5)} label=\"members\" tone=\"primary\" />\n  <Tag value={eur(5)} uncertain=\"price not confirmed\" />\n  <TagGroup joined>\n    <Tag value={eur(8)} />\n    <Tag label=\"drink included\" />\n  </TagGroup>\n</TagGroup>"} />
+
+## API
+
+<ArgTypes of={TagStories} />
