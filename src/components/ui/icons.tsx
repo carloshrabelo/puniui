@@ -350,3 +350,17 @@ export const RedoIcon = (props: SVGProps<SVGSVGElement>) => (
     <path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13" />
   </svg>
 )
+
+/** Two chevrons pointing apart: "expand". */
+export const CaretUpDownIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg aria-hidden="true" {...base} {...props}>
+    <path d="M7 9l5-5 5 5M7 15l5 5 5-5" />
+  </svg>
+)
+
+/** Two chevrons pointing together: "collapse". */
+export const CaretDownUpIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg aria-hidden="true" {...base} {...props}>
+    <path d="M7 4l5 5 5-5M7 20l5-5 5 5" />
+  </svg>
+)

@@ -25,7 +25,7 @@ import * as StackedCardsStories from './stacked-cards.stories'
 
 ## One, two and many cards
 
-The edges of up to two cards peek out under the top card, so the pile shows at a glance that there is more than one item.
+The bottom edges of the first two cards peek out under the top card, each a little narrower than the one above, so the pile shows at a glance that there is more than one item. They are the cards themselves, so give each child a border or background and a bottom padding of at least 8px (a `Card` does).
 
 <Canvas of={StackedCardsStories.Sizes} />
 
@@ -37,13 +37,13 @@ The edges of up to two cards peek out under the top card, so the pile shows at a
 
 ## Motion
 
-Opening slides the edges back under the top card and grows the list to its height while the cards move into place, in 300ms. With the system's reduced motion setting, the pile opens and closes at once.
+Opening happens in two steps: the cards grow from their edge to their full height (300ms), then spread apart (200ms), while the side inset widens back over the whole movement. Closing runs the other way: the gaps close first, then the cards shrink back into the pile. The chevrons on the top card cross-fade between "expand" and "collapse". With the system's reduced motion setting, the pile opens and closes at once.
 
 ## Accessibility
 
 - The top card is a `button` with `aria-expanded`, pointing to the list with `aria-controls`; Enter and Space open and close it.
 - The cards are a list, named with `label`, so screen readers say how many there are. While the pile is closed, the list is `inert`: its content is neither read nor reachable with Tab.
-- The count is read with `countText` ("3 cards"), which also translates it. The edges that peek out are only drawn.
+- The count is read with `countText` ("3 cards"), which also translates it. While the pile is closed, the cards are `inert` and hidden from screen readers; they are read as a list once it opens.
 - Keep the summary free of links and buttons: the whole top card is already a button.
 
 ## API

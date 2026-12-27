@@ -1,13 +1,34 @@
-import { Children, type ReactNode, useId } from 'react'
+import { Children, type CSSProperties, type ReactNode, useId } from 'react'
 import { useControllableState } from '../../hooks/use-controllable-state'
+import { usePrefersReducedMotion } from '../../hooks/use-prefers-reduced-motion'
 import { cn } from '../../lib/utils'
 import { cardVariants } from './card'
-import { CaretDownIcon } from './icons'
+import { CaretDownUpIcon, CaretUpDownIcon } from './icons'
+
+/** How long the cards take to grow to their height, and then to spread apart. */
+const GROW_MS = 300
+const SPREAD_MS = 200
+
+/**
+ * Opening grows the cards first and then spreads them apart; closing closes the gaps first and then shrinks them back
+ * into the pile. The side inset runs across the whole movement both ways.
+ */
+const rowTransition = (open: boolean) => {
+  const [growDelay, spreadDelay] = open ? [0, GROW_MS] : [SPREAD_MS, 0]
+  return [
+    `grid-template-rows ${GROW_MS}ms ease-in-out ${growDelay}ms`,
+    `margin-top ${SPREAD_MS}ms ease-in-out ${spreadDelay}ms`,
+    `margin-inline ${GROW_MS + SPREAD_MS}ms ease-in-out`,
+  ].join(', ')
+}
 
 export type StackedCardsProps = {
   /** What the stack holds, always visible on the top card, which is the button that opens it: "3 role changes". */
   summary: ReactNode
-  /** The cards: each child becomes an item of the list that shows when the stack opens. */
+  /**
+   * The cards: each child becomes an item of the list. Closed, only the bottom edge of the first two shows under the top
+   * card, so give each child a border or background and a bottom padding of at least 8px (a `Card` does).
+   */
   children: ReactNode
   /** Open (controlled). */
   expanded?: boolean
@@ -42,85 +63,78 @@ export function StackedCards({
   className,
 }: StackedCardsProps) {
   const [open, setOpen] = useControllableState({ value: expanded, defaultValue: defaultExpanded, onChange: onExpandedChange })
+  const reducedMotion = usePrefersReducedMotion()
   const listId = useId()
   const items = Children.toArray(children)
   const count = items.length
-  // Up to two edges peek out under the top card, fewer for smaller piles.
+  // Up to two edges peek out under the top card, fewer for smaller piles; the rest sit fully behind the last one.
   const peeks = Math.min(2, count)
 
   return (
-    <div className={cn('relative w-full max-w-md', className)}>
-      <div
-        className={cn(
-          'relative transition-[margin] duration-300 motion-reduce:transition-none',
-          !open && peeks > 0 && (peeks === 1 ? 'mb-2.5' : 'mb-5'),
-        )}
-      >
-        {/* The cards behind: shrinking edges under the top card, which slide back up while the pile is open. */}
-        {Array.from({ length: peeks }, (_, index) => (
-          <div
-            key={index}
-            aria-hidden="true"
-            className={cn(
-              cardVariants({ variant }),
-              'pointer-events-none absolute inset-0 p-0 transition-[translate,scale,opacity] duration-300 ease-out motion-reduce:transition-none',
-              index === 0 ? 'z-[2]' : 'z-[1]',
-              open
-                ? 'translate-y-0 scale-100 opacity-0'
-                : index === 0
-                  ? 'translate-y-2.5 scale-x-[0.96] opacity-100'
-                  : 'translate-y-5 scale-x-[0.92] opacity-100',
-            )}
-          />
-        ))}
-        <div className={cn(cardVariants({ variant }), 'relative z-[3] p-0')}>
-          <button
-            type="button"
-            aria-expanded={open}
-            aria-controls={listId}
-            onClick={() => setOpen(!open)}
-            className="flex w-full cursor-pointer items-center gap-3 rounded-[14px] px-4 py-3 text-left font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            <span className="min-w-0 flex-1">{summary}</span>
-            {showCount && (
-              <span className="inline-flex min-w-6 shrink-0 items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground tabular-nums">
-                <span aria-hidden="true">{count}</span>
-                <span className="sr-only">{countText(count)}</span>
-              </span>
-            )}
-            <CaretDownIcon
-              aria-hidden="true"
-              className={cn(
-                'size-5 shrink-0 text-muted-foreground transition-transform duration-300 motion-reduce:transition-none',
-                open && 'rotate-180',
-              )}
-            />
-          </button>
-        </div>
+    <div className={cn('isolate flex w-full max-w-md flex-col', className)}>
+      <div className={cn(cardVariants({ variant }), 'relative z-[3] p-0')}>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          disabled={count === 0}
+          onClick={() => setOpen(!open)}
+          className="flex w-full cursor-pointer items-center gap-3 rounded-[14px] px-4 py-3 text-left font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:cursor-default"
+        >
+          <span className="min-w-0 flex-1">{summary}</span>
+          {showCount && (
+            <span className="inline-flex min-w-6 shrink-0 items-center justify-center rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground tabular-nums">
+              <span aria-hidden="true">{count}</span>
+              <span className="sr-only">{countText(count)}</span>
+            </span>
+          )}
+          {count > 0 && (
+            // The "expand" and "collapse" chevrons cross-fade while the cards grow.
+            <span aria-hidden="true" className="relative size-5 shrink-0 text-muted-foreground">
+              <CaretUpDownIcon
+                className={cn(
+                  'absolute inset-0 size-5 transition-opacity duration-300 ease-in-out motion-reduce:transition-none',
+                  open ? 'opacity-0' : 'opacity-100',
+                )}
+              />
+              <CaretDownUpIcon
+                className={cn(
+                  'absolute inset-0 size-5 transition-opacity duration-300 ease-in-out motion-reduce:transition-none',
+                  open ? 'opacity-100' : 'opacity-0',
+                )}
+              />
+            </span>
+          )}
+        </button>
       </div>
-      {/* The list grows from nothing to its height (0fr to 1fr) while the cards slide down into place. */}
-      <div
-        id={listId}
-        inert={!open}
-        className={cn(
-          'grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none',
-          open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
-        )}
-      >
-        <ul aria-label={label} className="m-0 flex min-h-0 list-none flex-col gap-2 overflow-hidden p-0">
-          {items.map((item, index) => (
+      {/*
+       * The cards themselves form the pile. Each row is a grid track that goes from a sliver to the card's height
+       * (minmax(sliver, 0fr) to 1fr, which CSS can animate), and its inner box pins the card to the bottom, so the
+       * sliver is the card's bottom edge. Closed, the cards are decoration: inert keeps them out of focus and the
+       * accessibility tree.
+       */}
+      <ul id={listId} aria-label={label} aria-hidden={!open || undefined} inert={!open} className="m-0 flex list-none flex-col p-0">
+        {items.map((item, index) => {
+          const peeking = index < peeks
+          const style: CSSProperties = {
+            gridTemplateRows: `minmax(${peeking ? '8px' : '0px'}, ${open ? '1fr' : '0fr'})`,
+            zIndex: 2 - index,
+            transition: reducedMotion ? 'none' : rowTransition(open),
+          }
+          return (
             <li
               key={index}
+              style={style}
               className={cn(
-                'transition-[translate] duration-300 ease-out first:mt-2 motion-reduce:transition-none',
-                open ? 'translate-y-0' : '-translate-y-4',
+                'relative grid',
+                open ? 'mx-0 mt-2' : cn(peeking ? '-mt-px' : 'mt-0', Math.min(index, peeks - 1) === 0 ? 'mx-2' : 'mx-4'),
               )}
             >
-              {item}
+              <div className="flex min-h-0 flex-col justify-end overflow-hidden *:shrink-0">{item}</div>
             </li>
-          ))}
-        </ul>
-      </div>
+          )
+        })}
+      </ul>
     </div>
   )
 }
