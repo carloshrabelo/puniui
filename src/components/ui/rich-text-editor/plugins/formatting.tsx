@@ -10,7 +10,7 @@ import {
   toggleLines,
   toMarkdown,
 } from '../format'
-import { BoldIcon, BulletListIcon, CodeBlockIcon, CodeIcon, ItalicIcon, NumberedListIcon, QuoteIcon, StrikeIcon } from '../icons'
+import { BoldIcon, BulletListIcon, CodeBlockIcon, CodeIcon, ItalicIcon, NumberedListIcon, QuoteIcon, StrikeIcon } from '../../icons'
 import type { Decoration, RichTextPlugin, Shortcut, ToolbarItem } from '../types'
 
 export type Format = InlineFormat | LineFormat

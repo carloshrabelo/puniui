@@ -1,4 +1,4 @@
-import { AtIcon } from '../icons'
+import { AtIcon } from '../../icons'
 import type { Decoration, RichTextEditorApi, RichTextPlugin, SuggestionItem, SuggestionVariant } from '../types'
 import { findMentions, type MentionPerson, mentionQuery, suggestPeople } from './mention-utils'
 

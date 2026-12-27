@@ -1,4 +1,4 @@
-import { RedoIcon, UndoIcon } from '../icons'
+import { RedoIcon, UndoIcon } from '../../icons'
 import type { RichTextPlugin } from '../types'
 
 /** Undo and Redo buttons. The shortcuts (Mod+Z, Mod+Shift+Z, Mod+Y) work without this plugin. */

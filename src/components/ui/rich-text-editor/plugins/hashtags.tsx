@@ -1,5 +1,5 @@
 import { fold } from '../../../../lib/match-ranges'
-import { HashIcon } from '../icons'
+import { HashIcon } from '../../icons'
 import type { RichTextPlugin } from '../types'
 
 export type HashtagsOptions = {
