@@ -52,8 +52,6 @@ jobs:
     name: Accessibility (axe on every story)
     needs: check
     runs-on: ubuntu-latest
-    # Reports only until the violations found by the first run are fixed; then remove this line so it blocks.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -75,7 +73,8 @@ jobs:
 
   deploy:
     name: Deploy Storybook to GitHub Pages
-    needs: check
+    # Publish only what passed the checks and the accessibility run.
+    needs: [check, a11y]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

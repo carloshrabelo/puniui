@@ -33,7 +33,16 @@ for (const mode of ['light', 'dark'] as const) {
             id,
             impact,
             help,
-            targets: nodes.map((node) => node.target.join(' ')),
+            // For contrast, the colours and ratio axe measured, so the report says what to change.
+            targets: nodes.map((node) => {
+              const data = node.any[0]?.data as
+                | { fgColor?: string; bgColor?: string; contrastRatio?: number; expectedContrastRatio?: string }
+                | undefined
+              const contrast = data?.contrastRatio
+                ? ` (${data.fgColor} on ${data.bgColor}: ${data.contrastRatio}:1, needs ${data.expectedContrastRatio})`
+                : ''
+              return node.target.join(' ') + contrast
+            }),
           }))
           writeFileSync(
             join(outDir, `${story.id}--${mode}.json`),
