@@ -2,3 +2,49 @@
 @import '../src/styles/theme.css';
 
 @source '../src';
+
+/*
+ * Code blocks in dark mode. Storybook's <Source> block only turns dark with a fixed `dark` prop, and the mode here is
+ * switched at run time, so its frame and syntax colours follow the page's `dark` class instead.
+ */
+.dark .docblock-source {
+  border-color: #37464f;
+  background-color: #0d171b;
+  color: #f1f7fb;
+}
+.dark .docblock-source .token {
+  color: #f1f7fb;
+}
+.dark .docblock-source :is(.token.keyword, .token.module, .token.control-flow, .token.boolean) {
+  color: #c98af5;
+}
+.dark .docblock-source :is(.token.string, .token.attr-value, .token.template-string) {
+  color: #9fe0a8;
+}
+.dark .docblock-source .token.tag:not(.punctuation):not(.class-name) {
+  color: #ffd54f;
+}
+.dark .docblock-source :is(.token.class-name, .token.maybe-class-name) {
+  color: #4dd4f5;
+}
+.dark .docblock-source :is(.token.attr-name, .token.property, .token.property-access) {
+  color: #f0a8e8;
+}
+.dark .docblock-source :is(.token.function, .token.method) {
+  color: #8ec5ff;
+}
+.dark .docblock-source :is(.token.number, .token.operator) {
+  color: #ffb38a;
+}
+.dark .docblock-source .token.punctuation {
+  color: #b9c7cf;
+}
+.dark .docblock-source .token.comment {
+  color: #9db3bf;
+  font-style: italic;
+}
+.dark .docblock-source button {
+  border-color: #37464f;
+  background-color: #202f36;
+  color: #f1f7fb;
+}
