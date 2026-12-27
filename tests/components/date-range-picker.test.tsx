@@ -80,17 +80,32 @@ describe('DateRangePicker', () => {
       />,
     )
     await userEvent.click(screen.getByRole('button', { name: 'Pick start' }))
-    expect(day('2026-12-21').getAttribute('aria-disabled')).toBe('true')
     await userEvent.click(day('2026-12-05'))
     expect(onChange).toHaveBeenLastCalledWith(['2026-12-05', '2026-12-20'])
     expect(screen.queryByRole('grid')).toBeNull()
 
     await userEvent.click(screen.getByRole('button', { name: 'Pick end' }))
-    expect(day('2026-12-04').getAttribute('aria-disabled')).toBe('true')
-    await userEvent.click(day('2026-12-04'))
-    expect(onChange).toHaveBeenCalledTimes(1)
     await userEvent.click(day('2026-12-15'))
     expect(onChange).toHaveBeenLastCalledWith(['2026-12-05', '2026-12-15'])
+  })
+
+  it('a start after the end begins a new period and waits for its end', async () => {
+    const onChange = vi.fn()
+    render(
+      <DateRangePicker
+        locale="en-US"
+        today={today}
+        defaultValue={['2026-12-10', '2026-12-20']}
+        onChange={onChange}
+        startCalendarLabel="Pick start"
+      />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Pick start' }))
+    await userEvent.click(day('2026-12-24'))
+    expect(onChange).not.toHaveBeenCalled()
+    expect(screen.getByRole('grid', { name: 'December 2026' })).toBeTruthy()
+    await userEvent.click(day('2026-12-28'))
+    expect(onChange).toHaveBeenLastCalledWith(['2026-12-24', '2026-12-28'])
   })
 
   it('the end button focuses the end day, in its month, even months after the start', async () => {
