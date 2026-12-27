@@ -24,6 +24,7 @@ import { type CSSProperties, type FormEvent, type ReactNode, useEffect, useId, u
 import { Avatar } from '../../components/ui/avatar'
 import { Button, IconButton } from '../../components/ui/button'
 import { Card, CardHeader } from '../../components/ui/card'
+import { LineChart, Sparkline } from '../../components/ui/chart'
 import { Chip } from '../../components/ui/chip'
 import { Empty } from '../../components/ui/empty'
 import { Highlight } from '../../components/ui/highlight'
@@ -71,42 +72,6 @@ function themeStyle(mode: Mode, accent: Accent): CSSProperties {
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Small pieces
-
-/** A tiny trend line with a soft area under it. Decorative unless it gets a `label`. */
-function Sparkline({ values, good, label, className }: { values: readonly number[]; good: boolean; label?: string; className?: string }) {
-  const width = 100
-  const height = 32
-  const min = Math.min(...values)
-  const span = Math.max(...values) - min || 1
-  const line = values
-    .map((value, i) => {
-      const x = (i / (values.length - 1)) * width
-      const y = height - 3 - ((value - min) / span) * (height - 6)
-      return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
-    })
-    .join(' ')
-  return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio="none"
-      role={label ? 'img' : undefined}
-      aria-label={label}
-      aria-hidden={label ? undefined : true}
-      className={cn(good ? 'text-success-ink' : 'text-destructive-ink', className)}
-    >
-      <path d={`${line} L${width} ${height} L0 ${height} Z`} fill="currentColor" opacity={0.15} />
-      <path
-        d={line}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
-      />
-    </svg>
-  )
-}
 
 /** The same numbers on every render: a small seeded random walk that drifts up or down. */
 function series(seed: number, length: number, drift: number) {
@@ -318,13 +283,33 @@ function Analytics() {
               </div>
               <Sparkline
                 values={series(i + 1 + range.length, period.points, change / 8)}
-                good={good}
+                variant="area"
+                color={good ? 'success' : 'destructive'}
                 className="-mx-5 h-12 w-[calc(100%+2.5rem)]"
               />
             </Card>
           )
         })}
       </div>
+      <Card className="mt-4 flex flex-col gap-4">
+        <CardHeader title="Visitors and bookings" subheader={`Per day, last ${range.replace('d', ' days')}`} />
+        <LineChart
+          label={`Visitors and bookings per day, last ${range.replace('d', ' days')}`}
+          xKey="day"
+          xText="Day"
+          series={[
+            { key: 'visitors', label: 'Visitors' },
+            { key: 'bookings', label: 'Bookings' },
+          ]}
+          data={series(range.length + 3, period.points, 1.2).map((visitors, i) => ({
+            day: `Day ${i + 1}`,
+            visitors: Math.round(visitors * 16 * period.scale + 400),
+            bookings: Math.round(visitors * 5 * period.scale + 120),
+          }))}
+          formatX={(day) => String(day).replace('Day ', '')}
+          height={220}
+        />
+      </Card>
       <Card className="mt-4 flex flex-col gap-4">
         <CardHeader title="Top pages" subheader={`Sessions in the last ${range.replace('d', ' days')}`} />
         <Table caption="Top pages" containerClassName="border-b-2">
@@ -343,7 +328,7 @@ function Analytics() {
                 <TableCell>
                   <Sparkline
                     values={series(i + 11, 12, page.change / 6)}
-                    good={page.change > 0}
+                    color={page.change > 0 ? 'success' : 'destructive'}
                     label={page.change > 0 ? 'Rising' : 'Falling'}
                     className="h-6 w-20"
                   />
