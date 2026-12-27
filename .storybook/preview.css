@@ -48,3 +48,20 @@
   background-color: #202f36;
   color: #f1f7fb;
 }
+
+/* Mobile first: wide tables scroll sideways inside the page instead of widening it. */
+.sbdocs-content > table,
+.sbdocs-content table:not(.docblock-argstable) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+:has(> table.docblock-argstable) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+/* Long inline code (a prop list, a class name) wraps instead of pushing the page sideways. */
+.sbdocs-content :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
