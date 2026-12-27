@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Typography } from '../../../components/ui/typography'
 
-const variants = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'subtitle1', 'subtitle2', 'body1', 'body2', 'caption', 'overline'] as const
-
 const meta = {
   title: 'Customization/Theme/Typography',
   component: Typography,
@@ -26,20 +24,6 @@ export const Fonts: Story = {
         <p className="m-0 font-sans text-3xl font-bold">Salsa tonight</p>
         <p className="m-0 font-sans text-base">Everything else, at semibold by default</p>
       </div>
-    </div>
-  ),
-}
-
-export const Scale: Story = {
-  name: 'Variants',
-  render: () => (
-    <div className="flex flex-col gap-3">
-      {variants.map((variant) => (
-        <div key={variant} className="grid grid-cols-[6rem_1fr] items-baseline gap-4">
-          <code className="text-xs text-muted-foreground">{variant}</code>
-          <Typography variant={variant}>Doors open at 22:00</Typography>
-        </div>
-      ))}
     </div>
   ),
 }

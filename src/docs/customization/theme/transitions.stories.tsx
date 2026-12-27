@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Button } from '../../../components/ui/button'
-import { Fade, Grow } from '../../../components/ui/transitions'
 
 /** One box per keyframe animation of the theme; Replay remounts them so they play again. */
 function Animations() {
@@ -38,30 +37,6 @@ function Animations() {
   )
 }
 
-function Components() {
-  const [shown, setShown] = useState(true)
-  return (
-    <div className="flex flex-col gap-4">
-      <div>
-        <Button size="small" variant="secondary" onClick={() => setShown(!shown)}>
-          {shown ? 'Hide' : 'Show'}
-        </Button>
-      </div>
-      <div className="flex flex-wrap gap-4">
-        <Fade in={shown}>
-          <div className="rounded-2xl border-2 border-border bg-card p-4 text-sm">Fade</div>
-        </Fade>
-        <Grow in={shown}>
-          <div className="rounded-2xl border-2 border-border bg-card p-4 text-sm">Grow</div>
-        </Grow>
-        <Fade in={shown} timeout={600}>
-          <div className="rounded-2xl border-2 border-border bg-card p-4 text-sm">Fade, 600ms</div>
-        </Fade>
-      </div>
-    </div>
-  )
-}
-
 const meta = {
   title: 'Customization/Theme/Transitions',
   tags: ['beta'],
@@ -72,8 +47,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Keyframes: Story = { render: () => <Animations /> }
-
-export const TransitionComponents: Story = { name: 'Transition components', render: () => <Components /> }
 
 export const Utilities: Story = {
   render: () => (
