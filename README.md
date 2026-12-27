@@ -35,6 +35,7 @@ Reimplemented from the `ai` project, or built in its style for the rest of the M
 | `CalendarPicker`                                                    | `src/components/ui/calendar-picker.tsx`                           | Components/Inputs/Date Picker            |
 | `DateField`, `RangeFields`, `DatePickerPopup`                       | `src/components/ui/date-field.tsx`                                | Components/Inputs/Date Picker            |
 | `Chip`, `ToggleChip`                                                | `src/components/ui/chip.tsx`                                      | Components/Data display/Chip             |
+| `Tag`, `TagGroup`, `formatPrice`                                    | `src/components/ui/tag.tsx`                                       | Components/Data display/Tag              |
 | `Tooltip`                                                           | `src/components/ui/tooltip.tsx`                                   | Components/Data display/Tooltip          |
 | `Highlight`                                                         | `src/components/ui/highlight.tsx`                                 | Components/Data display/Highlight        |
 | `Skeleton`                                                          | `src/components/ui/skeleton.tsx`                                  | Components/Feedback/Skeleton             |
@@ -89,6 +90,8 @@ Reimplemented from the `ai` project, or built in its style for the rest of the M
 | `Popper`                                                            | `src/components/ui/popper.tsx`                                    | Components/Utils/Popper                  |
 | `Portal`                                                            | `src/components/ui/portal.tsx`                                    | Components/Utils/Portal                  |
 | `TextareaAutosize`                                                  | `src/components/ui/textarea-autosize.tsx`                         | Components/Utils/Textarea Autosize       |
+| `AspectRatio`                                                       | `src/components/ui/aspect-ratio.tsx`                              | Components/Layout/Aspect Ratio           |
+| `VisuallyHidden`                                                    | `src/components/ui/visually-hidden.tsx`                           | Components/Utils/Visually Hidden         |
 | `Fade`, `Grow`, `Slide`, `Collapse`                                 | `src/components/ui/transitions.tsx`                               | Components/Utils/Transitions             |
 | `ToggleSwitch`                                                      | `src/components/ui/toggle-switch.tsx`                             | Components/Inputs/Toggle Button          |
 | `Card` (`CardHeader`, `CardMedia`, `CardActions`, `CardActionArea`) | `src/components/ui/card.tsx`                                      | Components/Surfaces/Card                 |
