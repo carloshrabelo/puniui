@@ -1,0 +1,40 @@
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../PageHeader'
+import * as AspectRatioStories from './aspect-ratio.stories'
+
+<Meta of={AspectRatioStories} />
+
+<PageHeader title="Aspect Ratio" status="beta" description="A box that keeps its width-to-height ratio as it resizes." />
+
+<Canvas of={AspectRatioStories.Basic} />
+
+## Usage
+
+`ratio` is the width divided by the height: `16 / 9` for a video, `1` for a square. The box takes the width of its container and the height follows, so the page does not jump while a picture or an embed loads.
+
+<Source
+  language="tsx"
+  code={"<AspectRatio ratio={16 / 9} className=\"rounded-2xl\">\n  <iframe src=\"https://www.youtube-nocookie.com/embed/…\" title=\"Salsa basics\" />\n</AspectRatio>"}
+/>
+
+## Ratios
+
+<Canvas of={AspectRatioStories.Ratios} />
+
+## Pictures, video and embeds
+
+An `img`, `video` or `iframe` child fills the box. Pictures and video are cropped to cover it (`object-cover`); add `className="object-contain"` on the child to show all of it instead.
+
+## Other content
+
+Any other child is laid out inside the box as usual, e.g. a placeholder centred while a map loads.
+
+<Canvas of={AspectRatioStories.Content} />
+
+## Accessibility
+
+The box adds no semantics. Give pictures an `alt` and embeds a `title`, as you would without it.
+
+## API
+
+<ArgTypes of={AspectRatioStories} />
