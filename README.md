@@ -105,7 +105,7 @@ Reimplemented from the `ai` project, or built in its style for the rest of the M
 | `TreeSelect`                                                        | `src/components/ui/tree-select.tsx`                               | Components/Inputs/Tree Select            |
 | `Cascader`                                                          | `src/components/ui/cascader.tsx`                                  | Components/Inputs/Cascader               |
 | `Mentions`                                                          | `src/components/ui/mentions.tsx`                                  | Components/Inputs/Mentions               |
-| `TagInput`                                                          | `src/components/ui/chip.tsx`                                      | Components/Data display/Chip             |
+| `ChipInput`                                                         | `src/components/ui/chip.tsx`                                      | Components/Data display/Chip             |
 | `OtpField`                                                          | `src/components/ui/otp-field.tsx`                                 | Components/Inputs/OTP Field              |
 | `ScrollTopFab`, `FabGroup`                                          | `src/components/ui/fab.tsx`                                       | Components/Inputs/Floating Action Button |
 | `Image`, `ImagePreviewGroup`                                        | `src/components/ui/image.tsx`                                     | Components/Data display/Image            |

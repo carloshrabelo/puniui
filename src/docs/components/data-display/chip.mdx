@@ -26,9 +26,9 @@ With `onClose`, the chip gets an ✕ that removes it: for active filters or chos
 
 <Canvas of={ChipStories.Closable} />
 
-## Editable tags
+## Editable chips
 
-`TagInput` is a field that holds a list of tags. Type and press Enter, or a separator (a comma by default, `separators` changes it), to add the text as a tag. Backspace in the empty input removes the last tag, pasted text is split on the separators, and text left in the input becomes a tag when the field loses the focus. `validate` refuses tags (here, anything that is not an email), duplicates are skipped unless `allowDuplicates`, and `max` limits the count. With `name`, each tag goes in its own hidden input. The same tags show in [Select](?path=/docs/components-inputs-select--docs) and [Autocomplete](?path=/docs/components-inputs-autocomplete--docs) with `multiple`.
+`ChipInput` is a field that holds a list of chips. Type and press Enter, or a separator (a comma by default, `separators` changes it), to add the text as a chip. Backspace in the empty input removes the last chip, pasted text is split on the separators, and text left in the input becomes a chip when the field loses the focus. `validate` refuses chips (here, anything that is not an email), duplicates are skipped unless `allowDuplicates`, and `max` limits the count. With `name`, each chip goes in its own hidden input. The same chips show in [Select](?path=/docs/components-inputs-select--docs) and [Autocomplete](?path=/docs/components-inputs-autocomplete--docs) with `multiple`.
 
 <Canvas of={ChipStories.Editable} />
 

@@ -38,13 +38,13 @@ function ChipContent({ icon, children }: Pick<ChipContentProps, 'icon' | 'childr
 }
 
 export type ChipProps = ChipContentProps & {
-  /** Shows an ✕ that calls it: a closable tag. */
+  /** Shows an ✕ that calls it: a closable chip. */
   onClose?: () => void
   /** Accessible name of the ✕. Default: "Remove" and the chip's text. */
   closeLabel?: string
   /**
-   * The ✕ is a Tab stop (default). Fields with tags turn it off: there the focus stays in the input, and Backspace
-   * removes the last tag.
+   * The ✕ is a Tab stop (default). Fields with chips turn it off: there the focus stays in the input, and Backspace
+   * removes the last chip.
    */
   closeFocusable?: boolean
   /** `small`: 24px, for chips inside a field. */
@@ -52,7 +52,7 @@ export type ChipProps = ChipContentProps & {
   className?: string
 }
 
-/** Read-only chip, 28px tall (24px small). With `onClose`, a closable tag with an ✕. */
+/** Read-only chip, 28px tall (24px small). With `onClose`, a closable chip with an ✕. */
 export function Chip({ icon, children, colors, onClose, closeLabel, closeFocusable = true, size = 'medium', className }: ChipProps) {
   const name = closeLabel ?? `Remove ${typeof children === 'string' || typeof children === 'number' ? children : ''}`.trim()
   return (
@@ -123,19 +123,19 @@ export function ToggleChip({ icon, children, colors, pressed, variant = 'default
   )
 }
 
-export type TagInputProps = FieldOwnProps & {
+export type ChipInputProps = FieldOwnProps & {
   value: readonly string[]
   onChange: (value: string[]) => void
   placeholder?: string
-  /** Keys that turn the text into a tag, besides Enter. Pasted text is split on them too. */
+  /** Keys that turn the text into a chip, besides Enter. Pasted text is split on them too. */
   separators?: readonly string[]
-  /** Return false to refuse a tag (e.g. not an email). */
-  validate?: (tag: string) => boolean
-  /** The same tag twice. */
+  /** Return false to refuse a chip (e.g. not an email). */
+  validate?: (chip: string) => boolean
+  /** The same chip twice. */
   allowDuplicates?: boolean
-  /** At most this many tags; the input hides when it is reached. */
+  /** At most this many chips; the input hides when it is reached. */
   max?: number
-  /** Background and text classes of the tags. */
+  /** Background and text classes of the chips. */
   colors?: string
   size?: 'small' | 'medium'
   disabled?: boolean
@@ -145,11 +145,11 @@ export type TagInputProps = FieldOwnProps & {
 }
 
 /**
- * An editable list of tags in a field: type and press Enter (or a separator such as a comma) to add one, Backspace in
- * the empty input removes the last, and each tag has an ✕. Text left in the input becomes a tag when the field loses
+ * An editable list of chips in a field: type and press Enter (or a separator such as a comma) to add one, Backspace in
+ * the empty input removes the last, and each chip has an ✕. Text left in the input becomes a chip when the field loses
  * the focus.
  */
-export function TagInput({
+export function ChipInput({
   label,
   hideLabel,
   helperText,
@@ -169,18 +169,18 @@ export function TagInput({
   name,
   id,
   className,
-}: TagInputProps) {
+}: ChipInputProps) {
   const [text, setText] = useState('')
   const full = max !== undefined && value.length >= max
 
   const add = (raw: readonly string[]) => {
     const next = [...value]
     for (const piece of raw) {
-      const tag = piece.trim()
-      if (!tag || (max !== undefined && next.length >= max)) continue
-      if (!allowDuplicates && next.includes(tag)) continue
-      if (validate && !validate(tag)) continue
-      next.push(tag)
+      const chip = piece.trim()
+      if (!chip || (max !== undefined && next.length >= max)) continue
+      if (!allowDuplicates && next.includes(chip)) continue
+      if (validate && !validate(chip)) continue
+      next.push(chip)
     }
     if (next.length !== value.length) onChange(next)
   }
@@ -229,7 +229,7 @@ export function TagInput({
         <div
           className={cn(inputBoxVariants({ size, error }), 'flex-wrap gap-1.5 py-1', disabled && 'cursor-not-allowed opacity-60')}
           onMouseDown={(event) => {
-            // A click on the box (not on a tag) puts the focus in the input.
+            // A click on the box (not on a chip) puts the focus in the input.
             if (event.target === event.currentTarget) {
               event.preventDefault()
               document.getElementById(inputId)?.focus()
@@ -237,10 +237,10 @@ export function TagInput({
           }}
         >
           <ul className="contents m-0 list-none p-0">
-            {value.map((tag, index) => (
-              <li key={`${tag}-${index}`} className="contents">
+            {value.map((chip, index) => (
+              <li key={`${chip}-${index}`} className="contents">
                 <Chip size="small" colors={colors} onClose={disabled ? undefined : () => onChange(value.filter((_, at) => at !== index))}>
-                  {tag}
+                  {chip}
                 </Chip>
               </li>
             ))}
@@ -263,7 +263,7 @@ export function TagInput({
               className={cn(bareInput, 'min-w-24 py-1.5')}
             />
           )}
-          {name !== undefined && value.map((tag, index) => <input key={`${tag}-${index}`} type="hidden" name={name} value={tag} />)}
+          {name !== undefined && value.map((chip, index) => <input key={`${chip}-${index}`} type="hidden" name={name} value={chip} />)}
         </div>
       )}
     </Field>

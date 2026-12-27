@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
-import { Chip, TagInput, ToggleChip } from '../../../components/ui/chip'
+import { Chip, ChipInput, ToggleChip } from '../../../components/ui/chip'
 
 const meta = {
   title: 'Components/Data display/Chip',
   component: Chip,
-  subcomponents: { ToggleChip, TagInput },
+  subcomponents: { ToggleChip, ChipInput },
   tags: ['beta'],
   args: { children: 'Salsa', colors: 'bg-red-700 text-white' },
 } satisfies Meta<typeof Chip>
@@ -91,7 +91,7 @@ export const Closable: Story = { render: () => <ClosableChips /> }
 function Tags({ email = false }: { email?: boolean }) {
   const [value, setValue] = useState<string[]>(email ? ['ana@example.com'] : ['beginners', 'outdoor'])
   return email ? (
-    <TagInput
+    <ChipInput
       label="Invite"
       placeholder="Type emails, comma between them"
       value={value}
@@ -101,12 +101,12 @@ function Tags({ email = false }: { email?: boolean }) {
       helperText="Up to 5 emails; anything else is refused."
     />
   ) : (
-    <TagInput label="Tags" placeholder="Add a tag" value={value} onChange={setValue} helperText="Enter or comma adds a tag." />
+    <ChipInput label="Chips" placeholder="Add a chip" value={value} onChange={setValue} helperText="Enter or comma adds a chip." />
   )
 }
 
 export const Editable: Story = {
-  name: 'Editable tags',
+  name: 'Editable chips',
   render: () => (
     <div className="flex flex-wrap items-start gap-6">
       <Tags />
