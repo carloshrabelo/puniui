@@ -228,6 +228,7 @@ export function BookingCheckout() {
                       value={time}
                       onChange={setTime}
                       minuteStep={30}
+                      placeholder={TIMES[classId][0]}
                       error={!!errors.time}
                       helperText={errors.time ?? `Starts at ${TIMES[classId].join(' or ')}.`}
                       fullWidth
