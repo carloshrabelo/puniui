@@ -1,4 +1,4 @@
-import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../PageHeader'
 import * as ChipStories from './chip.stories'
 
@@ -31,6 +31,20 @@ With `onClose`, the chip gets an ✕ that removes it: for active filters or chos
 `TagInput` is a field that holds a list of tags. Type and press Enter, or a separator (a comma by default, `separators` changes it), to add the text as a tag. Backspace in the empty input removes the last tag, pasted text is split on the separators, and text left in the input becomes a tag when the field loses the focus. `validate` refuses tags (here, anything that is not an email), duplicates are skipped unless `allowDuplicates`, and `max` limits the count. With `name`, each tag goes in its own hidden input. The same tags show in [Select](?path=/docs/components-inputs-select--docs) and [Autocomplete](?path=/docs/components-inputs-autocomplete--docs) with `multiple`.
 
 <Canvas of={ChipStories.Editable} />
+
+## Value chips
+
+`ValueChip` shows a value with what it is for, such as a price: "€5 members". It is read-only, so it has a flat 2px frame instead of the 3D base. The value is bold with tabular figures; the label is muted.
+
+- `uncertain` marks a value that is not confirmed: a question mark after it, and the reason as tooltip and screen-reader text.
+- `icon` replaces the label visually; the label stays as tooltip and for screen readers, so always give one.
+- `layout="stacked"` puts the label under the value; `tone="primary"` singles out one value; `dashed` is for something that is not a value.
+
+`ChipGroup` lays the chips out in a wrapping row, with `extras` text after them. `joined` turns them into one pill split by dividers, for a value and its details. With a `label`, the group is a list with that name. `formatPrice(amount, { currency, locale, freeText })` formats amounts with `Intl.NumberFormat`, and 0 as "Free".
+
+<Canvas of={ChipStories.ValueChips} />
+
+<Source language="tsx" code={"import { ChipGroup, formatPrice, ValueChip } from './components/ui/value-chip'\n\nconst eur = (amount: number) => formatPrice(amount, { currency: 'EUR' })\n\n<ChipGroup label=\"Prices\" extras=\"cash only\">\n  <ValueChip value={eur(5)} label=\"members\" tone=\"primary\" />\n  <ValueChip value={eur(5)} uncertain=\"price not confirmed\" />\n  <ChipGroup joined>\n    <ValueChip value={eur(8)} />\n    <ValueChip label=\"drink included\" />\n  </ChipGroup>\n</ChipGroup>"} />
 
 ## API
 

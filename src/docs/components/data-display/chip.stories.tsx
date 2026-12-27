@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Chip, TagInput, ToggleChip } from '../../../components/ui/chip'
+import { ClockIcon, UserIcon } from '../../../components/ui/icons'
+import { ChipGroup, formatPrice, ValueChip } from '../../../components/ui/value-chip'
 
 const meta = {
   title: 'Components/Data display/Chip',
@@ -111,6 +113,48 @@ export const Editable: Story = {
     <div className="flex flex-wrap items-start gap-6">
       <Tags />
       <Tags email />
+    </div>
+  ),
+}
+
+const eur = (amount: number) => formatPrice(amount, { currency: 'EUR', locale: 'en-IE' })
+
+export const ValueChips: Story = {
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <ChipGroup label="Prices">
+        <ValueChip value={eur(5)} label="members" />
+        <ValueChip value={eur(8)} label="non-members" />
+        <ValueChip value={eur(0)} />
+      </ChipGroup>
+      <ChipGroup extras="cash only">
+        <ChipGroup joined>
+          <ValueChip value={eur(8)} />
+          <ValueChip label="drink included" />
+        </ChipGroup>
+        <ValueChip value={eur(3)} label="students" />
+      </ChipGroup>
+      <ChipGroup>
+        <ValueChip value={eur(5)} uncertain="price not confirmed" />
+        <ValueChip value={eur(12.5)} label="with the class" icon={<UserIcon />} />
+        <ValueChip value="90 min" label="duration" icon={<ClockIcon />} />
+      </ChipGroup>
+      <ChipGroup>
+        <ValueChip value={eur(5)} label="members" tone="primary" />
+        <ValueChip value={eur(8)} label="at the door" />
+      </ChipGroup>
+      <ChipGroup>
+        <ValueChip value={eur(5)} label="members" layout="stacked" />
+        <ValueChip value={eur(8)} label="at the door" layout="stacked" />
+      </ChipGroup>
+      <ChipGroup joined dashed>
+        <ValueChip label="See description" />
+        <ValueChip label="Ask the organizer" />
+      </ChipGroup>
+      <ChipGroup size="small">
+        <ValueChip size="small" value={eur(5)} label="members" />
+        <ValueChip size="small" value={eur(3)} label="students" />
+      </ChipGroup>
     </div>
   ),
 }

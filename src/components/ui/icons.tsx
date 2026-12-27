@@ -159,6 +159,13 @@ export const InfoIcon = (props: SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
+export const QuestionIcon = (props: SVGProps<SVGSVGElement>) => (
+  <svg aria-hidden="true" {...outline} {...props}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M9.75 9.5a2.4 2.4 0 1 1 3.4 2.2c-.7.33-1.15.9-1.15 1.65v.4M12 16.75v.01" strokeWidth={2.5} />
+  </svg>
+)
+
 export const WarningIcon = (props: SVGProps<SVGSVGElement>) => (
   <svg aria-hidden="true" {...outline} {...props}>
     <path d="M10.3 4.2a2 2 0 013.4 0l7.5 13a2 2 0 01-1.7 3H4.5a2 2 0 01-1.7-3z" />
