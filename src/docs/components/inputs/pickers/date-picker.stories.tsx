@@ -6,6 +6,7 @@ import {
   CalendarPicker,
   DateField,
   DatePicker,
+  DateRangePicker,
   DateTimeField,
   lastDays,
   PeriodField,
@@ -19,7 +20,7 @@ const today = todayIso()
 const meta = {
   title: 'Components/Inputs/Pickers/Date Picker',
   component: DatePicker,
-  subcomponents: { Calendar, CalendarPicker, DateField, RangeFields, PeriodField, PeriodPicker, DateTimeField },
+  subcomponents: { Calendar, CalendarPicker, DateRangePicker, DateField, RangeFields, PeriodField, PeriodPicker, DateTimeField },
   tags: ['beta'],
   args: { label: 'Date', locale: 'en-US', selectionMode: 'single', trigger: 'input', size: 'medium', monthsCount: 1 },
   argTypes: {
@@ -56,6 +57,32 @@ export const Overview: Story = {
 export const Range: Story = {
   args: { label: 'Stay', selectionMode: 'range', trigger: 'button', monthsCount: 2, placeholder: 'Check-in – check-out' },
   render: (args) => <WithValue>{(onChange) => <DatePicker {...args} onChange={onChange} />}</WithValue>,
+}
+
+export const TwoFields: Story = {
+  name: 'Range in two fields',
+  render: () => {
+    const [period, setPeriod] = useState<IsoDate[]>([today, addDays(today, 6)])
+    return (
+      <div className="flex w-full flex-col gap-2">
+        <DateRangePicker
+          label="Stay"
+          startLabel="Check-in"
+          endLabel="Check-out"
+          locale="en-US"
+          value={period}
+          onChange={setPeriod}
+          disablePast
+          today={today}
+          presets={[
+            { label: 'This week', value: () => [today, addDays(today, 6)] },
+            { label: 'Next 30 days', value: () => [today, addDays(today, 30)] },
+          ]}
+        />
+        <p className="m-0 text-sm text-muted-foreground">Value: {period.length ? period.join(' → ') : '(none)'}</p>
+      </div>
+    )
+  },
 }
 
 export const Multiple: Story = {

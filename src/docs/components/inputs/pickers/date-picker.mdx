@@ -30,6 +30,14 @@ import * as DatePickerStories from './date-picker.stories'
 
 <Source language="tsx" code={"<DatePicker label=\"Stay\" selectionMode=\"range\" monthsCount={2} trigger=\"button\" onChange={(value, [start, end]) => {}} />"} />
 
+### Range in two fields
+
+`DateRangePicker` shows the start and the end in two fields, `startLabel` and `endLabel`, that share one range calendar, two months wide by default (`monthsCount`). Each field has its own calendar button: from the start field the calendar picks both days; from the end field it keeps the start and picks the end. Both fields can be typed in; `onChange` gets `[start, end]` once both are valid and in order, or `[]` when both are emptied. An end before the start shows `rangeOrderMessage` when the field loses the focus and stops the form; `startName` and `endName` submit both days. It takes the same limits, presets and labels as `DatePicker`.
+
+<Canvas of={DatePickerStories.TwoFields} />
+
+<Source language="tsx" code={"const [period, setPeriod] = useState<IsoDate[]>([])\n\n<DateRangePicker\n  label=\"Stay\"\n  startLabel=\"Check-in\"\n  endLabel=\"Check-out\"\n  value={period}\n  onChange={setPeriod}\n  presets={[{ label: 'Next 30 days', value: () => [today, addDays(today, 30)] }]}\n/>"} />
+
 ### Multiple days
 
 `selectionMode="multiple"` toggles each day it clicks, and keeps the popup open. The value is the days in order, joined by commas.
@@ -162,7 +170,7 @@ With `name`, a hidden input submits `YYYY-MM-DD`, or the days joined with commas
 
 ## Accessibility
 
-The popup is a dialog named after the field's label. Each month is a `role="grid"` labelled with its month and year; days are gridcells with the full date as their name, `aria-selected` when picked, `aria-disabled` when they can't be, and `aria-current="date"` for today. On open the focus goes to the selected day, or today. Every text is a prop, for translation: `invalidDateMessage`, `rangeEndMessage`, `calendarButtonLabel`, `todayText`, `clearText`, `presetsLabel`, `previousMonthLabel`, `nextMonthLabel`, `previousYearLabel`, `nextYearLabel`, `previousYearsLabel` and `nextYearsLabel`. Animations stop with reduced motion.
+The popup is a dialog named after the field's label. Each month is a `role="grid"` labelled with its month and year; days are gridcells with the full date as their name, `aria-selected` when picked, `aria-disabled` when they can't be, and `aria-current="date"` for today. On open the focus goes to the selected day, or today. Every text is a prop, for translation: `invalidDateMessage`, `rangeEndMessage`, `calendarButtonLabel`, `todayText`, `clearText`, `presetsLabel`, `previousMonthLabel`, `nextMonthLabel`, `previousYearLabel`, `nextYearLabel`, `previousYearsLabel` and `nextYearsLabel`. In `DateRangePicker` both fields sit in a group named by `label`, each with its own label and a calendar button named by `startCalendarLabel` or `endCalendarLabel`; the open button has `aria-expanded`, and errors are linked with `aria-describedby`. Animations stop with reduced motion.
 
 <table>
   <thead>
