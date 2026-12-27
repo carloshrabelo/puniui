@@ -1,0 +1,92 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../PageHeader'
+
+<Meta title="Getting started/Accessibility" tags={['beta']} />
+
+<PageHeader title="Accessibility" status="beta" description="How PuniUI works with the keyboard, screen readers, contrast and reduced motion." />
+
+PuniUI aims for [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA. Each component page ends with an **Accessibility** section that says what it does and what is left to you; this page is the overview.
+
+## Patterns
+
+Interactive components follow the patterns of the [WAI-ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/patterns/) (APG), and use native HTML wherever it does the job: a real `<button>`, `<input>`, `<dialog>`, `<details>`, `<label>`. ARIA is added only where HTML has no element for the pattern, such as a combobox or a tree.
+
+| Pattern                  | Components                                                                                                                                                                                  |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button and toggle button | [Button](?path=/docs/components-inputs-button--docs), [Toggle Button](?path=/docs/components-inputs-toggle-button--docs), [Switch](?path=/docs/components-inputs-switch--docs)              |
+| Combobox and listbox     | [Select](?path=/docs/components-inputs-select--docs), [Autocomplete](?path=/docs/components-inputs-autocomplete--docs), [Mentions](?path=/docs/components-inputs-mentions--docs)            |
+| Menu and menubar         | [Menu](?path=/docs/components-navigation-menu--docs), [Menubar](?path=/docs/components-navigation-menubar--docs)                                                                            |
+| Tabs                     | [Tabs](?path=/docs/components-navigation-tabs--docs)                                                                                                                                        |
+| Dialog (modal)           | [Dialog](?path=/docs/components-feedback-dialog--docs), [Drawer](?path=/docs/components-navigation-drawer--docs)                                                                            |
+| Disclosure               | [Accordion](?path=/docs/components-surfaces-accordion--docs)                                                                                                                                |
+| Radio group              | [Radio Group](?path=/docs/components-inputs-radio-group--docs), [Rating](?path=/docs/components-inputs-rating--docs)                                                                         |
+| Slider                   | [Slider](?path=/docs/components-inputs-slider--docs), [Splitter](?path=/docs/components-layout-splitter--docs)                                                                              |
+| Tree                     | [Tree](?path=/docs/components-data-display-tree--docs)                                                                                                                                      |
+| Toolbar                  | [Rich Text Editor](?path=/docs/components-inputs-rich-text-editor--docs)                                                                                                                    |
+| Carousel                 | [Carousel](?path=/docs/components-data-display-carousel--docs)                                                                                                                              |
+
+## Keyboard
+
+Everything that works with a pointer works with the keyboard. Composite widgets (a tab list, a menu, a radio group, a toolbar) are one stop in the Tab order, and the arrow keys move inside them (roving `tabindex`).
+
+| Keys                       | What they do                                                             |
+| -------------------------- | ------------------------------------------------------------------------ |
+| Tab and Shift+Tab          | Move between controls, and between composite widgets.                    |
+| Enter and Space            | Press a button, open a menu or a select, check a box.                    |
+| Arrow keys                 | Move inside a tab list, menu, listbox, radio group, toolbar, tree.       |
+| Home and End               | Go to the first or last item; the minimum and maximum of a slider.       |
+| Typing letters             | Jump to the matching option in a menu or a select (type-ahead).          |
+| Esc                        | Close the top layer: a menu, a popover, a dialog, a drawer.              |
+
+## Focus
+
+- **Visible focus.** Controls show a 2px ring in the `--ring` colour on keyboard focus (`:focus-visible`), and no ring on a mouse click. Fields turn their border primary while they have focus.
+- **Focus moves with layers.** Opening a dialog, drawer, menu or popover moves the focus inside it; closing it brings the focus back to the control that opened it. Modal layers keep the focus inside until they close.
+- **Nothing is lost.** A control that disappears hands the focus to a sensible neighbour, e.g. removing a chip focuses the next one.
+
+Use [Visually Hidden](?path=/docs/components-utils-visually-hidden--docs) with `focusable` for a "Skip to content" link at the top of your pages.
+
+## Colour and contrast
+
+The theme was checked for contrast in both modes. Text is AA (at least 4.5:1) and large text and controls at least 3:1. Each colour used as text has an `-ink` variant tuned for the background it sits on:
+
+| Token                    | Light                  | Dark                 |
+| ------------------------ | ---------------------- | -------------------- |
+| `--muted-foreground`     | 4.69:1                 | AA on `--background` |
+| `--secondary-foreground` | 4.6:1                  | 7.9:1                |
+| `--primary-ink`          | 5.8:1 on the background | 5.5:1 (a lighter lilac: the purple itself is 2.7:1 on dark) |
+| `--destructive-ink`      | 5.3:1                  | 6:1                  |
+| `--success-ink`          | 5:1                    | 8:1                  |
+| `--warning-ink`          | 5.5:1                  | 9.8:1                |
+| `--info-ink`             | 5.4:1                  | 7.5:1                |
+| `--warning-foreground` on `--warning` | 8.7:1     | 8.7:1                |
+
+Colour is never the only signal: errors also have a message and an icon or bold text, the selected tab has an underline, statuses in chips have words. When you change the palette, check the new pairs again (see [Color](?path=/docs/customization-color--docs) and [Dark mode](?path=/docs/customization-dark-mode--docs)).
+
+## Motion
+
+Animations are short and none carries meaning on its own. With the system setting **Reduce motion** (`prefers-reduced-motion`), components drop their slides, bounces and zooms (`motion-reduce:` classes) and change state at once; a carousel's autoplay starts paused.
+
+## Screen readers
+
+- **Names.** Every control has an accessible name: its text, its label, or an `aria-label` for icon-only controls.
+- **Texts you can translate.** Words that only screen readers hear, like "Close", "Next slide" or "Show password", are props with English defaults (`closeText`, `nextText`, `showPasswordText`…), so a translated app has no English left in it.
+- **Changes are announced.** Toasts, snackbars, search counts and form errors use live regions or `aria-describedby`, without moving the focus.
+- **Decoration is hidden.** Icons next to text, dividers and drawn shapes are `aria-hidden`.
+
+## Forms
+
+[Text Field](?path=/docs/components-inputs-text-field--docs) and the other fields connect the label, the helper text and the error message to the control (`<label for>`, `aria-describedby`, `aria-invalid`). [Form](?path=/docs/components-inputs-form--docs) shows the errors only after a field was tried or the form submitted, and moves the focus to the first invalid field on submit. A required field has `required` and a visible asterisk.
+
+## Touch targets
+
+Medium controls are 44px tall, the size WCAG recommends for touch. Small controls (36px) are for dense, pointer-first screens; keep at least 24px between small targets.
+
+## Testing your screens
+
+1. **Keyboard only.** Put the mouse away and do the task with Tab, the arrows, Enter, Space and Esc. Check that you can always see where the focus is.
+2. **Automated checks.** Run [axe](https://github.com/dequelabs/axe-core) on your pages (for example with `@axe-core/playwright` in end-to-end tests). It finds missing names, contrast problems and broken ARIA, but not every problem.
+3. **A screen reader.** Try the main flows with VoiceOver (macOS, iOS), NVDA (Windows) or TalkBack (Android).
+4. **Zoom and reduced motion.** Zoom to 200%, and turn on reduced motion in the system settings.
+
+Found an accessibility problem in a component? Please report it: see [Support](?path=/docs/getting-started-support--docs).
