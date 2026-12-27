@@ -108,6 +108,23 @@
   --badge-foreground: #141450;
 }
 
+/*
+ * Mobile first: a control smaller than 40×40px (a chip's ✕, a carousel dot) keeps its look but gets an invisible
+ * 40×40 hit area centred on it. Don't use it on an element that is itself positioned absolute or fixed.
+ */
+@utility touch-target {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.5rem);
+    height: max(100%, 2.5rem);
+    transform: translate(-50%, -50%);
+  }
+}
+
 @theme {
   /* Calendar month change: the new month slides in from the side it comes from. */
   --animate-month-next: month-next 200ms ease-out;
