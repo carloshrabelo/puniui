@@ -145,7 +145,8 @@ export function Carousel({
       <div
         ref={trackRef}
         onScroll={onScroll}
-        // Focusable so the arrow keys and screen readers can reach a scrolling region.
+        // Focusable so the arrow keys and screen readers can reach a scrolling region (axe: scrollable-region-focusable).
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
         tabIndex={0}
         aria-live={rotating ? 'off' : 'polite'}
         className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain rounded-2xl [scrollbar-width:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-scrollbar]:hidden"

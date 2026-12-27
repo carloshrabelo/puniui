@@ -221,7 +221,7 @@ export type ImageProps = Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'
     /** Shown when `src` fails to load. Without it, a muted box with an image icon. */
     fallback?: string
     /** While loading: `true` for a pulsing block, or your own node, e.g. a tiny blurred version. */
-    placeholder?: boolean | ReactNode
+    placeholder?: ReactNode
     /** Opens a larger view on click (default). `{ src }` previews a larger file than the thumbnail. */
     preview?: boolean | { src: string }
     /** Text on the hover overlay. */

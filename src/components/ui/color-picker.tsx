@@ -13,7 +13,11 @@ const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(mi
 export function parseHex(text: string): Rgba | null {
   let hex = text.trim().replace(/^#/, '').toLowerCase()
   if (!/^([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/.test(hex)) return null
-  if (hex.length <= 4) hex = [...hex].map((c) => c + c).join('')
+  if (hex.length <= 4)
+    hex = hex
+      .split('')
+      .map((c) => c + c)
+      .join('')
   const n = (i: number) => parseInt(hex.slice(i, i + 2), 16)
   return { r: n(0), g: n(2), b: n(4), a: hex.length === 8 ? Math.round((n(6) / 255) * 100) / 100 : 1 }
 }
@@ -341,7 +345,6 @@ export function ColorPicker({
             aria-expanded={open}
             aria-labelledby={`${labelId} ${id}`}
             aria-describedby={describedBy}
-            aria-invalid={error || undefined}
             onClick={() => setOpen((current) => !current)}
             className={cn(
               inputBoxVariants({ size, error }),

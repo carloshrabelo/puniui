@@ -37,7 +37,14 @@ export const PHONE_COUNTRIES: readonly PhoneCountry[] = [
 
 /** The flag of a country code, from its two regional indicator letters; a globe for the free format. */
 export const flagOf = (code: string) =>
-  code === 'ZZ' ? '🌐' : String.fromCodePoint(...[...code.toUpperCase()].map((letter) => 0x1f1e6 + letter.charCodeAt(0) - 65))
+  code === 'ZZ'
+    ? '🌐'
+    : String.fromCodePoint(
+        ...code
+          .toUpperCase()
+          .split('')
+          .map((letter) => 0x1f1e6 + letter.charCodeAt(0) - 65),
+      )
 
 const digitsOf = (text: string) => text.replace(/\D/g, '')
 

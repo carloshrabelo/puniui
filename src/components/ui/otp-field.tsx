@@ -63,7 +63,11 @@ export function OtpField({
   latest.current = value
   const id = useId()
   const allowed = mode === 'numeric' ? /[0-9]/ : /[0-9a-z]/i
-  const clean = (text: string) => [...text].filter((char) => allowed.test(char)).join('')
+  const clean = (text: string) =>
+    text
+      .split('')
+      .filter((char) => allowed.test(char))
+      .join('')
 
   const commit = (next: string) => {
     next = next.slice(0, length)

@@ -58,7 +58,7 @@ export function ToggleSwitch<T extends string>({
     else {
       pill.style.transition = 'none'
       place()
-      void pill.offsetWidth
+      pill.getBoundingClientRect() // forces a reflow, so the jump is not animated
       pill.style.transition = ''
       placed.current = true
     }

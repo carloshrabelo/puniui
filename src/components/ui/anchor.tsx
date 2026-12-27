@@ -45,8 +45,10 @@ export function Anchor({ items, label = 'On this page', direction = 'vertical', 
     const observer = new IntersectionObserver(
       (entries) => {
         // A section that only touches the edge (ratio 0), like the one just above a section scrolled to, does not count.
-        for (const entry of entries)
-          entry.isIntersecting && entry.intersectionRatio > 0 ? visible.add(entry.target) : visible.delete(entry.target)
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.intersectionRatio > 0) visible.add(entry.target)
+          else visible.delete(entry.target)
+        }
         const first = targets.find((target) => visible.has(target))
         if (first) setActive(`#${first.id}`)
       },

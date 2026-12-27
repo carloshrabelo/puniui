@@ -30,7 +30,7 @@ function EmptyTray({ className }: { className?: string }) {
 
 export type EmptyProps = {
   /** `default`: a larger illustration, for whole pages and cards. `simple`: a small tray, for lists and fields. Your own node, or `false` for none. */
-  image?: 'default' | 'simple' | ReactNode | false
+  image?: 'default' | 'simple' | (string & {}) | Exclude<ReactNode, string>
   /** The message. Say what is missing and, if you can, how to get some. */
   description?: ReactNode
   /** An action under the message, e.g. a button that creates the first item. */

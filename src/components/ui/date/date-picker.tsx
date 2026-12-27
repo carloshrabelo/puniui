@@ -341,7 +341,7 @@ export function DatePicker({
     if (complete && !inline) close()
   }
 
-  const usePreset = (preset: DatePreset) => {
+  const applyPreset = (preset: DatePreset) => {
     const picked = toArray(typeof preset.value === 'function' ? preset.value() : preset.value)
     const next =
       selectionMode === 'single' ? picked.slice(0, 1) : selectionMode === 'range' ? [picked[0], picked[picked.length - 1]].sort() : picked
@@ -365,7 +365,7 @@ export function DatePicker({
               key={preset.label}
               variant="ghost"
               size="small"
-              onClick={() => usePreset(preset)}
+              onClick={() => applyPreset(preset)}
               className="shrink-0 justify-start normal-case"
             >
               {preset.label}
@@ -514,7 +514,6 @@ export function DatePicker({
               aria-controls={open ? popupId : undefined}
               aria-labelledby={`${labelId} ${controlId}`}
               aria-describedby={describedBy}
-              aria-invalid={fieldError || undefined}
               onClick={() => (open ? close() : setOpen(true))}
               className={cn(
                 inputBoxVariants({ size, error: fieldError }),

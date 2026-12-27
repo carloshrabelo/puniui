@@ -172,7 +172,7 @@ export function Popconfirm({
               <Button ref={cancelRef} size="small" variant="secondary" onClick={cancel} disabled={loading}>
                 {cancelText}
               </Button>
-              <Button size="small" color={okColor} onClick={confirm} loading={loading}>
+              <Button size="small" color={okColor} onClick={() => void confirm()} loading={loading}>
                 {okText}
               </Button>
             </div>

@@ -357,6 +357,7 @@ export function Calendar({
               <div
                 key={`${month}-grid`}
                 role="grid"
+                tabIndex={-1}
                 aria-label={gridLabel}
                 aria-multiselectable={selectionMode !== 'single' || undefined}
                 onKeyDown={onDaysKeyDown}
@@ -395,7 +396,7 @@ export function Calendar({
                     {week.map((day) => {
                       const outside = monthStart(day) !== month
                       // With several months, days of the next and previous months are left blank.
-                      if (outside && monthsCount > 1) return <span key={day} role="gridcell" />
+                      if (outside && monthsCount > 1) return <span key={day} role="gridcell" aria-hidden="true" />
                       const disabled = isDisabled(day)
                       const isEnd = day === bandFrom || day === bandTo
                       const inBand = bandFrom !== undefined && bandTo !== undefined && day > bandFrom && day < bandTo

@@ -111,7 +111,7 @@ function LazyTree() {
       setTimeout(() => {
         const children = ['North', 'Centre', 'South'].map((part) => ({
           key: `${node.key}-${part}`,
-          title: `${part} of ${node.title}`,
+          title: `${part} of ${typeof node.title === 'string' ? node.title : String(node.key)}`,
           isLeaf: true,
         }))
         setNodes((current) => current.map((item) => (item.key === node.key ? { ...item, children } : item)))

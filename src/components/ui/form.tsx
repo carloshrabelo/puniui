@@ -224,7 +224,7 @@ export function Form<Values extends AnyValues>({ form, className, children, ...p
         form.formRef.current = node
       }}
       noValidate
-      onSubmit={form.handleSubmit}
+      onSubmit={(event) => void form.handleSubmit(event)}
       onReset={(event) => {
         event.preventDefault()
         form.reset()

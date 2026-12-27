@@ -19,7 +19,10 @@ const meta = {
   },
   render: (args) => (
     <Badge {...args}>
-      <IconButton label={`Notifications (${args.content} new)`} icon={bell} />
+      <IconButton
+        label={`Notifications (${typeof args.content === 'number' || typeof args.content === 'string' ? args.content : 'some'} new)`}
+        icon={bell}
+      />
     </Badge>
   ),
 } satisfies Meta<typeof Badge>

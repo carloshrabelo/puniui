@@ -47,7 +47,7 @@ export function Segmented<T extends string>({ label, options, value, onChange, s
     else {
       pill.style.transition = 'none'
       place()
-      void pill.offsetWidth
+      pill.getBoundingClientRect() // forces a reflow, so the jump is not animated
       pill.style.transition = ''
       placed.current = true
     }

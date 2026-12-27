@@ -33,7 +33,11 @@ export const initials = (name: string) =>
     .join('')
     .toUpperCase()
 
-const toneOf = (name: string) => tones[[...name].reduce((sum, char) => sum + char.charCodeAt(0), 0) % tones.length]
+const toneOf = (name: string) => {
+  let sum = 0
+  for (let i = 0; i < name.length; i++) sum += name.charCodeAt(i)
+  return tones[sum % tones.length]
+}
 
 export type AvatarProps = VariantProps<typeof avatarVariants> & {
   /** Name of the person or thing: the image's alt text, and the initials when there is no image. */

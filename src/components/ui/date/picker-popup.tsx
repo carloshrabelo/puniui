@@ -136,7 +136,6 @@ export function TriggerField({
             aria-expanded={open}
             aria-labelledby={`${labelId} ${id}`}
             aria-describedby={describedBy}
-            aria-invalid={error || undefined}
             onClick={() => setOpen((current) => !current)}
             className={cn(
               inputBoxVariants({ size, error }),

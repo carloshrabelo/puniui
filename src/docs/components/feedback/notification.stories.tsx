@@ -49,10 +49,9 @@ export const Loading: Story = {
     <div className="flex flex-wrap gap-3">
       <Button
         variant="secondary"
-        onClick={async () => {
+        onClick={() => {
           const id = toast.loading('Publishing the event…')
-          await wait(1500)
-          toast.success('Event published', { id })
+          void wait(1500).then(() => toast.success('Event published', { id }))
         }}
       >
         Loading, then success
@@ -60,7 +59,7 @@ export const Loading: Story = {
       <Button
         variant="secondary"
         onClick={() =>
-          toast
+          void toast
             .promise(wait(1500, true), {
               loading: 'Uploading the poster…',
               success: 'Poster uploaded',

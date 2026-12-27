@@ -28,8 +28,6 @@ jobs:
       - name: Types and page statuses
         run: pnpm check
       - name: Lint
-        # Reports only until the findings left from the first lint run are fixed; then it blocks like the others.
-        continue-on-error: true
         run: pnpm lint
       - name: Unused files, exports and dependencies
         run: pnpm knip

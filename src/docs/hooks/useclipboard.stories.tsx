@@ -10,7 +10,7 @@ function Demo() {
     <div className="flex max-w-md flex-col gap-3">
       <TextField label="Share link" value={link} readOnly />
       <div className="flex flex-wrap items-center gap-3">
-        <Button size="small" onClick={() => copy(link)}>
+        <Button size="small" onClick={() => void copy(link)}>
           {copied ? 'Copied' : 'Copy link'}
         </Button>
         <span role="status" className="text-sm text-muted-foreground">

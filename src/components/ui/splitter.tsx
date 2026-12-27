@@ -168,6 +168,8 @@ export function Splitter({
             <div
               key={`separator-${index}`}
               role="separator"
+              // A separator with aria-valuenow is a focusable widget (WAI-ARIA window splitter); the rule treats every separator as static.
+              // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex
               tabIndex={0}
               aria-orientation={horizontal ? 'vertical' : 'horizontal'}
               aria-controls={panelId}

@@ -63,7 +63,7 @@ export function Tabs<T extends string>({
     if (!placed.current) {
       indicator.style.transition = 'none'
       place()
-      void indicator.offsetWidth
+      indicator.getBoundingClientRect() // forces a reflow, so the jump is not animated
       indicator.style.transition = ''
       placed.current = true
     } else place()

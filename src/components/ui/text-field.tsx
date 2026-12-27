@@ -261,10 +261,12 @@ function SingleLineInput({
   } = props
   const password = type === 'password' && passwordToggle
   // With a mask, the given value is shown formatted, and each change is formatted before anyone sees it.
-  const format = (text: unknown) => (mask && text != null ? formatMasked(mask, unmask(mask, String(text))) : text)
+  const asText = (text: unknown) =>
+    typeof text === 'string' || typeof text === 'number' ? String(text) : Array.isArray(text) ? text.join(',') : ''
+  const format = (text: unknown) => (mask && text != null ? formatMasked(mask, unmask(mask, asText(text))) : text)
   const shownValue = format(value) as typeof value
-  const lastValue = useRef(String(shownValue ?? format(defaultValue) ?? ''))
-  if (shownValue !== undefined) lastValue.current = String(shownValue)
+  const lastValue = useRef(asText(shownValue ?? format(defaultValue)))
+  if (shownValue !== undefined) lastValue.current = asText(shownValue)
   const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
     if (mask) {
       const input = event.currentTarget
