@@ -19,7 +19,7 @@ Resize the window, or change the colour scheme or motion setting of your system,
   code={"import { useMediaQuery, XL_QUERY } from './hooks/use-media-query'\n\nconst wide = useMediaQuery(XL_QUERY)\nreturn wide ? <Popover /> : <BottomSheet />"}
 />
 
-`useMediaQuery(query)` returns `true` while the query matches and re-renders the component when that changes. It is built on `useSyncExternalStore`, so every component reading the same query agrees. `XL_QUERY` is Tailwind's `xl` breakpoint (1280px), where PuniUI switches from bottom sheets to popovers, as the [Date Picker](?path=/docs/components-inputs-date-picker--docs) does.
+`useMediaQuery(query)` returns `true` while the query matches and re-renders the component when that changes. It is built on `useSyncExternalStore`, so every component reading the same query agrees. `XL_QUERY` is Tailwind's `xl` breakpoint (1280px), where PuniUI switches from bottom sheets to popovers, as the [Date Picker](?path=/docs/components-inputs-pickers-date-picker--docs) does.
 
 ## Prefer CSS when you can
 

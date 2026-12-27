@@ -1,0 +1,85 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as ButtonStories from './button.stories'
+
+<Meta of={ButtonStories} />
+
+<PageHeader
+  title="Button"
+  status="beta"
+  description="3D buttons with a solid base that sinks when pressed. The props follow MUI's Button where they make sense."
+/>
+
+<Canvas of={ButtonStories.Playground} />
+
+<Controls of={ButtonStories.Playground} />
+
+## Variants
+
+`primary` for the main action, `secondary` for the others, `ghost` for low-emphasis actions and `tool` for toolbar toggles. They match MUI's `contained`, `outlined` and `text`.
+
+<Canvas of={ButtonStories.Variants} />
+
+## Colours
+
+`color` takes `primary`, `success`, `error`, `warning` or `info`. `primary` buttons are filled with it; `secondary` and `ghost` buttons use it for the text. Without `color`, secondary text is cyan and ghost text is grey.
+
+<Canvas of={ButtonStories.Colors} />
+
+## Sizes
+
+`small` (36px), `medium` (44px, the default) and `large` (52px). Prefer `medium` or `large` for touch.
+
+<Canvas of={ButtonStories.Sizes} />
+
+## Buttons with icons
+
+`startIcon` and `endIcon` place an element before or after the text.
+
+<Canvas of={ButtonStories.WithIcons} />
+
+## Loading
+
+`loading` shows a spinner and disables the button. `loadingPosition` puts it over the text (`center`, the default, which keeps the width) or in place of `startIcon` / `endIcon`. `loadingIndicator` replaces the spinner.
+
+<Canvas of={ButtonStories.Loading} />
+
+## Disabled
+
+<Canvas of={ButtonStories.Disabled} />
+
+## Full width
+
+<Canvas of={ButtonStories.FullWidth} />
+
+## Without elevation
+
+`disableElevation` removes the 3D base.
+
+<Canvas of={ButtonStories.DisableElevation} />
+
+## Links
+
+With `href`, the button renders an `<a>`. A disabled link loses its `href` and gets `aria-disabled`.
+
+<Canvas of={ButtonStories.Link} />
+
+## Icon button
+
+`IconButton` only shows the icon. Its `label` becomes the accessible name and the native tooltip. It also takes `color`, `size`, `loading` and `edge`, which pulls the button to the start or end edge so the icon lines up with the content.
+
+<Canvas of={ButtonStories.IconButtons} />
+
+## Tool buttons
+
+The `tool` variant uses the card frame and takes its colour while `aria-pressed` or `aria-expanded` is true.
+
+<Canvas of={ButtonStories.ToolPressed} />
+
+## Not supported
+
+MUI's `sx`, `classes`, `component` and ripple props: use `className` instead. The `secondary` and `inherit` colours are left out, because in shadcn/ui `--secondary` is the background of secondary buttons.
+
+## API
+
+<ArgTypes of={ButtonStories} />

@@ -1,0 +1,26 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../_shared/PageHeader'
+
+<Meta title="Project/Vision" tags={['beta']} />
+
+<PageHeader title="Vision" status="beta" description="What PuniUI is for, and the ideas behind it." />
+
+## Soft and playful
+
+"Puni" (ぷに) is the Japanese sound for something soft and squishy. PuniUI aims for an interface that feels that way: very rounded corners, chunky 2px borders, buttons with a darker 3D base that press down, rounded Fredoka headings over Nunito text, and small, springy animations. The look is playful, but text contrast meets WCAG AA in light and dark mode.
+
+## Yours to own
+
+PuniUI is a theme and a set of components for [shadcn/ui](https://ui.shadcn.com). Like shadcn/ui, it is code you copy into your project, not a dependency: change a component when your design needs it. The theme uses the shadcn/ui token names, so stock shadcn/ui components look at home next to PuniUI ones.
+
+## Familiar APIs
+
+The components follow MUI's names and props where they make sense (`variant`, `color`, `size`, `startIcon`, `fullWidth`, `onClose(reason)`…), and the documentation follows the structure of the MUI documentation, so it is easy to find your way and to move from MUI.
+
+## The platform first
+
+PuniUI prefers what the browser already does: the native `<dialog>` for modals, `<details>` for accordions, native checkboxes, radios and range inputs, CSS for animations. That keeps components small, works with the keyboard and screen readers by default, and leaves less JavaScript to run.
+
+## Built from a real app
+
+The first components came from a real app, a calendar of social dances in Lisbon (see [Showcase](?path=/docs/project-showcase--docs)). The rest were built in the same style, so they can be reused in other projects.

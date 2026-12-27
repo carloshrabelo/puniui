@@ -1,0 +1,83 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as TextFieldStories from './text-field.stories'
+
+<Meta of={TextFieldStories} />
+
+<PageHeader title="Text Field" status="beta" description="A text input with a label, adornments and helper text." />
+
+<Canvas of={TextFieldStories.Basic} />
+
+<Controls of={TextFieldStories.Basic} />
+
+## Helper text and errors
+
+`helperText` goes under the field and is read with it. With `error`, the border and the text turn red and the input gets `aria-invalid`; the message explains how to fix it. `required` adds an asterisk to the label.
+
+<Canvas of={TextFieldStories.HelperAndError} />
+
+## Adornments
+
+`startAdornment` and `endAdornment` put an icon, a unit or a button inside the box. A field whose label is obvious from an icon can keep the label for screen readers only with `hideLabel`.
+
+<Canvas of={TextFieldStories.Adornments} />
+
+## Password
+
+A field with `type="password"` gets a button that shows the password: it is a toggle button (`aria-pressed`) named "Show password" (`showPasswordText`), so the name stays the same while it is pressed. Turn it off with `passwordToggle={false}`, e.g. for a short PIN. Give the field `autoComplete="current-password"` or `"new-password"`, so password managers fill it.
+
+<Canvas of={TextFieldStories.Password} />
+
+## Search
+
+With `onSearch`, a search field: Enter and the button at the end call it with the text. The input becomes `type="search"`, so phones show a search key and the browser adds a clear button. Name the button with `searchText` when the page is not in English.
+
+<Canvas of={TextFieldStories.Search} />
+
+For a field joined to a separate button or a select, see [Compact](?path=/docs/components-layout-stack--docs#compact). For one-time codes, use the [OTP Field](?path=/docs/components-inputs-text-numbers-otp-field--docs).
+
+## Floating labels
+
+With `floatingLabel`, the label sits inside the field like a placeholder and moves up when the field has the focus or a value, which saves a line in dense forms. It is still a real `<label>` for the input. A `placeholder` then shows only while the field has the focus, under the raised label. It works with adornments, helper text, errors, both sizes and `multiline`; Select and Number Field keep the label above.
+
+<Canvas of={TextFieldStories.FloatingLabels} />
+
+Prefer the label above for long forms and for fields people fill in once: a label that moves is harder to scan, and it gets smaller once the field has a value.
+
+## Masks
+
+`mask` formats the text as it is typed: `9` takes a digit, `A` a letter and `*` a letter or a digit; every other character is written by the mask (a `\` before a token makes it a literal). Characters a slot does not take are skipped, pasted text is formatted the same way, and the caret stays where it was when you type or delete in the middle. Backspace right after a literal removes the character before it. A mask with only digits gives phones their number keypad (`inputMode="numeric"`).
+
+A function picks the pattern from the raw text typed so far, as the phone below does to grow from ten to eleven digits. `onChange` sees the formatted value, and `onValueChange(raw, formatted)` also gets the raw one, to store without the mask. For phone numbers with a country, use [Phone Field](?path=/docs/components-inputs-text-numbers-phone-field--docs).
+
+<Canvas of={TextFieldStories.Masks} />
+
+<Source language="tsx" code={"<TextField label=\"Date\" mask=\"99/99/9999\" placeholder=\"dd/mm/yyyy\" />\n<TextField\n  label=\"Phone\"\n  mask={(raw) => (raw.length > 10 ? '(99) 99999-9999' : '(99) 9999-99999')}\n  onValueChange={(raw) => setPhone(raw)}\n/>"} />
+
+The formatting helpers are in `src/lib/mask.ts` (`formatMasked`, `unmask`) for formatting values outside a field.
+
+## Sizes
+
+<Canvas of={TextFieldStories.Sizes} />
+
+## Multiline
+
+With `multiline`, a textarea that the user can make taller. `rows` sets its starting height.
+
+<Canvas of={TextFieldStories.Multiline} />
+
+## Disabled
+
+<Canvas of={TextFieldStories.Disabled} />
+
+## Width
+
+The field is at most 320px wide; `fullWidth` makes it fill its container. Other input props (`type`, `name`, `autoComplete`, `inputMode`…) go to the `<input>`.
+
+## Building your own field
+
+`Field` (label, helper text and the ids that connect them), `inputBoxVariants` (the box) and `bareInput` (the input inside) are exported from `field.tsx`. Select, Autocomplete and Number Field are built from them.
+
+## API
+
+<ArgTypes of={TextFieldStories} />

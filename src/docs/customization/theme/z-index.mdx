@@ -26,7 +26,7 @@ MUI keeps its layers in `theme.zIndex` (app bar 1100, drawer 1200, modal 1300, s
 
 Pick from the same steps, so your element lands in the right place: a sticky toolbar is `z-10`, a floating panel `z-50`. When something needs to sit over a modal, put it inside the dialog: nothing outside the top layer can cover it.
 
-A `z-*` only competes with its siblings inside the same stacking context. If an element with `isolate`, a `transform`, an `opacity` below 1 or a `filter` wraps your menu, the menu stays inside it. Popper, Popover and Snackbar render through [Portal](?path=/docs/components-utils-portal--docs), at the end of the page, for that reason; the lists of Select, Autocomplete and Menu open in place, so avoid `overflow-hidden` and stacking contexts on their parents.
+A `z-*` only competes with its siblings inside the same stacking context. If an element with `isolate`, a `transform`, an `opacity` below 1 or a `filter` wraps your menu, the menu stays inside it. Popper, Popover and Snackbar render through [Portal](?path=/docs/components-overlays-portal--docs), at the end of the page, for that reason; the lists of Select, Autocomplete and Menu open in place, so avoid `overflow-hidden` and stacking contexts on their parents.
 
 To give the layers names, add them to the theme:
 

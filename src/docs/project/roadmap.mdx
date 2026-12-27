@@ -1,0 +1,33 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../_shared/PageHeader'
+
+<Meta title="Project/Roadmap" tags={['beta']} />
+
+<PageHeader title="Roadmap" status="beta" description="What is planned next. Priorities can change." />
+
+## Now: from Beta to Done
+
+Every component is **Beta**: usable, but without automated tests and not yet used in a real app. A component becomes **Done** when it has:
+
+- Tests of its behaviour and keyboard use (Vitest and Testing Library).
+- Automated accessibility checks (axe) on its documentation page.
+- Use in the app its first components came from (see [Showcase](?path=/docs/project-showcase--docs)).
+
+## Tooling
+
+- **CI** with GitHub Actions: types, formatting, page statuses, tests and the Storybook build on every pull request.
+- **Lint** with oxlint (type-aware), and **Knip** for unused files, exports and dependencies.
+- **Visual tests**: screenshots of the documentation pages, compared on each change.
+- A code quality service (SonarQube or SonarCloud) is being considered.
+
+## Distribution
+
+The theme and components are copied into a project today. Still to decide: a shadcn/ui registry (so `npx shadcn add` installs a component) or an npm package, and the release process that goes with it.
+
+## Components
+
+PuniUI covers the MUI Material components. Not planned for now: the MUI X components (Data Grid, Charts, Tree View, and the time and date-time pickers). Stock shadcn/ui components can fill these gaps on the same tokens.
+
+## Documentation
+
+The Getting started, Customization, How-to guides and Migration pages are being written.

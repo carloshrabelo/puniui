@@ -1,0 +1,37 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as RatingStories from './rating.stories'
+
+<Meta of={RatingStories} />
+
+<PageHeader title="Rating" status="beta" description="Stars to rate something, or to show a score." />
+
+<Canvas of={RatingStories.Basic} />
+
+<Controls of={RatingStories.Basic} />
+
+## Rating
+
+Hovering previews the rating, and clicking sets it. Clicking the current rating again clears it (`null`). The stars are a native radio group, so the arrow keys change the rating too.
+
+## Read only
+
+With `readOnly`, it shows a score, fractions included, and is read as one image ("Average rating: 4.5 out of 5").
+
+<Canvas of={RatingStories.ReadOnly} />
+
+## Sizes
+
+<Canvas of={RatingStories.Sizes} />
+
+## Number of stars
+
+<Canvas of={RatingStories.Max} />
+
+## Accessibility
+
+`label` names the group, and `getLabelText` names each star ("3 stars" by default).
+
+## API
+
+<ArgTypes of={RatingStories} />

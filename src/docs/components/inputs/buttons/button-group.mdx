@@ -1,0 +1,43 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as ButtonGroupStories from './button-group.stories'
+
+<Meta of={ButtonGroupStories} />
+
+<PageHeader title="Button Group" status="beta" description="Related buttons joined in one block." />
+
+<Canvas of={ButtonGroupStories.Basic} />
+
+<Controls of={ButtonGroupStories.Basic} />
+
+## Shared props
+
+`variant`, `color`, `size`, `disableElevation` and `disabled` become the default of every [Button](?path=/docs/components-inputs-buttons-button--docs) and icon button inside; a button's own props still win, like the red Delete below. The default variant is `secondary`.
+
+<Canvas of={ButtonGroupStories.Variants} />
+
+## Vertical
+
+Only the last button keeps the 3D base.
+
+<Canvas of={ButtonGroupStories.Vertical} />
+
+## Split button
+
+A main action with an icon button for the other options.
+
+<Canvas of={ButtonGroupStories.Split} />
+
+## Icon buttons
+
+With `tool`, pressed buttons (`aria-pressed`) take the colour. To pick one option among several, [Toggle Button](?path=/docs/components-inputs-buttons-toggle-button--docs) does the state for you.
+
+<Canvas of={ButtonGroupStories.Icons} />
+
+## Full width
+
+<Canvas of={ButtonGroupStories.FullWidth} />
+
+## API
+
+<ArgTypes of={ButtonGroupStories} />

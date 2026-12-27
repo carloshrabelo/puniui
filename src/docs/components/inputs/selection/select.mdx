@@ -1,0 +1,61 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as SelectStories from './select.stories'
+
+<Meta of={SelectStories} />
+
+<PageHeader title="Select" status="beta" description="One choice from a list that opens on demand." />
+
+<Canvas of={SelectStories.Basic} />
+
+<Controls of={SelectStories.Basic} />
+
+## Menu list
+
+The field has the [Text Field](?path=/docs/components-inputs-text-numbers-text-field--docs) box and opens a `MenuList` under it, the same list as [Autocomplete](?path=/docs/components-inputs-selection-autocomplete--docs). The keyboard works as in a native select: ↑ and ↓ open the list and move through it, Home and End jump to the ends, typing a name jumps to it, Enter or Space picks and Esc closes. `placeholder` is shown while `value` is `''` and cannot be chosen back. Options can be `disabled`. With `name`, the value goes in a hidden input, for forms.
+
+## Search
+
+From 9 options up, the list opens with a search field at the top (`searchable="auto"`, the default; `true` or `false` force it). Typing on the closed select opens it already searching for what was typed. The search finds the words in any order, ignoring case and accents, with one typo allowed in longer words, and highlights them, as in [Autocomplete](?path=/docs/components-inputs-selection-autocomplete--docs). The value is still always one of the options; for free text, use Autocomplete with `freeSolo`. ↑ and ↓ move from the search field, Enter picks and Esc closes.
+
+<Canvas of={SelectStories.Searchable} />
+
+## Multiple selection
+
+With `multiple`, `value` is an array: the chosen options show as tags in the field, each with an ✕, and the list stays open while you pick, with a checkbox on each option. Enter or Space toggles the active option, and Backspace removes the last tag. `maxTagCount` keeps the field short: the tags past it show as "+N". The list is `aria-multiselectable`, and the field reads the chosen names to screen readers. With `name`, each value goes in its own hidden input. `native` does not apply.
+
+<Canvas of={SelectStories.Multiple} />
+
+## Options with icons
+
+<Canvas of={SelectStories.WithIcons} />
+
+## Native
+
+With `native`, the browser's own `<select>`: phones open their own picker, but options have no icons or search, and the open list has the browser's look.
+
+<Canvas of={SelectStories.Native} />
+
+## Building other menus
+
+`MenuList` and `MenuItem` are exported from `menu-list.tsx`: a floating `listbox` and its options (active, chosen with a check, disabled, with an icon, and `multiple` for multi-select lists).
+
+## Adornment
+
+<Canvas of={SelectStories.WithAdornment} />
+
+## Helper text and errors
+
+<Canvas of={SelectStories.HelperAndError} />
+
+## Sizes
+
+<Canvas of={SelectStories.Sizes} />
+
+## When to use it
+
+For a long list where people know what they are looking for, an [Autocomplete](?path=/docs/components-inputs-selection-autocomplete--docs) lets them type. For two to five options, a [Radio Group](?path=/docs/components-inputs-selection-radio-group--docs) shows them all.
+
+## API
+
+<ArgTypes of={SelectStories} />

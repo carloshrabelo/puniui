@@ -1,0 +1,35 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../_shared/PageHeader'
+import { Comparison, ConceptGrid, InContext } from '../_shared/logo-options'
+
+<Meta title="Project/Logo options" tags={['beta']} />
+
+<PageHeader title="Logo options" status="beta" description="Ten candidates for the PuniUI logo, side by side, to choose one." />
+
+Every option keeps the PuniUI look: soft, rounded shapes, the darker 3D base of the buttons, and the purple, lilac and pink of the theme. Each card shows the mark on light and dark, next to the wordmark, and at the favicon sizes (32px and 16px), where a logo has to survive as a browser tab icon. The current logo is marked; the [Brand](?path=/docs/project-brand--docs) page shows its full set of files.
+
+## Options
+
+<ConceptGrid />
+
+## In context
+
+The favicon in a browser tab and the logo in the header of this Storybook.
+
+<InContext />
+
+## Comparison
+
+Scored from 1 to 3 dots. "Legible at 16px" is the favicon test; "Fits the lib" is how close it is to the 3D buttons and chips; "Works in one colour" is for print, embossing and one-colour icons.
+
+<Comparison />
+
+## Choosing
+
+There is no wrong pick here; the trade-offs are:
+
+- **Small sizes first:** Soft button, Mochi drop, UI blocks, Bubble and Switch stay crisp as a tab icon.
+- **Most personality:** Mascot and Squishy i are the most memorable, at the cost of the 16px favicon (they can still use a simplified favicon).
+- **Closest to the components:** Soft button, Pu button, Squish and Switch look like they come from the kit itself.
+
+The files are in `public/brand/options/`. Once one is chosen, it replaces `public/logo.svg` and the favicons, and the [Brand](?path=/docs/project-brand--docs) page is redrawn from it.

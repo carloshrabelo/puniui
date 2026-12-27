@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as OtpStories from './otp-field.stories'
+
+<Meta of={OtpStories} />
+
+<PageHeader title="OTP Field" status="beta" description="A one-time code input, with a box per character." />
+
+<Canvas of={OtpStories.Basic} />
+
+<Controls of={OtpStories.Basic} />
+
+## Typing and pasting
+
+Typing a character moves to the next box, and Backspace clears and goes back. Pasting a code in any box fills the boxes from there, and characters that do not fit `mode` are dropped. The first box asks for `autocomplete="one-time-code"`, so phones suggest the code from a text message; when the suggestion fills one box, the whole code spreads out. `onComplete` is called once every box is filled.
+
+## Controlled, masked and errors
+
+`value` and `onChange` keep the code outside. `mask` shows dots, e.g. for a PIN. `error` and `helperText` work as in the [Text Field](?path=/docs/components-inputs-text-numbers-text-field--docs).
+
+<Canvas of={OtpStories.Controlled} />
+
+## Letters and digits
+
+`mode="alphanumeric"` takes letters too, shown in capitals. The default `numeric` brings up the number keyboard.
+
+<Canvas of={OtpStories.Alphanumeric} />
+
+## Keyboard and accessibility
+
+The boxes are a `group` named by `label`, and each box is named "Character 1 of 6" (`getInputLabel`, for translation). ← and → move between boxes, Home and End jump to the ends, and the focus never lands after the first empty box, so the code is written in order. With `name`, a hidden input holds the whole code for forms.
+
+## API
+
+<ArgTypes of={OtpStories} />

@@ -1,0 +1,29 @@
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as TreeSelectStories from './tree-select.stories'
+
+<Meta of={TreeSelectStories} />
+
+<PageHeader title="Tree Select" status="beta" description="A Select whose options are a tree." />
+
+<Canvas of={TreeSelectStories.Basic} />
+
+## Usage
+
+The field opens a panel with a [Tree](?path=/docs/components-data-display-tree--docs): `nodes` take the same shape. ↓, Enter or Space on the field opens it and moves the focus into the tree, where the tree's keyboard applies; Enter picks a node and closes the panel, and Esc closes it and comes back to the field. Any node can be picked, parents included. `defaultExpandedKeys` sets which branches start open.
+
+## Search
+
+With `searchable`, a search field at the top keeps the nodes whose name matches, with their ancestors, all opened, and highlights the match. ↓ goes from the search into the tree.
+
+<Canvas of={TreeSelectStories.Searchable} />
+
+## Multiple and checkable
+
+With `multiple`, `value` is an array and the nodes show as tags, as in [Select](?path=/docs/components-inputs-selection-select--docs); Backspace on the field removes the last one and `maxTagCount` shortens the list. Adding `checkable` gives checkboxes that check whole branches: the value holds the checked leaves, while the tags show a parent when its whole branch is checked (removing that tag unchecks the branch).
+
+<Canvas of={TreeSelectStories.Multiple} />
+
+## API
+
+<ArgTypes of={TreeSelectStories} />

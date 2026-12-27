@@ -1,0 +1,32 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../_shared/PageHeader'
+import * as ShowcaseStories from './showcase.stories'
+
+<Meta of={ShowcaseStories} />
+
+<PageHeader title="Showcase" status="beta" description="Apps built with PuniUI." />
+
+## Gallery
+
+A small app for a dance school, made only of PuniUI components, in the spirit of the component galleries on framework homepages. Pick an accent above the window, switch it to dark with the sun in its title bar, and grow it with the arrows. Everything inside works: the views, the search fields, the chat and the settings.
+
+<Story of={ShowcaseStories.Gallery} />
+
+- **Dashboard**: [Statistic](?path=/docs/components-data-display-statistic--docs) cards, and a [Table](?path=/docs/components-data-display-table--docs) of bookings with a search [Text Field](?path=/docs/components-inputs-text-numbers-text-field--docs), status [Chips](?path=/docs/components-data-display-chip--docs), a read-only [Rating](?path=/docs/components-inputs-selection-rating--docs), and [Empty](?path=/docs/components-data-display-empty--docs) when nothing matches.
+- **Search**: the bookings and the conversations are filtered like the rest of PuniUI (every word, ignoring case and accents, one typo allowed in longer words), and [Highlight](?path=/docs/components-data-display-highlight--docs) marks what matched in the results.
+- **Analytics**: a [Segmented](?path=/docs/components-inputs-buttons-toggle-button--docs) period, change chips and small inline SVG trend lines.
+- **Chat**: conversations with [Avatars](?path=/docs/components-data-display-avatar--docs), a message log that screen readers follow (`role="log"`) and a form that sends with Enter.
+- **Settings**: a profile form, [Switches](?path=/docs/components-inputs-selection-switch--docs) and the appearance (mode and accent).
+- **Frame**: [Layout](?path=/docs/components-layout-layout--docs) with a coloured `Header`, a `Sider` with [Side Navigation](?path=/docs/components-navigation-drawer--docs) that folds to icons (by the menu button, or on its own when the window is narrow), and a [Menu](?path=/docs/components-navigation-menu--docs) for the account.
+
+The accents only change five tokens (`--primary`, `--primary-foreground`, `--primary-shadow`, `--primary-ink` and `--ring`) on the gallery's own element, in light and dark: every component follows, with no prop. Each fill keeps white text at 5:1 or more, and each ink 4.5:1 or more on the background. The source is in `src/docs/discover-more/gallery.tsx`.
+
+## Lisbon Dance with Pas de Deux
+
+A calendar of social dance practices, parties and events in Lisbon, made in partnership with Pas de Deux: an installable web app with style filters, a map and offline support, at [lisbondance.com](https://lisbondance.com/).
+
+PuniUI started there: its buttons, switches, chips, cards, bottom sheet, calendar, navigation and floating action button were taken out of the app, renamed to the shadcn/ui tokens and turned into the first PuniUI components. The app does not use the PuniUI files yet; moving it over is on the [roadmap](?path=/docs/project-roadmap--docs).
+
+## Your app
+
+Built something with PuniUI? Open an issue or a pull request on the repository to add it here.

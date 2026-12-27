@@ -1,0 +1,62 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as UploadStories from './upload.stories'
+
+<Meta of={UploadStories} />
+
+<PageHeader
+  title="Upload"
+  status="beta"
+  description="Picks files with a button or by dropping them, checks them, uploads them and lists them with their progress. Not part of MUI (Ant Design has Upload)."
+/>
+
+<Canvas of={UploadStories.Basic} />
+
+<Controls of={UploadStories.Basic} />
+
+## Uploading
+
+`upload` sends one file and returns a promise: resolve when it is done, throw when it fails (the error's message is shown). It gets the `file`, an `onProgress(percent)` callback for the bar, and an abort `signal` that fires when the user removes the file mid-way. A failed file gets a **Retry** button.
+
+<Source
+  language="tsx"
+  code={"<Upload\n  label=\"Upload a flyer\"\n  accept=\"image/png,image/jpeg\"\n  maxSize={2 * 1024 * 1024}\n  upload={async ({ file, onProgress, signal }) => {\n    const body = new FormData()\n    body.append('file', file)\n    // fetch has no upload progress: use XMLHttpRequest for a real bar.\n    const response = await fetch('/api/flyers', { method: 'POST', body, signal })\n    if (!response.ok) throw new Error('The server refused the file.')\n    onProgress(100)\n  }}\n/>"}
+/>
+
+`onChange` gets the whole list after every change: each item has the `file`, a `status` (`ready`, `uploading`, `done` or `error`), its `progress` and, when it failed, the `error`.
+
+## Drop zone
+
+`variant="dropzone"` is a large area that takes files dragged onto it, and opens the file picker on click, Enter or Space. It highlights while files are dragged over it.
+
+<Canvas of={UploadStories.Dropzone} />
+
+## Checks
+
+Files are checked before anything is uploaded, and the ones that fail stay in the list in red with the reason, so the user knows what happened:
+
+- `accept`: the types, as in `<input accept>` (`image/*`, `.pdf`, `application/json`). The picker only offers those, and dropped files are checked too.
+- `maxSize`: the largest file, in bytes.
+- `maxCount`: the most files in the list. With `maxCount={1}` (or without `multiple`), a new file replaces the old one.
+
+The messages can be changed, or translated, with `messages`.
+
+## Pictures
+
+`listType="picture"` shows a thumbnail of each image. The previews are object URLs, freed when a file is removed.
+
+<Canvas of={UploadStories.Pictures} />
+
+## In a form
+
+Without `upload`, files stay `ready` in the list. With `name`, the hidden file input holds them, so a native form submit (or `new FormData(form)`) sends them like a normal `<input type="file">`.
+
+<Canvas of={UploadStories.InAForm} />
+
+## Accessibility
+
+The button and the drop zone are real buttons, described by the `hint`. Each file's remove button is named after the file ("Remove flyer.png"), the progress bars are named "Uploading flyer.png", and a live region announces when a file is uploaded, removed, rejected or fails.
+
+## API
+
+<ArgTypes of={UploadStories} />

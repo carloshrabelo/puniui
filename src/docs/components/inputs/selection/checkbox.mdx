@@ -1,0 +1,41 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as CheckboxStories from './checkbox.stories'
+
+<Meta of={CheckboxStories} />
+
+<PageHeader title="Checkbox" status="beta" description="Turns an option on or off, often one of several in a list." />
+
+<Canvas of={CheckboxStories.Basic} />
+
+<Controls of={CheckboxStories.Basic} />
+
+## States
+
+It is a native `<input type="checkbox">`, so forms, the keyboard and screen readers work as usual. `onChange` receives the new `checked` value first.
+
+<Canvas of={CheckboxStories.States} />
+
+## Select all
+
+`indeterminate` shows a dash, for a parent whose children are only partly checked. Screen readers hear "mixed".
+
+<Canvas of={CheckboxStories.SelectAll} />
+
+## Colours
+
+<Canvas of={CheckboxStories.Colors} />
+
+## Sizes
+
+The row with the label is always at least 44px tall, so it is easy to tap.
+
+<Canvas of={CheckboxStories.Sizes} />
+
+## When to use it
+
+For one setting that takes effect at once, a [Switch](?path=/docs/components-inputs-selection-switch--docs) reads better. For one choice among a few, use a [Radio Group](?path=/docs/components-inputs-selection-radio-group--docs).
+
+## API
+
+<ArgTypes of={CheckboxStories} />

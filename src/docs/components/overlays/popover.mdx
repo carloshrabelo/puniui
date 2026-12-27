@@ -1,0 +1,29 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as PopoverStories from './popover.stories'
+
+<Meta of={PopoverStories} />
+
+<PageHeader title="Popover" status="beta" description="A floating panel next to the element that opened it." />
+
+<Canvas of={PopoverStories.Basic} />
+
+<Controls of={PopoverStories.Basic} />
+
+## Usage
+
+`Popover` opens a panel on the popover surface next to `anchorEl`, positioned by [Popper](?path=/docs/components-overlays-popper--docs). When it opens, the focus moves to the first field or button inside; Esc or a press outside call `onClose`, and the focus goes back to the anchor. A press on the anchor itself does not count as outside, so the button that opened it can toggle it.
+
+It is a non-modal `dialog`: the rest of the page stays usable. Name it with `label`, and give the button that opens it `aria-haspopup="dialog"` and `aria-expanded`.
+
+## Small form
+
+<Canvas of={PopoverStories.Settings} />
+
+## When to use it
+
+For details or a few settings next to where the user is. For a list of options, use a [Select](?path=/docs/components-inputs-selection-select--docs); for something that needs a decision before going on, a [Dialog](?path=/docs/components-feedback-dialog--docs). On phones, a [bottom sheet](?path=/docs/components-navigation-drawer--docs) is often more comfortable.
+
+## API
+
+<ArgTypes of={PopoverStories} />

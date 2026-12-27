@@ -1,0 +1,216 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as DatePickerStories from './date-picker.stories'
+
+<Meta of={DatePickerStories} />
+
+<PageHeader
+  title="Date Picker"
+  status="beta"
+  description="A date field with a calendar: one day, several days or a range, typed with a mask or picked from a button, in a popup or inline. It follows the feature set of Bootstrap's datepicker, with PuniUI's look and a React API."
+/>
+
+## Overview
+
+`DatePicker` takes and gives days as `YYYY-MM-DD` strings, with no time zone. By default it is a field you can type in, in the locale's numeric format (with a mask) or as ISO, with a calendar button at the end. From 576px up the calendar opens in a popover under the field; on narrower screens it opens in a bottom sheet with one month and 40px days, and the field takes the whole width.
+
+<Canvas of={DatePickerStories.Overview} />
+
+<Controls of={DatePickerStories.Overview} />
+
+<Source language="tsx" code={"const [date, setDate] = useState('')\n\n<DatePicker label=\"Date\" value={date} onChange={setDate} />"} />
+
+## Examples
+
+### Range
+
+`selectionMode="range"` picks a start and an end. After the first click the days up to the pointer (or the focused day) show as a preview, and `rangeEndMessage` ("Choose an end date.") is announced to screen readers. `onChange` runs once both ends are picked, with the two days joined by a comma; an unfinished range is dropped when the popup closes.
+
+<Canvas of={DatePickerStories.Range} />
+
+<Source language="tsx" code={"<DatePicker label=\"Stay\" selectionMode=\"range\" monthsCount={2} trigger=\"button\" onChange={(value, [start, end]) => {}} />"} />
+
+### Multiple days
+
+`selectionMode="multiple"` toggles each day it clicks, and keeps the popup open. The value is the days in order, joined by commas.
+
+<Canvas of={DatePickerStories.Multiple} />
+
+### Multiple months
+
+`monthsCount` shows months side by side. Below 576px the popup still shows one, so it fits a phone.
+
+<Canvas of={DatePickerStories.MultipleMonths} />
+
+### Presets
+
+`presets` adds shortcuts next to the calendar (above it on phones). A preset's `value` is a day, a list of days, or a function called on each click; `lastDays(count, label)` makes a "Last N days" range. `actions` adds Today and Clear buttons under the calendar, named by `todayText` and `clearText`.
+
+<Canvas of={DatePickerStories.Presets} />
+
+<Source language="tsx" code={"<DatePicker\n  label=\"Report period\"\n  selectionMode=\"range\"\n  presets={[{ label: 'Today', value: () => [today, today] }, lastDays(7, 'Last 7 days'), lastDays(30, 'Last 30 days')]}\n  actions={['today', 'clear']}\n/>"} />
+
+### Input with calendar button
+
+The default trigger. Typing a full day selects it right away; a day that does not exist or can't be picked shows `invalidDateMessage` ("Enter a valid date available in the calendar.") when the field loses focus, and stops the form from submitting. The calendar opens from the button, or with Alt+ArrowDown.
+
+<Canvas of={DatePickerStories.CalendarButton} />
+
+`showOnFocus` also opens it when the field gets the focus or a click. It is off by default so a phone shows its number keypad first.
+
+<Canvas of={DatePickerStories.OpenOnFocus} />
+
+### Date of birth
+
+`disableFuture` stops at today. Click the month and year in the header to switch to a month grid, and again for a grid of twelve years, so going back decades takes a few clicks.
+
+<Canvas of={DatePickerStories.DateOfBirth} />
+
+### Button trigger
+
+`trigger="button"` shows the formatted value (or the placeholder) in a button that opens the calendar. Nothing to type, so phones don't open their keyboard.
+
+<Canvas of={DatePickerStories.ButtonTrigger} />
+
+### Inline
+
+`inline` shows the calendar in the page, with no popup. With `name`, it still submits its value with a form.
+
+<Canvas of={DatePickerStories.Inline} />
+
+## Sizing
+
+`size` is `small` or `medium` (default), like the other fields. Days stay 40px wide and tall in both.
+
+<Canvas of={DatePickerStories.Sizing} />
+
+## Options
+
+### Min and max, disabled days
+
+`min` and `max` limit the days that can be picked. `disablePast`, `disableFuture`, `disableWeekdays` (0 = Sunday … 6 = Saturday) and `isDateDisabled(day)` take out more. Disabled days stay visible and reachable with the keyboard, dimmed and struck through, with `aria-disabled`.
+
+<Canvas of={DatePickerStories.MinMax} />
+
+<Source language="tsx" code={"<DatePicker label=\"Weekday class\" min={todayIso()} max={addDays(todayIso(), 60)} disableWeekdays={[0, 6]} isDateDisabled={(day) => holidays.includes(day)} />"} />
+
+### First day of the week
+
+The first column comes from the locale (Sunday in `en-US`, Monday in `pt-PT`) when the browser knows it, and is Monday otherwise. `firstWeekday` sets it.
+
+<Canvas of={DatePickerStories.FirstWeekday} />
+
+### Placement
+
+`placement` lines the popover up with the `start`, `center` or `end` of the field; `auto` is `start` and flips above the field when there is no room below. The popover always stays inside the screen.
+
+<Canvas of={DatePickerStories.Placement} />
+
+### Formatting
+
+`locale` names the months and weekdays and sets the typed format ("MM/DD/YYYY" in `en-US`, "DD.MM.YYYY" in `de-DE`). `dateFormat` sets how the button shows a day: `Intl.DateTimeFormat` options or a function `(day, locale) => string`.
+
+<Canvas of={DatePickerStories.Formatting} />
+
+## Dark mode
+
+The picker only uses theme tokens (`bg-popover`, `bg-primary`, `text-muted-foreground`, `ring-primary`), so it follows the `dark` class with nothing else to set.
+
+<Canvas of={DatePickerStories.DarkMode} />
+
+## Accessibility
+
+The popup is a dialog named after the field's label. Each month is a `role="grid"` labelled with its month and year; days are gridcells with the full date as their name, `aria-selected` when picked, `aria-disabled` when they can't be, and `aria-current="date"` for today. On open the focus goes to the selected day, or today. Every text is a prop, for translation: `invalidDateMessage`, `rangeEndMessage`, `calendarButtonLabel`, `todayText`, `clearText`, `presetsLabel`, `previousMonthLabel` and `nextMonthLabel`. Animations stop with reduced motion.
+
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Arrow Left / Right</td>
+      <td>Previous / next day</td>
+    </tr>
+    <tr>
+      <td>Arrow Up / Down</td>
+      <td>Same day of the previous / next week</td>
+    </tr>
+    <tr>
+      <td>Home / End</td>
+      <td>First / last day of the week</td>
+    </tr>
+    <tr>
+      <td>Page Up / Page Down</td>
+      <td>Previous / next month</td>
+    </tr>
+    <tr>
+      <td>Shift + Page Up / Page Down</td>
+      <td>Previous / next year</td>
+    </tr>
+    <tr>
+      <td>Enter / Space</td>
+      <td>Select the focused day</td>
+    </tr>
+    <tr>
+      <td>Escape</td>
+      <td>Back to the days from the month or year grid; otherwise close and return the focus to the field</td>
+    </tr>
+    <tr>
+      <td>Tab</td>
+      <td>Moves through the popup; past its last control, closes it and goes on after the field</td>
+    </tr>
+    <tr>
+      <td>Alt + Arrow Down</td>
+      <td>In the field, opens the calendar</td>
+    </tr>
+  </tbody>
+</table>
+
+## Forms
+
+With `name`, a hidden input submits `YYYY-MM-DD`, or the days joined with commas for multiple days and ranges. An empty selection, or a range with no end yet, submits an empty string. A form reset goes back to `defaultValue`.
+
+<Canvas of={DatePickerStories.FormSubmission} />
+
+<Source language="tsx" code={"<form onSubmit={(event) => Object.fromEntries(new FormData(event.currentTarget))}>\n  <DatePicker label=\"Date\" name=\"date\" defaultValue=\"2026-12-24\" />\n  <DatePicker label=\"Stay\" name=\"stay\" selectionMode=\"range\" />\n</form>\n// { date: '2026-12-24', stay: '2026-12-26,2026-12-31' }"} />
+
+## States
+
+`helperText`, `error`, `disabled` and `required` work as in the other fields.
+
+<Canvas of={DatePickerStories.States} />
+
+## Calendar on its own
+
+`Calendar` is the month grid the picker uses, for building your own: `selected` is a list of days, and `onSelect(dates, complete)` tells when a pick is finished. `CalendarPicker` is the one-day version with `value` and `onSelect(day)`.
+
+<Canvas of={DatePickerStories.CalendarOnly} />
+
+## Older fields
+
+`DateField` is a `DatePicker` with `trigger="button"` and a short weekday format, kept with its `value` and `onChange(day)` props. `RangeFields` is a start and an end field side by side.
+
+<Canvas of={DatePickerStories.Field} />
+
+<Canvas of={DatePickerStories.RangePair} />
+
+## Periods
+
+`PeriodField` and `PeriodPicker` pick a week, month, quarter or year, as the first day of that period.
+
+<Canvas of={DatePickerStories.Periods} />
+
+<Canvas of={DatePickerStories.PeriodGrid} />
+
+## Date and time
+
+`DateTimeField` puts a date and a `TimeField` together and gives a `YYYY-MM-DDTHH:mm` value.
+
+<Canvas of={DatePickerStories.DateAndTime} />
+
+## API
+
+<ArgTypes of={DatePickerStories} />
