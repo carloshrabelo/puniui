@@ -7,13 +7,17 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build --quiet && node scripts/build-llms.ts",
+    "llms": "node scripts/build-llms.ts",
     "typecheck": "tsc -b",
     "check:pages": "node scripts/check-pages.ts",
     "check": "pnpm typecheck && pnpm check:pages",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "lint": "oxlint --type-aware",
+    "knip": "knip",
     "format:check": "oxfmt --check .",
-    "prepare": "husky",
-    "llms": "node scripts/build-llms.ts"
+    "test": "vitest run",
+    "test:a11y": "playwright test",
+    "size": "node scripts/size.ts",
+    "prepare": "husky"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -23,26 +27,36 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@fontsource-variable/fredoka": "^5.3.1",
     "@fontsource-variable/nunito": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
+    "@playwright/test": "^1.65.1",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",
     "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "0.28.2",
     "husky": "^9.1.7",
+    "jsdom": "^31.3.0",
+    "knip": "^6.45.1",
     "lint-staged": "^17.7.1",
     "oxfmt": "^0.83.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "remark-gfm": "^4.0.1",
     "storybook": "^11.0.7",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@11.9.0"
 }

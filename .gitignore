@@ -5,3 +5,5 @@ storybook-static
 *.tsbuildinfo
 .storybook/storybook.lock
 debug-storybook.log
+test-results
+playwright-report

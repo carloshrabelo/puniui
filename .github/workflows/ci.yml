@@ -16,9 +16,9 @@ jobs:
     name: Check and build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -27,14 +27,53 @@ jobs:
         run: pnpm format:check
       - name: Types and page statuses
         run: pnpm check
+      - name: Lint
+        # Reports only until the findings left from the first lint run are fixed; then it blocks like the others.
+        continue-on-error: true
+        run: pnpm lint
+      - name: Unused files, exports and dependencies
+        run: pnpm knip
       - name: Tests
         run: pnpm test
       - name: Build Storybook
         run: pnpm build-storybook
-      - uses: actions/upload-pages-artifact@v3
+      - name: Component sizes
+        continue-on-error: true
+        run: pnpm size
+      - uses: actions/upload-artifact@v7
+        with:
+          name: storybook-static
+          path: storybook-static
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:
           path: storybook-static
+
+  a11y:
+    name: Accessibility (axe on every story)
+    needs: check
+    runs-on: ubuntu-latest
+    # Reports only until the violations found by the first run are fixed; then remove this line so it blocks.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with:
+          name: storybook-static
+          path: storybook-static
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: axe, light and dark
+        run: pnpm test:a11y
+      - name: Violations by rule
+        if: failure()
+        run: node tests/a11y-summary.ts >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     name: Deploy Storybook to GitHub Pages
@@ -49,4 +88,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

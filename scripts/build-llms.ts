@@ -20,7 +20,7 @@ const index: { entries: Record<string, Entry> } = JSON.parse(readFileSync(join(o
 
 // Sidebar position of a title, so both files follow the navigation order.
 type Order = (string | Order)[]
-function rank(parts: string[], order: Order = navigationOrder as Order): number[] {
+function rank(parts: string[], order: Order = navigationOrder): number[] {
   const [head, ...rest] = parts
   const at = order.findIndex((item) => item === head)
   if (at === -1) return [order.length]

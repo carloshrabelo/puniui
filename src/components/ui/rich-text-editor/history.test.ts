@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, it } from 'vitest'
 import { History } from './history.ts'
 
 const at = (text: string) => ({ text, selection: { start: text.length, end: text.length } })

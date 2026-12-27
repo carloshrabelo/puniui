@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, it } from 'vitest'
 import { segments } from './segments.ts'
 
 const runs = (text: string, decorations: Parameters<typeof segments>[1]) =>

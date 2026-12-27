@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, it } from 'vitest'
 import { findMentions, type MentionPerson, mentionQuery, suggestPeople } from './mention-utils.ts'
 
 describe('mentionQuery', () => {

@@ -15,5 +15,5 @@
     "noEmit": true,
     "types": ["node"]
   },
-  "include": ["src", ".storybook", "scripts"]
+  "include": ["src", ".storybook", "scripts", "tests", "vitest.config.ts", "playwright.config.ts", "knip.ts"]
 }

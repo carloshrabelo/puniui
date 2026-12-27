@@ -1,6 +1,6 @@
 // Run with: node --test src/components/ui/rich-text-editor/*.test.ts
 import assert from 'node:assert/strict'
-import { describe, it } from 'node:test'
+import { describe, it } from 'vitest'
 import { formatRanges, fromMarkdown, linePrefix, toggleInline, toggleLines, toMarkdown } from './format.ts'
 
 describe('toggleInline', () => {
