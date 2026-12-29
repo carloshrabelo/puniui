@@ -140,7 +140,8 @@ export function Tour({
     return focusSoon(() => cardRef.current?.querySelector<HTMLElement>('[data-tour-primary]'))
   }, [open, current, target])
 
-  useHotkey('escape', () => onCloseRef.current('escapeKeyDown'), { enabled: open, enableInFields: true, preventDefault: false })
+  // preventDefault: Esc ends only the tour, not a dialog the target is in.
+  useHotkey('escape', () => onCloseRef.current('escapeKeyDown'), { enabled: open, enableInFields: true })
 
   if (!open || !step) return null
 
@@ -216,7 +217,8 @@ export function Tour({
   }
 
   return (
-    <Portal>
+    // A target inside a modal <dialog> takes the tour into the dialog: the page around it is inert and behind it.
+    <Portal container={target?.closest('dialog')}>
       {/* Blocks the page; the spotlight is a hole cut by a huge shadow around the target. */}
       <div aria-hidden="true" className="fixed inset-0 z-50">
         {hole ? (

@@ -16,6 +16,8 @@ Each step has a `title`, a `description` and a `target`: the element to point at
 
 The tour scrolls each target into view and follows it while the page scrolls or resizes. `current` and `onChange` control the step from outside.
 
+A target can be inside an open Modal, Drawer or Bottom Sheet: the tour shows above it, and Esc ends only the tour. Go to that step after the opening animation, so the spotlight measures the target in its final place.
+
 ## Without the mask
 
 `mask={false}` keeps the page bright and only rings the target. The page still cannot be clicked during the tour.
