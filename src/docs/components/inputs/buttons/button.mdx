@@ -24,6 +24,8 @@ import * as ButtonStories from './button.stories'
 
 `color` takes `primary`, `success`, `error`, `warning` or `info`. `primary` buttons are filled with it; `secondary` and `ghost` buttons use it for the text. Without `color`, secondary text is cyan and ghost text is grey.
 
+A theme that paints `--secondary` with a colour can set `--secondary-shadow` (the border and the 3D base, `--border` by default) and `--secondary-hover` (the fill on hover, `--accent` by default) to match it.
+
 <Canvas of={ButtonStories.Colors} />
 
 ## Sizes

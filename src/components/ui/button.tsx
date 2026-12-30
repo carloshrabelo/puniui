@@ -27,7 +27,7 @@ const variant = {
   primary:
     'border-2 border-[color:var(--btn-shadow,var(--primary-shadow))] bg-[color:var(--btn,var(--primary))] text-[color:var(--btn-fg,var(--primary-foreground))] shadow-[0_4px_0_var(--btn-shadow,var(--primary-shadow))] hover:brightness-105 active:translate-y-1 active:shadow-none',
   secondary:
-    'border-2 border-border bg-secondary text-[color:var(--btn-ink,var(--secondary-foreground))] shadow-[0_4px_0_var(--border)] hover:bg-accent active:translate-y-1 active:shadow-none',
+    'border-2 border-[color:var(--secondary-shadow,var(--border))] bg-secondary text-[color:var(--btn-ink,var(--secondary-foreground))] shadow-[0_4px_0_var(--secondary-shadow,var(--border))] hover:bg-[color:var(--secondary-hover,var(--accent))] active:translate-y-1 active:shadow-none',
   ghost: 'text-[color:var(--btn-ink,var(--muted-foreground))] hover:bg-accent hover:text-[color:var(--btn-ink,var(--accent-foreground))]',
   // Toolbar button with the card frame (2px border, 4px base). Pressed or expanded, it takes the colour.
   tool: [
