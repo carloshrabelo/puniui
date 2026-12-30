@@ -14,7 +14,7 @@ const roles = [
   ['destructive', 'Errors and destructive actions'],
   ['muted', 'Quiet backgrounds and secondary text'],
   ['neutral', 'Neutral chips and skeletons'],
-  ['badge', 'Counters on buttons, the logo pink'],
+  ['badge', 'Counters on buttons, the primary unless set'],
 ] as const
 
 /** The theme's main colours: each surface with its foreground, in both modes. */
