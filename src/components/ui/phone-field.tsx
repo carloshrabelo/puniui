@@ -6,7 +6,7 @@ import { cn } from '../../lib/utils'
 import type { FieldOwnProps } from './field'
 import { Highlight } from './highlight'
 import { CaretDownIcon, MagnifyingGlassIcon } from './icons'
-import { MenuItem, MenuList } from './menu-list'
+import { MenuItem, MenuList, MenuListEmpty, MenuListStatus } from './menu-list'
 import { TextField } from './text-field'
 
 export type PhoneCountry = {
@@ -279,7 +279,7 @@ export function PhoneField({
             />
           </div>
           <MenuList id={listId} aria-label={countryLabel} floating={false} className="mt-1 max-h-60 border-0 p-0 shadow-none">
-            {shown.length === 0 && <li className="px-2 py-1.5 text-sm text-muted-foreground">{noOptionsText}</li>}
+            {shown.length === 0 && <MenuListEmpty>{noOptionsText}</MenuListEmpty>}
             {shown.map((c, index) => (
               <MenuItem
                 key={c.code}
@@ -306,6 +306,7 @@ export function PhoneField({
           </MenuList>
         </div>
       )}
+      <MenuListStatus>{open && shown.length === 0 ? noOptionsText : ''}</MenuListStatus>
     </div>
   )
 }

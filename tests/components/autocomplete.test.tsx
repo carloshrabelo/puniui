@@ -66,7 +66,7 @@ describe('Autocomplete', () => {
   it('says when nothing matches', async () => {
     render(<Single />)
     await userEvent.type(screen.getByRole('combobox', { name: 'Venue' }), 'zzzz')
-    expect(screen.getByText(/no options|no matches|nothing/i)).toBeTruthy()
+    expect(screen.getAllByText(/no options|no matches|nothing/i)[0]).toBeTruthy()
   })
 
   it('multiple adds tags and removes them', async () => {
@@ -94,5 +94,15 @@ describe('Autocomplete', () => {
     await userEvent.type(input, 'lux')
     await userEvent.click(screen.getByRole('option', { name: 'Lux Frágil' }))
     expect(onChange).toHaveBeenLastCalledWith(['Musicbox', 'Lux Frágil'])
+  })
+})
+
+describe('Autocomplete status', () => {
+  it('announces that nothing matches', async () => {
+    render(<Autocomplete label="Style" options={['Salsa', 'Bachata']} value={null} onChange={() => {}} />)
+    const status = screen.getByRole('status')
+    expect(status.textContent).toBe('')
+    await userEvent.type(screen.getByRole('combobox'), 'xyz')
+    expect(status.textContent).toBe('No options')
   })
 })

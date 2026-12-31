@@ -6,7 +6,7 @@ import { Chip } from './chip'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { Highlight } from './highlight'
 import { XIcon } from './icons'
-import { MenuItem, MenuList } from './menu-list'
+import { MenuItem, MenuList, MenuListEmpty, MenuListStatus } from './menu-list'
 
 /** Default filter: the options with every word of the text (ignoring case and accents, one typo in longer words). */
 export const filterOptions = (options: readonly string[], text: string) =>
@@ -185,7 +185,7 @@ function SingleAutocomplete({
           {listed && (
             <MenuList id={listId} aria-label={typeof label === 'string' ? label : undefined} hidden={matches.length === 0 && !query}>
               {matches.length === 0 ? (
-                <li className="px-2 py-1.5 text-sm text-muted-foreground">{noOptionsText}</li>
+                <MenuListEmpty>{noOptionsText}</MenuListEmpty>
               ) : (
                 matches.map((option, index) => (
                   <MenuItem
@@ -202,6 +202,7 @@ function SingleAutocomplete({
               )}
             </MenuList>
           )}
+          <MenuListStatus>{listed && matches.length === 0 && query ? noOptionsText : ''}</MenuListStatus>
         </div>
       )}
     </Field>
@@ -276,6 +277,7 @@ function MultipleAutocomplete({
   }
 
   const listed = open && !disabled
+  const emptyText = freeSolo && text.trim() ? addTextLabel(text.trim()) : noOptionsText
   return (
     <Field
       id={id}
@@ -366,9 +368,7 @@ function MultipleAutocomplete({
               hidden={matches.length === 0 && !text}
             >
               {matches.length === 0 ? (
-                <li className="px-2 py-1.5 text-sm text-muted-foreground">
-                  {freeSolo && text.trim() ? addTextLabel(text.trim()) : noOptionsText}
-                </li>
+                <MenuListEmpty>{emptyText}</MenuListEmpty>
               ) : (
                 matches.map((option, index) => (
                   <MenuItem
@@ -386,6 +386,7 @@ function MultipleAutocomplete({
               )}
             </MenuList>
           )}
+          <MenuListStatus>{listed && matches.length === 0 && text ? emptyText : ''}</MenuListStatus>
         </div>
       )}
     </Field>

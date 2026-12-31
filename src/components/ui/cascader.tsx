@@ -4,6 +4,7 @@ import { cn } from '../../lib/utils'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { Highlight } from './highlight'
 import { CaretDownIcon, CaretRightIcon, CheckIcon, MagnifyingGlassIcon } from './icons'
+import { MenuListEmpty, MenuListStatus } from './menu-list'
 
 export type CascaderOption = {
   value: string
@@ -297,7 +298,7 @@ export function Cascader({
                   aria-label={searchLabel}
                   className="m-0 max-h-72 list-none overflow-y-auto p-0 pt-1"
                 >
-                  {matches.length === 0 && <li className="px-2 py-1.5 text-sm text-muted-foreground">{noOptionsText}</li>}
+                  {matches.length === 0 && <MenuListEmpty>{noOptionsText}</MenuListEmpty>}
                   {matches.map((path, index) => {
                     const pathText = path.map((o) => o.label).join(separator)
                     return (
@@ -370,6 +371,7 @@ export function Cascader({
               )}
             </div>
           )}
+          {searchable && <MenuListStatus>{open && searching && matches.length === 0 ? noOptionsText : ''}</MenuListStatus>}
         </div>
       )}
     </Field>

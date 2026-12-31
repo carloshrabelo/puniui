@@ -4,6 +4,7 @@ import { cn } from '../../lib/utils'
 import { Chip } from './chip'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { CaretDownIcon, MagnifyingGlassIcon } from './icons'
+import { MenuListStatus } from './menu-list'
 import { conductCheck, nodeLabel, Tree, type TreeNode, walkTree } from './tree'
 
 type TreeSelectBaseProps = FieldOwnProps & {
@@ -262,7 +263,10 @@ export function TreeSelect(props: TreeSelectProps) {
               )}
               <div className="max-h-72 overflow-y-auto pt-1">
                 {filtered.length === 0 ? (
-                  <p className="m-0 px-2 py-1.5 text-sm text-muted-foreground">{noOptionsText}</p>
+                  // Screen readers hear it from the status below.
+                  <p aria-hidden="true" className="m-0 px-2 py-1.5 text-sm text-muted-foreground">
+                    {noOptionsText}
+                  </p>
                 ) : (
                   <Tree
                     nodes={filtered}
@@ -291,6 +295,7 @@ export function TreeSelect(props: TreeSelectProps) {
               </div>
             </div>
           )}
+          {searchable && <MenuListStatus>{open && filtered.length === 0 ? noOptionsText : ''}</MenuListStatus>}
         </div>
       )}
     </Field>

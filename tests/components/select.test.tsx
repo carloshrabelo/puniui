@@ -112,3 +112,14 @@ describe('Select', () => {
     expect(onChange).toHaveBeenCalledWith('samba')
   })
 })
+
+describe('Select status', () => {
+  it('announces that the search finds nothing', async () => {
+    render(<Select label="Style" searchable options={[{ value: 'salsa', label: 'Salsa' }]} value="" onChange={() => {}} />)
+    const status = screen.getByRole('status')
+    expect(status.textContent).toBe('')
+    await userEvent.click(screen.getByRole('combobox'))
+    await userEvent.type(screen.getByRole('combobox', { name: 'Search' }), 'xyz')
+    expect(status.textContent).toBe('No options')
+  })
+})
