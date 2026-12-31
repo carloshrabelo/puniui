@@ -5,11 +5,13 @@ import {
   type ReactNode,
   type RefObject,
   type TextareaHTMLAttributes,
+  useId,
   useRef,
   useState,
 } from 'react'
 import { applyMaskedEdit, formatMasked, isNumericMask, type Mask, unmask } from '../../lib/mask'
 import { cn } from '../../lib/utils'
+import { CharacterCount } from './character-count'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
 import { LabelledButton } from './tooltip'
 
@@ -28,6 +30,10 @@ type Shared = FieldOwnProps & {
    * `placeholder` then only shows while the field has focus.
    */
   floatingLabel?: boolean
+  /** Shows how many characters the field has, out of `maxLength` when it is set: "12/200". */
+  showCount?: boolean
+  /** The count in words, for screen readers. For translation. */
+  getCountText?: (count: number, max?: number) => string
 }
 
 type SingleLine = Shared &
@@ -140,6 +146,7 @@ const inlineButton =
 export function TextField(props: TextFieldProps) {
   const [revealed, setRevealed] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
+  const autoId = useId()
   const {
     label,
     hideLabel,
@@ -153,9 +160,12 @@ export function TextField(props: TextFieldProps) {
     className,
     inputClassName,
     floatingLabel = false,
-    id,
+    showCount = false,
+    getCountText = (count, max) => (max === undefined ? `${count} characters` : `${count} of ${max} characters`),
+    id = autoId,
     ...rest
   } = props
+  const countId = `${id}-count`
   const floating = floatingLabel && label !== undefined && !hideLabel
   return (
     <Field
@@ -167,13 +177,25 @@ export function TextField(props: TextFieldProps) {
       required={required}
       fullWidth={fullWidth}
       className={className}
+      helperEnd={
+        showCount && (
+          <CharacterCount
+            id={countId}
+            inputId={id}
+            value={rest.value}
+            defaultValue={rest.defaultValue}
+            max={rest.maxLength}
+            getText={getCountText}
+          />
+        )
+      }
     >
       {({ id: inputId, describedBy }) => {
         const common = {
           id: inputId,
           required,
           'aria-invalid': error || undefined,
-          'aria-describedby': cn(describedBy, rest['aria-describedby']) || undefined,
+          'aria-describedby': cn(describedBy, showCount && countId, rest['aria-describedby']) || undefined,
           ...(floating && { placeholder: rest.placeholder || ' ' }),
         }
         const labelClass = floatingLabelClass(size, !!rest.multiline, error)

@@ -71,6 +71,17 @@ export const Multiline: Story = {
   render: () => <TextField multiline rows={4} label="Description" placeholder="What happens at the event?" fullWidth />,
 }
 
+export const Count: Story = {
+  name: 'Character count',
+  render: () => (
+    <div className="flex flex-col gap-4">
+      <TextField label="Title" showCount maxLength={40} defaultValue="Salsa night" helperText="Shown on the poster." />
+      <TextField multiline label="Description" showCount maxLength={200} fullWidth />
+      <TextField label="Nickname" showCount />
+    </div>
+  ),
+}
+
 export const Disabled: Story = { args: { disabled: true, defaultValue: 'Salsa night' } }
 
 export const FloatingLabels: Story = {

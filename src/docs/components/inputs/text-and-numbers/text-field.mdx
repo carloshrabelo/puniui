@@ -66,6 +66,12 @@ With `multiline`, a textarea that the user can make taller. `rows` sets its star
 
 <Canvas of={TextFieldStories.Multiline} />
 
+## Character count
+
+`showCount` shows how many characters the field has, out of `maxLength` when it is set. The browser stops the typing at `maxLength`; to let people go over and then cut, leave `maxLength` out and validate with `error`.
+
+<Canvas of={TextFieldStories.Count} />
+
 ## Disabled
 
 <Canvas of={TextFieldStories.Disabled} />
@@ -80,7 +86,7 @@ The field is at most 320px wide; `fullWidth` makes it fill its container. Other 
 
 ## Accessibility
 
-The label is a real `<label>` tied to the input, also when it floats (`floatingLabel`) or is hidden (`hideLabel` keeps it for screen readers). Helper text is linked with `aria-describedby`, `error` sets `aria-invalid`, and the required asterisk is decorative while the input itself is `required`. The password toggle is a button named by `showPasswordLabel` with `aria-pressed`; the search button is named by `searchLabel`, and Enter also searches. The floating label stops animating with reduced motion.
+The label is a real `<label>` tied to the input, also when it floats (`floatingLabel`) or is hidden (`hideLabel` keeps it for screen readers). Helper text is linked with `aria-describedby`, `error` sets `aria-invalid`, and the required asterisk is decorative while the input itself is `required`. The password toggle is a button named by `showPasswordLabel` with `aria-pressed`; the search button is named by `searchLabel`, and Enter also searches. The character count is part of the field's description, in words (`getCountText`), and is announced again, after a pause in the typing, only in the last 10% of `maxLength`. The floating label stops animating with reduced motion.
 
 ## API
 

@@ -97,3 +97,35 @@ describe('TextField', () => {
     expect(input).toBeTruthy()
   })
 })
+
+describe('TextField showCount', () => {
+  const description = (input: HTMLElement) =>
+    input
+      .getAttribute('aria-describedby')!
+      .split(' ')
+      .map((id) => document.getElementById(id)?.textContent)
+      .join(' ')
+
+  it('counts what is typed, and describes the field with it', async () => {
+    render(<TextField label="Title" showCount maxLength={5} defaultValue="ab" helperText="Short" />)
+    expect(screen.getByText('2/5')).toBeTruthy()
+    const input = screen.getByRole('textbox', { name: 'Title' })
+    await userEvent.type(input, 'cdefg')
+    expect(screen.getByText('5/5')).toBeTruthy()
+    expect(description(input)).toBe('Short 5 of 5 characters')
+  })
+
+  it('follows a controlled value, a mask and a form reset', async () => {
+    render(<TextField label="Code" value="abc" onChange={() => {}} showCount />)
+    expect(screen.getByText('3')).toBeTruthy()
+    const { container } = render(
+      <form>
+        <TextField label="Phone" mask="99-99" showCount maxLength={9} />
+      </form>,
+    )
+    await userEvent.type(screen.getByRole('textbox', { name: 'Phone' }), '1234')
+    expect(screen.getByText('5/9')).toBeTruthy()
+    container.querySelector('form')!.reset()
+    expect(await screen.findByText('0/9')).toBeTruthy()
+  })
+})
