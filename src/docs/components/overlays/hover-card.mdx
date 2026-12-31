@@ -1,0 +1,22 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as HoverCardStories from './hover-card.stories'
+
+<Meta of={HoverCardStories} />
+
+<PageHeader title="Hover Card" status="beta" isNew description="A preview of what is behind a link, on hover." />
+
+A look at a person or an event without leaving the page. It must only repeat what the link leads to: touch screens never show it. For something the user needs, or with buttons inside, use a [Popover](?path=/docs/components-overlays-popover--docs); for the name of an icon, a [Tooltip](?path=/docs/components-data-display-tooltip--docs).
+
+<Canvas of={HoverCardStories.Basic} />
+
+<Controls of={HoverCardStories.Basic} />
+
+
+## Accessibility
+
+The card opens on hover and when the keyboard reaches the link. It stays while the pointer is over it, and Esc closes it (WCAG 1.4.13). The focus stays on the link and screen readers get no notice of the card, so nothing in it can be essential or interactive. It fades without moving with reduced motion.
+
+## API
+
+<ArgTypes of={HoverCardStories} />

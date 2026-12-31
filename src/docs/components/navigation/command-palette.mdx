@@ -1,0 +1,31 @@
+import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as CommandPaletteStories from './command-palette.stories'
+
+<Meta of={CommandPaletteStories} />
+
+<PageHeader title="Command Palette" status="beta" isNew description="A search window that goes anywhere and does anything, opened with a shortcut." />
+
+One place to find pages and actions without looking for them in menus. It adds a fast way to what the page already offers, so keep the menus too.
+
+<Canvas of={CommandPaletteStories.Basic} />
+
+## Opening it
+
+`CommandPalette` only draws the window. Open it with a visible button, and a shortcut with [useHotkey](?path=/docs/hooks-usehotkey--docs):
+
+<Source language="tsx" code={"const [open, setOpen] = useState(false)\nuseHotkey('mod+k', () => setOpen(true), { enableInFields: true })\n\n<CommandPalette\n  open={open}\n  onClose={() => setOpen(false)}\n  commands={[\n    { id: 'new', label: 'New event', group: 'Actions', shortcut: 'mod+e', onSelect: createEvent },\n    { id: 'agenda', label: 'Agenda', group: 'Go to', keywords: 'calendar week', onSelect: () => navigate('/agenda') },\n  ]}\n/>"} />
+
+## Commands
+
+The search ignores case and accents and allows a typo, as [Highlight](?path=/docs/components-data-display-highlight--docs) does. It looks in the `label`, the `group` and the `keywords`. Commands of the same `group` should be next to each other. `shortcut` only shows the keys: register it with `useHotkey`. A command closes the window and then runs.
+
+For results from a server, load them in `onQueryChange` and pass them in `commands`.
+
+## Accessibility
+
+The window is a modal `<dialog>` named by `label`: the focus goes to the search field, stays inside, and returns to where it was on close. The field is a combobox: ↑ and ↓ move through the commands and wrap around, Enter runs one, Esc closes. The focus stays in the field, which points at the active command with `aria-activedescendant`. Groups are named, and `noResultsText` is announced.
+
+## API
+
+<ArgTypes of={CommandPaletteStories} />

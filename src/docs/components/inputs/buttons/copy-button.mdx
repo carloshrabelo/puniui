@@ -1,0 +1,27 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as CopyButtonStories from './copy-button.stories'
+
+<Meta of={CopyButtonStories} />
+
+<PageHeader title="Copy Button" status="beta" isNew description="A button that copies a text and confirms it." />
+
+For a link, a code or an address the user will paste somewhere else. For a button with text, or to copy something else, use the [useClipboard](?path=/docs/hooks-useclipboard--docs) hook.
+
+<Canvas of={CopyButtonStories.Basic} />
+
+<Controls of={CopyButtonStories.Basic} />
+
+## Next to what it copies
+
+Name it after what it copies with `label` when there is more than one on the page.
+
+<Canvas of={CopyButtonStories.NextToText} />
+
+## Accessibility
+
+The button is named by `label`, which stays the same after a copy. The result is announced through a status next to it (`copiedText`, `errorText`), since the check alone is only visual. The browser only allows copying on HTTPS pages and localhost; elsewhere the button shows an ✕.
+
+## API
+
+<ArgTypes of={CopyButtonStories} />

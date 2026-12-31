@@ -1,0 +1,27 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as SpoilerStories from './spoiler.stories'
+
+<Meta of={SpoilerStories} />
+
+<PageHeader title="Spoiler" status="beta" isNew description="Long content cut at a height, with a button that shows the rest." />
+
+For a description or a review that would push the rest of the page away. When the hidden part has a title of its own, use an [Accordion](?path=/docs/components-surfaces-accordion--docs).
+
+<Canvas of={SpoilerStories.Basic} />
+
+<Controls of={SpoilerStories.Basic} />
+
+## Short content
+
+Content that fits in `maxHeight` shows whole, without a button.
+
+<Canvas of={SpoilerStories.Short} />
+
+## Accessibility
+
+The button has `aria-expanded` and points at the content. The cut is only visual: screen readers read the whole text. When the keyboard reaches a link in the hidden part, everything shows. With reduced motion it opens without animation. Translate the button with `showLabel` and `hideLabel`.
+
+## API
+
+<ArgTypes of={SpoilerStories} />

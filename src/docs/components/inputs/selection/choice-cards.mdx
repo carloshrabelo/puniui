@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../../_shared/PageHeader'
+import * as ChoiceCardsStories from './choice-cards.stories'
+
+<Meta of={ChoiceCardsStories} />
+
+<PageHeader title="Choice Cards" status="beta" isNew description="A choice among cards, when each option needs more than a line." />
+
+For a ticket, a plan or a payment method, where the options have a price or a description to compare. For short options, use a [Radio Group](?path=/docs/components-inputs-selection-radio-group--docs) or a [Select](?path=/docs/components-inputs-selection-select--docs).
+
+<Canvas of={ChoiceCardsStories.Basic} />
+
+## Several cards
+
+With `multiple`, the cards have checkboxes and `value` is a list.
+
+<Canvas of={ChoiceCardsStories.Multiple} />
+
+## In columns
+
+`className` goes to the grid of cards.
+
+<Canvas of={ChoiceCardsStories.Columns} />
+
+## Helper text and errors
+
+<Canvas of={ChoiceCardsStories.WithError} />
+
+## Accessibility
+
+The cards are native radio buttons in a `radiogroup` (arrows move between them, Tab leaves the group), or checkboxes in a group with `multiple`. The title names each one; the price and the description are read after it. Don't put links or buttons inside a card: a click on them would also choose it.
+
+## API
+
+<ArgTypes of={ChoiceCardsStories} />

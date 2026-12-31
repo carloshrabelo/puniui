@@ -1,0 +1,25 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as ScrollShadowStories from './scroll-shadow.stories'
+
+<Meta of={ScrollShadowStories} />
+
+<PageHeader title="Scroll Shadow" status="beta" isNew description="A scroll area that fades where there is more to see." />
+
+Phones and Macs hide the scrollbar, so a list can look finished when it is not. The fade tells there is more, and goes away at the end.
+
+<Canvas of={ScrollShadowStories.Basic} />
+
+<Controls of={ScrollShadowStories.Basic} />
+
+## Horizontal
+
+<Canvas of={ScrollShadowStories.Horizontal} />
+
+## Accessibility
+
+The fade is decorative. Give it a `label` when nothing inside takes the focus, such as a long text: the area becomes a named region that the keyboard can reach and scroll. A list of links or buttons doesn't need it, since moving through them already scrolls.
+
+## API
+
+<ArgTypes of={ScrollShadowStories} />

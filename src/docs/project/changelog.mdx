@@ -9,6 +9,23 @@ Nothing has been released yet, so there are no version numbers: everything below
 
 ## Unreleased
 
+### 31 December 2026
+
+**New components**
+
+- `CommandPalette`, `ChoiceCards`, `CopyButton`, `HoverCard`, `Spoiler` and `ScrollShadow`.
+- `Swap`, `Kbd`, `Status` and `Diff`.
+- `Aura`, a light around an element. It replaces `BorderBeam`: use `<Aura halo={false}>`, with `size` instead of `borderWidth`.
+
+**Changes**
+
+- `IconButton`: composes `Button`, requires `label` and shows it in a tooltip. `Fab`, `Chip`, `TextField`, `SplitButton` and the `Layout` sider show theirs too.
+- `TextField`: a character count with `showCount`.
+- Date pickers and `Calendar`: marked days with `getDayMark`.
+- `Carousel`: `thumbnails` in place of the dots.
+- `Segmented`: the arrow keys, Home and End move between the options.
+- Accessibility: a visible focus ring on filled alerts and snackbars, `Pagination` keeps the focus at its ends, searches that find nothing are announced, and more contrast on the blue `Avatar` initials.
+
 ### 26 December 2026
 
 **New components**
