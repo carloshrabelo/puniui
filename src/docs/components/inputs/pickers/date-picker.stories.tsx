@@ -4,7 +4,6 @@ import { Button } from '../../../../components/ui/button'
 import {
   Calendar,
   CalendarPicker,
-  DateField,
   DatePicker,
   DateRangePicker,
   DateTimeField,
@@ -20,7 +19,7 @@ const today = todayIso()
 const meta = {
   title: 'Components/Inputs/Pickers/Date Picker',
   component: DatePicker,
-  subcomponents: { Calendar, CalendarPicker, DateRangePicker, DateField, RangeFields, PeriodField, PeriodPicker, DateTimeField },
+  subcomponents: { Calendar, CalendarPicker, DateRangePicker, RangeFields, PeriodField, PeriodPicker, DateTimeField },
   tags: ['beta'],
   args: { label: 'Date', locale: 'en-US', selectionMode: 'single', trigger: 'input', size: 'medium', monthsCount: 1 },
   argTypes: {
@@ -288,14 +287,6 @@ export const CalendarOnly: Story = {
   render: function Render() {
     const [days, setDays] = useState<IsoDate[]>([today])
     return <Calendar selected={days} onSelect={setDays} locale="en-US" className="max-w-sm" />
-  },
-}
-
-export const Field: Story = {
-  name: 'DateField',
-  render: function Render() {
-    const [day, setDay] = useState(today)
-    return <DateField label="Date" value={day} onChange={setDay} />
   },
 }
 

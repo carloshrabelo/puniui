@@ -128,4 +128,18 @@ describe('TextField showCount', () => {
     container.querySelector('form')!.reset()
     expect(await screen.findByText('0/9')).toBeTruthy()
   })
+
+  it('starts at minRows and cannot be resized by hand when it grows with its text', () => {
+    render(<TextField multiline minRows={4} maxRows={6} label="Description" />)
+    const textarea = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Description' })
+    expect(textarea.rows).toBe(4)
+    expect(textarea.className).toContain('resize-none')
+  })
+
+  it('can be resized by hand without minRows and maxRows', () => {
+    render(<TextField multiline rows={4} label="Description" />)
+    const textarea = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Description' })
+    expect(textarea.rows).toBe(4)
+    expect(textarea.className).toContain('resize-y')
+  })
 })

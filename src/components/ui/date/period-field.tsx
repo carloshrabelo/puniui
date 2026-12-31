@@ -3,9 +3,9 @@ import { formatMonthName, formatPeriod, type IsoDate, type Period, periodStart, 
 import { cn } from '../../../lib/utils'
 import { IconButton } from '../button'
 import { CalendarPicker } from './calendar'
+import { type FieldOwnProps } from '../field'
 import { CaretLeftIcon, CaretRightIcon } from '../icons'
-import { PickerPopup, type PickerOptions, popupName, TriggerField } from './picker-popup'
-import { type DateFieldProps } from './date-field'
+import { PickerPopup, type PickerOptions, popupName, TriggerField, type TriggerFieldProps } from './picker-popup'
 
 export type PeriodPickerProps = PickerOptions & {
   /** What one pick selects. */
@@ -144,7 +144,8 @@ export function PeriodPicker({
   )
 }
 
-export type PeriodFieldProps = Omit<DateFieldProps, 'value' | 'onChange'> &
+export type PeriodFieldProps = PickerOptions &
+  Pick<TriggerFieldProps, keyof FieldOwnProps | 'disabled' | 'name' | 'size' | 'className'> &
   Pick<PeriodPickerProps, 'previousLabel' | 'nextLabel'> & {
     period: Period
     /** First day of the selected period (any day of it works). */
@@ -173,8 +174,8 @@ export function PeriodField({
       {...field}
       value={periodStart(value, period, weekStartsOn)}
       display={formatPeriod(value, period, locale ?? 'en', weekStartsOn)}
-      renderPopup={(close, containerRef) => (
-        <PickerPopup label={label} onClose={close} containerRef={containerRef}>
+      renderPopup={(popup) => (
+        <PickerPopup label={label} {...popup}>
           <PeriodPicker
             period={period}
             value={value}
@@ -187,7 +188,7 @@ export function PeriodField({
             nextLabel={nextLabel}
             onSelect={(start) => {
               onChange(start)
-              close()
+              popup.onClose()
             }}
           />
         </PickerPopup>

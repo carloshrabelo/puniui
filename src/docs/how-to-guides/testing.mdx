@@ -65,7 +65,7 @@ The components render native elements or follow the WAI-ARIA patterns, so they c
       <td>`dialog`, or `alertdialog` with `alert`</td>
     </tr>
     <tr>
-      <td>`Alert`, `Snackbar`</td>
+      <td>`Alert`, `Toaster`</td>
       <td>`alert` for errors and warnings, `status` for the rest</td>
     </tr>
     <tr>
@@ -98,7 +98,7 @@ The components render native elements or follow the WAI-ARIA patterns, so they c
 
 ## Animations and timers
 
-Floating layers and dialogs stay mounted while they fade out (about 200 ms): wait for them with `waitForElementToBeRemoved`, or use fake timers. `Snackbar` closes after `autoHideDuration`, also a timer.
+Floating layers and dialogs stay mounted while they fade out (about 200 ms): wait for them with `waitForElementToBeRemoved`, or use fake timers. A toast closes after its `duration`, also a timer.
 
 The transitions check the reduced motion setting with `window.matchMedia`, which jsdom does not have: define it in the test setup (returning `matches: true` also skips the waits).
 

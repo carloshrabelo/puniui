@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Button } from '../../../../components/ui/button'
 import { Checkbox } from '../../../../components/ui/checkbox'
-import { DateField } from '../../../../components/ui/date'
+import { DatePicker } from '../../../../components/ui/date'
 import { Form, FormField, useForm } from '../../../../components/ui/form'
 import { NumberField } from '../../../../components/ui/number-field'
 import { RadioGroup } from '../../../../components/ui/radio-group'
@@ -88,7 +88,7 @@ function SignUp() {
         </FormField>
         <div className="flex flex-wrap gap-3">
           <FormField form={form} name="date">
-            {(field) => <DateField label="Date" className="w-auto min-w-44" {...field.control} />}
+            {(field) => <DatePicker label="Date" trigger="button" className="w-auto min-w-44" {...field.control} />}
           </FormField>
           <FormField form={form} name="time" label="Time" rules={[{ required: true }]}>
             {(field) => <TimeField label="Time" minuteStep={15} className="w-32" {...field.control} />}

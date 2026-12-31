@@ -1,6 +1,7 @@
 import { createContext, type HTMLAttributes, type ReactNode, useContext, useEffect, useId } from 'react'
 import { useControllableState } from '../../hooks/use-controllable-state'
 import { cn } from '../../lib/utils'
+import { AppBar, type AppBarProps } from './app-bar'
 import { LabelledButton } from './tooltip'
 
 /** Whether the Sider around a component is collapsed, e.g. to show only icons. */
@@ -29,26 +30,11 @@ export function Layout({ className, ...props }: LayoutProps) {
   )
 }
 
-export type LayoutHeaderProps = HTMLAttributes<HTMLElement> &
-  Region & {
-    /** Stays at the top while the content scrolls (default). */
-    sticky?: boolean
-  }
+export type LayoutHeaderProps = AppBarProps
 
-/** The top bar: 56px, a card surface with a 2px line under it, like the App Bar. Lay out its content as children. */
-export function Header({ sticky = true, className, children, ...props }: LayoutHeaderProps) {
-  return (
-    <header
-      className={cn(
-        'z-10 flex h-14 shrink-0 items-center gap-2 border-b-2 border-border bg-card px-4 text-card-foreground md:px-6',
-        sticky && 'sticky top-0',
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </header>
-  )
+/** The top bar of a Layout: an App Bar whose sides line up with the Content. */
+export function Header({ className, ...props }: LayoutHeaderProps) {
+  return <AppBar className={cn('xl:px-6', className)} {...props} />
 }
 
 export type LayoutContentProps = HTMLAttributes<HTMLElement> & Region

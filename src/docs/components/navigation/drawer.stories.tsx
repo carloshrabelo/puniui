@@ -12,7 +12,7 @@ const meta = {
   component: BottomSheet,
   subcomponents: { Drawer, SideNav },
   tags: ['beta'],
-  args: { label: 'Filters', onClose: () => {}, children: null },
+  args: { open: false, label: 'Filters', onClose: () => {} },
 } satisfies Meta<typeof BottomSheet>
 
 export default meta
@@ -24,24 +24,23 @@ function Example() {
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open filters</Button>
-      {open && (
-        <BottomSheet
-          label="Filters"
-          onClose={() => setOpen(false)}
-          footer={(close) => (
-            <Button className="w-full" onClick={close}>
-              Show events
-            </Button>
-          )}
-        >
-          <h2 className="mt-2 mb-3 text-xl font-semibold">Filters</h2>
-          <div className="flex flex-wrap gap-2">
-            <ToggleChip pressed={pressed} colorClassName="bg-red-700 text-white" onClick={() => setPressed(!pressed)}>
-              Salsa
-            </ToggleChip>
-          </div>
-        </BottomSheet>
-      )}
+      <BottomSheet
+        open={open}
+        label="Filters"
+        onClose={() => setOpen(false)}
+        footer={
+          <Button fullWidth onClick={() => setOpen(false)}>
+            Show events
+          </Button>
+        }
+      >
+        <h2 className="mt-2 mb-3 text-xl font-semibold">Filters</h2>
+        <div className="flex flex-wrap gap-2">
+          <ToggleChip pressed={pressed} colorClassName="bg-red-700 text-white" onClick={() => setPressed(!pressed)}>
+            Salsa
+          </ToggleChip>
+        </div>
+      </BottomSheet>
     </>
   )
 }

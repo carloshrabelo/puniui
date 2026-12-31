@@ -109,7 +109,12 @@ PuniUI follows MUI's component names and most of its props, so screens port with
     <tr>
       <td>`<Card>` + `CardHeader`, `CardMedia`, `CardContent`, `CardActions`, `CardActionArea`</td>
       <td>The same, without `CardContent`</td>
-      <td>The card already has padding. `variant="outlined"` exists; elevation is `Paper`'s.</td>
+      <td>The card already has padding. `variant="outlined"` exists; a shadow is `variant="panel"`.</td>
+    </tr>
+    <tr>
+      <td>`<Paper>`</td>
+      <td>`<Card disablePadding>`</td>
+      <td>No `elevation` levels: `variant="panel"` has the soft shadow.</td>
     </tr>
     <tr>
       <td>`<Dialog>` + `DialogTitle`, `DialogContent`, `DialogActions`</td>
@@ -122,9 +127,9 @@ PuniUI follows MUI's component names and most of its props, so screens port with
       <td>`severity` → `color`, same values; `variant`: `standard`, `filled`, `outlined`; `AlertTitle` → `title`.</td>
     </tr>
     <tr>
-      <td>`<Snackbar>`</td>
-      <td>`<Snackbar>`</td>
-      <td>`message`, `autoHideDuration`, `anchorOrigin`, `action`, as in MUI.</td>
+      <td>`<Snackbar open message onClose>`</td>
+      <td>`toast(message)` + one `<Toaster />`</td>
+      <td>A call instead of `open`; `autoHideDuration` → `duration`, `anchorOrigin` → `placement`, `action` stays.</td>
     </tr>
     <tr>
       <td>`<Tabs>` + `<Tab>` + panels</td>
@@ -137,9 +142,9 @@ PuniUI follows MUI's component names and most of its props, so screens port with
       <td>Built on `<details>`; `AccordionGroup exclusive` for one open at a time.</td>
     </tr>
     <tr>
-      <td>`<Drawer anchor="bottom">`</td>
-      <td>`<BottomSheet>`</td>
-      <td>On large screens, `SideNav` for navigation.</td>
+      <td>`<Drawer anchor>`</td>
+      <td>`<Drawer placement title>`, `<BottomSheet>`</td>
+      <td>`anchor` → `placement`. `BottomSheet` is the phone sheet; `SideNav` a permanent side menu.</td>
     </tr>
     <tr>
       <td>`<Grid container>` + `<Grid size>`</td>
@@ -264,8 +269,8 @@ So `bg-surface text-fg-muted` becomes `bg-card text-muted-foreground`.
     </tr>
     <tr>
       <td>`BottomSheet`, `useModalTransition`</td>
-      <td>The same</td>
-      <td>Adds `className`.</td>
+      <td>`BottomSheet`</td>
+      <td>Opens with `open`, like `Drawer`; `footer` is an element, not a function. The transition is `Modal`'s.</td>
     </tr>
     <tr>
       <td>`ToggleGroup`</td>
@@ -282,8 +287,8 @@ So `bg-surface text-fg-muted` becomes `bg-card text-muted-foreground`.
     </tr>
     <tr>
       <td>`DatePickerPopup`, `DateField`, `RangeFields`</td>
-      <td>The same</td>
-      <td>`fromLabel` and `toLabel` ("From", "To"); date helpers in `lib/dates.ts`.</td>
+      <td>`DatePickerPopup`, `DatePicker trigger="button"`, `RangeFields`</td>
+      <td>`DatePickerPopup` takes `open`; `fromLabel` and `toLabel` ("From", "To"); date helpers in `lib/dates.ts`.</td>
     </tr>
     <tr>
       <td>`Loading`, `SpellingProgress`</td>

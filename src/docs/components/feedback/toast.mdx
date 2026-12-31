@@ -1,17 +1,17 @@
 import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../_shared/PageHeader'
 import { Source } from '../../_shared/Source'
-import * as NotificationStories from './notification.stories'
+import * as ToastStories from './toast.stories'
 
-<Meta of={NotificationStories} />
+<Meta of={ToastStories} />
 
 <PageHeader
-  title="Notification"
+  title="Toast"
   status="beta"
-  description="Messages and notifications shown from anywhere in the code, stacked in a corner of the screen."
+  description="Short messages and notifications shown from anywhere in the code, at an edge of the screen."
 />
 
-<Canvas of={NotificationStories.Messages} />
+<Canvas of={ToastStories.Messages} />
 
 ## Setup
 
@@ -21,31 +21,37 @@ Place one `Toaster` near the root of the app. Then call `toast(...)` or `notify(
 
 ## Messages
 
-`toast(message)` shows a short message at the top centre, and `toast.success`, `toast.error`, `toast.warning` and `toast.info` add the status icon. They close after 4 seconds (6 for errors). For a single message tied to one place on the screen, [Snackbar](?path=/docs/components-feedback-snackbar--docs) is also there.
+`toast(message)` shows a short message at the top centre, and `toast.success`, `toast.error`, `toast.warning` and `toast.info` add the status icon. They close after 4 seconds (6 for errors).
+
+## Action
+
+`action` adds a short action at the end, such as "Undo". The toast goes away, so there must be another way to do the same. To close the toast from the action, call `toast.dismiss(id)`.
+
+<Canvas of={ToastStories.Undo} />
 
 ## Loading
 
 `toast.loading` stays until you update it: every call returns an id, and passing it back as `id` changes the toast in place instead of adding one. `toast.promise` does it for you, from loading to success or error.
 
-<Canvas of={NotificationStories.Loading} />
+<Canvas of={ToastStories.Loading} />
 
 ## Notifications
 
 `notify({ title, description, color, action })` shows a card at the top right, for longer news with actions. It closes after 6 seconds; `duration: null` keeps it until it is closed. `notify.dismiss(id)` closes one, and without an id all of them.
 
-<Canvas of={NotificationStories.Notifications} />
+<Canvas of={ToastStories.Notifications} />
 
 ## Placement
 
 `placement` puts a toast at the top or bottom, in the centre or a corner. Each place has its own stack, with the newest next to the edge.
 
-<Canvas of={NotificationStories.Placements} />
+<Canvas of={ToastStories.Placements} />
 
 ## Queue
 
 Each place shows at most `max` toasts (5 by default); the others wait their turn. The timers stop while the pointer or the focus is on a stack, so nothing goes away while it is being read.
 
-<Canvas of={NotificationStories.Queue} />
+<Canvas of={ToastStories.Queue} />
 
 ## Accessibility
 
@@ -53,4 +59,4 @@ Screen readers hear each toast when it appears or changes: errors and warnings a
 
 ## API
 
-<ArgTypes of={NotificationStories} />
+<ArgTypes of={ToastStories} />

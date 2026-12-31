@@ -77,11 +77,13 @@ export function StyleChips({
 
 /** Filters in a bottom sheet, applied together; the button says how many events they leave. */
 export function FiltersSheet({
+  open,
   filters,
   count,
   onApply,
   onClose,
 }: {
+  open: boolean
   filters: Filters
   count: (filters: Filters) => number
   onApply: (filters: Filters) => void
@@ -92,9 +94,10 @@ export function FiltersSheet({
   const results = count(draft)
   return (
     <BottomSheet
+      open={open}
       label="Filters"
       onClose={onClose}
-      footer={(close) => (
+      footer={
         <div className="flex gap-2">
           <Button variant="secondary" className="flex-1" onClick={() => setDraft(NO_FILTERS)}>
             Reset
@@ -103,13 +106,13 @@ export function FiltersSheet({
             className="flex-[2]"
             onClick={() => {
               onApply(draft)
-              close()
+              onClose()
             }}
           >
             {results === 1 ? 'Show 1 event' : `Show ${results} events`}
           </Button>
         </div>
-      )}
+      }
     >
       <div className="flex flex-col gap-5">
         <h2 className="m-0 font-display text-xl font-bold">Filters</h2>
@@ -178,12 +181,14 @@ export function LisbonShape() {
 
 /** The details of an event in a bottom sheet: description, map, people going, prices and actions. */
 export function EventDetailsSheet({
+  open,
   event,
   saved,
   onSave,
   onMessage,
   onClose,
 }: {
+  open: boolean
   event: DanceEvent
   saved: boolean
   onSave: () => void
@@ -192,9 +197,10 @@ export function EventDetailsSheet({
 }) {
   return (
     <BottomSheet
+      open={open}
       label={event.title}
       onClose={onClose}
-      footer={(close) => (
+      footer={
         <div className="flex gap-2">
           <Button
             variant="secondary"
@@ -210,13 +216,13 @@ export function EventDetailsSheet({
             startIcon={<TicketIcon className="size-5" />}
             onClick={() => {
               onMessage(`Ticket for ${event.title} reserved.`)
-              close()
+              onClose()
             }}
           >
             {event.soldOut ? 'Sold out' : 'Buy ticket'}
           </Button>
         </div>
-      )}
+      }
     >
       <div className="flex flex-col gap-4">
         <div className="relative -mx-1 h-32 overflow-hidden rounded-2xl">
@@ -275,10 +281,12 @@ const STYLE_OPTIONS = STYLES.map((style) => ({ value: style, label: style }))
 
 /** A short form to suggest an event or a venue; checks the required fields before sending. */
 export function SuggestSheet({
+  open,
   kind,
   onSent,
   onClose,
 }: {
+  open: boolean
   kind: 'event' | 'venue'
   onSent: (message: string) => void
   onClose: () => void
@@ -292,21 +300,22 @@ export function SuggestSheet({
   const title = kind === 'event' ? 'Suggest an event' : 'Suggest a venue'
   return (
     <BottomSheet
+      open={open}
       label={title}
       onClose={onClose}
-      footer={(close) => (
+      footer={
         <Button
           fullWidth
           onClick={() => {
             setTried(true)
             if (!name.trim()) return
             onSent(kind === 'event' ? `Thanks! We’ll review “${name.trim()}”.` : `Thanks! We’ll visit ${name.trim()}.`)
-            close()
+            onClose()
           }}
         >
           Send suggestion
         </Button>
-      )}
+      }
     >
       <form className="flex flex-col gap-4" onSubmit={(event) => event.preventDefault()} noValidate>
         <h2 className="m-0 font-display text-xl font-bold">{title}</h2>

@@ -733,7 +733,7 @@ export function Gallery({ initialMode = 'light', className }: GalleryProps) {
         </div>
 
         <Layout className="min-h-0">
-          <Header sticky={false} className="border-primary-shadow bg-primary text-primary-foreground md:px-4">
+          <Header sticky={false} className="border-primary-shadow bg-primary text-primary-foreground md:px-4 xl:px-4">
             <IconButton
               label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
               aria-expanded={!collapsed}

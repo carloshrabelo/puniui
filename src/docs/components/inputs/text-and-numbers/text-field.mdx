@@ -35,7 +35,7 @@ With `onSearch`, a search field: Enter and the button at the end call it with th
 
 <Canvas of={TextFieldStories.Search} />
 
-For a field joined to a separate button or a select, see [Compact](?path=/docs/components-layout-stack--docs#compact). For one-time codes, use the [OTP Field](?path=/docs/components-inputs-text-numbers-otp-field--docs).
+For a field joined to a separate button or a select, see [Input group](?path=/docs/components-layout-stack--docs#input-group). For one-time codes, use the [OTP Field](?path=/docs/components-inputs-text-numbers-otp-field--docs).
 
 ## Floating labels
 
@@ -66,6 +66,12 @@ The formatting helpers are in `src/lib/mask.ts` (`formatMasked`, `unmask`) for f
 With `multiline`, a textarea that the user can make taller. `rows` sets its starting height.
 
 <Canvas of={TextFieldStories.Multiline} />
+
+### Grows with the text
+
+With `minRows` or `maxRows`, the textarea grows as you type instead: it starts `minRows` lines tall, stops at `maxRows` and then scrolls. Without `maxRows` it has no limit. Browsers with CSS `field-sizing: content` size it by themselves; elsewhere the component measures the text.
+
+<Canvas of={TextFieldStories.Growing} />
 
 ## Character count
 

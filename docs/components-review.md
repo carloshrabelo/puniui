@@ -4,6 +4,14 @@
 - **PuniUI:** commit `719f565`
 - **O que foi visto:** os componentes de `src/components/ui`, as páginas da documentação e onde cada um é usado dentro do repositório. Uso em outros projetos não foi verificado.
 
+> **Aplicado em 31/12/2026**
+>
+> - **Nomes:** `DateTime` virou `FormattedDate`, `Compact` virou `InputGroup` e a página "Notification" virou "Toast".
+> - **Juntar:** as seis linhas da tabela. O `Paper` saiu e o `Card` ganhou `disablePadding`.
+> - **Em aberto:** a lista "Remover" e os outros nomes (`Diff`, `Anchor`, `ToggleSwitch`, as partes do `Layout`).
+>
+> O texto abaixo descreve o estado anterior.
+
 ## Resumo
 
 A maior parte dos componentes tem um papel claro. **Seis pares fazem quase a mesma coisa** e **sete nomes confundem**. Nada foi lançado ainda, então este é o momento mais barato para mudar.

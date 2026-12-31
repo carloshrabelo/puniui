@@ -1,8 +1,9 @@
 import { type ReactNode, useId } from 'react'
+import { formatShortDate } from '../../../lib/dates'
 import { cn } from '../../../lib/utils'
 import { TimeField, type TimeFieldProps } from '../time-field'
 import { type PickerOptions } from './picker-popup'
-import { DateField } from './date-field'
+import { DatePicker } from './date-picker'
 
 /** A date and time as `YYYY-MM-DDTHH:mm` (or with seconds), with no time zone. */
 export type IsoDateTime = string
@@ -38,6 +39,7 @@ export function DateTimeField({
   seconds,
   minuteStep,
   className,
+  weekStartsOn = 1,
   ...options
 }: DateTimeFieldProps) {
   const [date, time = '00:00'] = value.split('T')
@@ -49,10 +51,13 @@ export function DateTimeField({
     >
       <legend className="mb-1.5 p-0 text-sm font-bold">{label}</legend>
       <div className="flex flex-wrap items-start gap-3">
-        <DateField
+        <DatePicker
+          trigger="button"
+          dateFormat={formatShortDate}
+          firstWeekday={weekStartsOn}
           label={dateLabel}
           value={date}
-          onChange={(day) => onChange(`${day}T${time}`)}
+          onChange={(day) => day && onChange(`${day}T${time}`)}
           error={error}
           disabled={disabled}
           className="w-auto min-w-44"

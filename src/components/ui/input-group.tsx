@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { cn } from '../../lib/utils'
 import { ButtonGroupContext } from './button'
 
-export type CompactProps = {
+export type InputGroupProps = {
   /** Accessible name of the group, e.g. "Search events". */
   label?: string
   orientation?: 'horizontal' | 'vertical'
@@ -34,7 +34,7 @@ const joined = {
  * Joins fields and buttons into one piece, e.g. a search field with its button or a select with a number. The buttons
  * inside are flat secondary buttons by default, the same height as the fields.
  */
-export function Compact({ label, orientation = 'horizontal', size, fullWidth = false, children, className }: CompactProps) {
+export function InputGroup({ label, orientation = 'horizontal', size, fullWidth = false, children, className }: InputGroupProps) {
   return (
     <ButtonGroupContext value={{ variant: 'secondary', size, disableElevation: true }}>
       <div

@@ -13,6 +13,7 @@ import { CalendarIcon } from '../icons'
 export type PickerOptions = Pick<CalendarPickerProps, 'locale' | 'weekStartsOn' | 'today' | 'previousMonthLabel' | 'nextMonthLabel'>
 
 export type PickerPopupProps = {
+  open: boolean
   onClose: () => void
   /** Element holding the button that opened it and the popover (positioned `relative`). A click outside it closes. */
   containerRef: RefObject<HTMLElement | null>
@@ -26,34 +27,37 @@ export type PickerPopupProps = {
  * The layer of the period pickers: a popover under the button from 576px up (Esc or a click outside closes it), and a
  * bottom sheet below that.
  */
-export function PickerPopup({ onClose, containerRef, label = 'Choose', popoverClassName, children }: PickerPopupProps) {
+export function PickerPopup({ open, onClose, containerRef, label = 'Choose', popoverClassName, children }: PickerPopupProps) {
   const isXl = useMediaQuery(DATE_POPOVER_QUERY)
 
-  useClickAway(containerRef, onClose, { enabled: isXl })
+  useClickAway(containerRef, onClose, { enabled: open && isXl })
 
-  useHotkey('escape', onClose, { enabled: isXl, enableInFields: true, preventDefault: false })
+  useHotkey('escape', onClose, { enabled: open && isXl, enableInFields: true, preventDefault: false })
 
   if (isXl)
     return (
-      <div
-        role="dialog"
-        aria-label={label}
-        className={cn(
-          'absolute top-full left-0 z-30 mt-2 w-80 max-w-[calc(100vw-1rem)] rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md',
-          popoverClassName,
-        )}
-      >
-        {children}
-      </div>
+      open && (
+        <div
+          role="dialog"
+          aria-label={label}
+          className={cn(
+            'absolute top-full left-0 z-30 mt-2 w-80 max-w-[calc(100vw-1rem)] rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md',
+            popoverClassName,
+          )}
+        >
+          {children}
+        </div>
+      )
     )
   return (
-    <BottomSheet label={label} onClose={onClose}>
+    <BottomSheet open={open} label={label} onClose={onClose}>
       <div className="flex justify-center pt-2">{children}</div>
     </BottomSheet>
   )
 }
 
 export type DatePickerPopupProps = PickerOptions & {
+  open: boolean
   value: IsoDate
   onSelect: (day: IsoDate) => void
   onClose: () => void
@@ -64,6 +68,7 @@ export type DatePickerPopupProps = PickerOptions & {
 
 /** A calendar in a PickerPopup. Picking a day closes it. */
 export function DatePickerPopup({
+  open,
   value,
   onSelect,
   onClose,
@@ -77,7 +82,7 @@ export function DatePickerPopup({
     onClose()
   }
   return (
-    <PickerPopup onClose={onClose} containerRef={containerRef} label={label} popoverClassName={popoverClassName}>
+    <PickerPopup open={open} onClose={onClose} containerRef={containerRef} label={label} popoverClassName={popoverClassName}>
       <CalendarPicker value={value} onSelect={pick} {...options} />
     </PickerPopup>
   )
@@ -93,8 +98,8 @@ export type TriggerFieldProps = FieldOwnProps & {
   value: string
   size?: 'small' | 'medium'
   className?: string
-  /** Renders the popup; call `close` after a pick. */
-  renderPopup: (close: () => void, containerRef: RefObject<HTMLDivElement | null>) => ReactNode
+  /** Renders the popup: spread the props on a PickerPopup, and call `onClose` after a pick. */
+  renderPopup: (popup: { open: boolean; onClose: () => void; containerRef: RefObject<HTMLDivElement | null> }) => ReactNode
 }
 
 /** A button that looks like a field, with the label and helper text of Field, and opens a picker. */
@@ -147,7 +152,7 @@ export function TriggerField({
             <span className="min-w-0 flex-1 truncate">{display}</span>
           </button>
           {name && <input type="hidden" name={name} value={value} />}
-          {open && renderPopup(close, containerRef)}
+          {renderPopup({ open, onClose: close, containerRef })}
         </div>
       )}
     </Field>

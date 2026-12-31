@@ -71,6 +71,27 @@ export const Multiline: Story = {
   render: () => <TextField multiline rows={4} label="Description" placeholder="What happens at the event?" fullWidth />,
 }
 
+export const Growing: Story = {
+  name: 'Grows with the text',
+  render: function Render() {
+    const [text, setText] = useState('Salsa and bachata night.\nBeginner class at 21h, social from 22h.')
+    return (
+      <div className="flex flex-col gap-4">
+        <TextField
+          multiline
+          minRows={2}
+          maxRows={6}
+          label="Description"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          fullWidth
+        />
+        <TextField multiline minRows={1} label="Note" placeholder="One line to start" fullWidth />
+      </div>
+    )
+  },
+}
+
 export const Count: Story = {
   name: 'Character count',
   render: () => (

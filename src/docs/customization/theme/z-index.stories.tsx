@@ -4,10 +4,10 @@ import { Button } from '../../../components/ui/button'
 import { Dialog } from '../../../components/ui/dialog'
 import { Popover } from '../../../components/ui/popover'
 import { Select } from '../../../components/ui/select'
-import { Snackbar } from '../../../components/ui/snackbar'
+import { toast, Toaster } from '../../../components/ui/toaster'
 
 const layers = [
-  { z: 'Top layer', name: 'Modal, Dialog, Drawer, Bottom Sheet, Snackbar, Toaster' },
+  { z: 'Top layer', name: 'Modal, Dialog, Drawer, Bottom Sheet, Toaster' },
   { z: 'z-50', name: 'Popper, Popover, Tour' },
   { z: 'z-40', name: 'Backdrop' },
   { z: 'z-30', name: 'Lists that open from a field: Select, Menu, Autocomplete, pickers' },
@@ -46,7 +46,6 @@ function InsideADialog() {
   const [open, setOpen] = useState(false)
   const [anchor, setAnchor] = useState<HTMLElement | null>(null)
   const [city, setCity] = useState<string>('lisbon')
-  const [saved, setSaved] = useState(false)
   return (
     <>
       <Button onClick={() => setOpen(true)}>Open dialog</Button>
@@ -59,7 +58,7 @@ function InsideADialog() {
             <Button variant="secondary" onClick={() => setOpen(false)}>
               Cancel
             </Button>
-            <Button onClick={() => setSaved(true)}>Save</Button>
+            <Button onClick={() => toast('Event saved')}>Save</Button>
           </>
         }
       >
@@ -73,7 +72,7 @@ function InsideADialog() {
           </Popover>
         </div>
       </Dialog>
-      <Snackbar open={saved} onClose={() => setSaved(false)} message="Event saved" />
+      <Toaster />
     </>
   )
 }

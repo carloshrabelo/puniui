@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { DateRangePicker } from '../../src/components/ui/date/date-range-picker'
@@ -131,5 +131,21 @@ describe('DateRangePicker', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Next week' }))
     expect(onChange).toHaveBeenLastCalledWith(['2026-12-28', '2027-01-03'])
     expect((screen.getByRole('textbox', { name: 'Start date' }) as HTMLInputElement).value).toBe('12/28/2026')
+  })
+
+  it('Tab after the last button of the calendar closes it and goes on after the fields', async () => {
+    // jsdom has no layout, so every element counts as visible here.
+    const parent = vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockReturnValue(document.body)
+    render(
+      <>
+        <DateRangePicker startLabel="From" endLabel="To" locale="en-US" today={today} startCalendarLabel="Start calendar" />
+        <button type="button">Search</button>
+      </>,
+    )
+    await userEvent.click(screen.getByRole('button', { name: 'Start calendar' }))
+    for (let i = 0; i < 9 && screen.queryByRole('dialog'); i++) await userEvent.tab()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    await waitFor(() => expect(document.activeElement?.textContent).toBe('Search'))
+    parent.mockRestore()
   })
 })

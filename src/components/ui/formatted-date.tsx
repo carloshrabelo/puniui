@@ -32,7 +32,7 @@ export function formatRelative(time: number, now: number, locale = 'en', timeZon
   return format.format(dayNumber(time, timeZone) - dayNumber(now, timeZone), 'day')
 }
 
-export type DateTimeProps = Omit<HTMLAttributes<HTMLTimeElement>, 'children'> & {
+export type FormattedDateProps = Omit<HTMLAttributes<HTMLTimeElement>, 'children'> & {
   /** A `Date`, milliseconds or an ISO text. A day alone (`2027-01-05`) is that day in every time zone. */
   value: Date | number | string | null | undefined
   /** `relative`: "5 minutes ago", kept up to date, with the whole date in a tooltip. */
@@ -51,7 +51,14 @@ export type DateTimeProps = Omit<HTMLAttributes<HTMLTimeElement>, 'children'> & 
 }
 
 /** A date or a time in the reader's language, in a `<time>`. */
-export function DateTime({ value, format = 'date', relativeDays = 7, focusable = true, fallback = '—', ...props }: DateTimeProps) {
+export function FormattedDate({
+  value,
+  format = 'date',
+  relativeDays = 7,
+  focusable = true,
+  fallback = '—',
+  ...props
+}: FormattedDateProps) {
   const time = value === null || value === undefined ? NaN : new Date(value).getTime()
   if (Number.isNaN(time)) return <>{fallback}</>
   const day = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : undefined
@@ -59,7 +66,7 @@ export function DateTime({ value, format = 'date', relativeDays = 7, focusable =
   return <Absolute {...props} time={time} day={day} look={day ? formats.date : formats[format]} />
 }
 
-type PartProps = Omit<DateTimeProps, 'value' | 'format' | 'relativeDays' | 'focusable' | 'fallback'> & { time: number; day?: string }
+type PartProps = Omit<FormattedDateProps, 'value' | 'format' | 'relativeDays' | 'focusable' | 'fallback'> & { time: number; day?: string }
 
 /** A day alone has no time to show, and is midnight in UTC: only UTC writes it as the same day. */
 const zoneOf = (day: string | undefined, timeZone: string | undefined) => (day ? 'UTC' : timeZone)

@@ -28,11 +28,11 @@ Dark mode is the `dark` class on `<html>`, as in shadcn/ui, so `next-themes` wit
 
 The component files do not carry a `'use client'` directive. Components that use state, effects, context or event handlers have to run on the client: when you copy one into the App Router, add `'use client'` at the top of its file (and of the files it imports that also need it).
 
-These have no hooks and no event handlers of their own, so they also render in a server component: `AppBar`, `Badge`, `BottomNavigation`, `Box`, `Card` (with `CardHeader`, `CardMedia`, `CardActions`), `Container`, `Divider`, `Grid`, `Highlight`, the icons, `Link`, `Masonry`, `Paper`, `ProgressBar`, `SideNav`, `Skeleton`, `Spinner`, `Stack`, `Tooltip` and `Typography`.
+These have no hooks and no event handlers of their own, so they also render in a server component: `AppBar`, `Badge`, `BottomNavigation`, `Box`, `Card` (with `CardHeader`, `CardMedia`, `CardActions`), `Container`, `Divider`, `Grid`, `Highlight`, the icons, `Link`, `Masonry`, `ProgressBar`, `SideNav`, `Skeleton`, `Spinner`, `Stack`, `Tooltip` and `Typography`.
 
-Everything else needs the client: all the inputs (`Button`, `TextField`, `Select`…), and `Accordion`, `Alert`, `Avatar`, `Chip`, `Dialog`, `Menu`, `Modal`, `Popover`, `Snackbar`, `Tabs`, `Fab`, `SpeedDial`, the transitions and the rest. A server component can still render them: only the file of the component needs the directive. Functions cannot cross from a server component into a client one, so a handler such as `onClick` or a `renderLink` that is a function has to be written inside a client component.
+Everything else needs the client: all the inputs (`Button`, `TextField`, `Select`…), and `Accordion`, `Alert`, `Avatar`, `Chip`, `Dialog`, `Menu`, `Modal`, `Popover`, `Toaster`, `Tabs`, `Fab`, `SpeedDial`, the transitions and the rest. A server component can still render them: only the file of the component needs the directive. Functions cannot cross from a server component into a client one, so a handler such as `onClick` or a `renderLink` that is a function has to be written inside a client component.
 
-`Portal`, and the components that render through it (`Popper`, `Popover`, `Snackbar`), need `document`: they render nothing on the server and show after hydration. `NoSsr` does the same for any content.
+`Portal`, and the components that render through it (`Popper`, `Popover`, `Toaster`), need `document`: they render nothing on the server and show after hydration. `NoSsr` does the same for any content.
 
 ## Links
 

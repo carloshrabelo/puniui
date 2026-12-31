@@ -27,7 +27,7 @@ The field object has three sets of props, one per kind of control:
 | Props | For | Checks |
 | --- | --- | --- |
 | `field.input` | `TextField` and native inputs: a string `value` and a change event | When the field loses focus |
-| `field.control` | Controls that call `onChange(value)`: `Select`, `NumberField`, `Autocomplete`, `RadioGroup`, `Slider`, `DateField`, `TimeField`, `ColorPicker` | On every change |
+| `field.control` | Controls that call `onChange(value)`: `Select`, `NumberField`, `Autocomplete`, `RadioGroup`, `Slider`, `DatePicker`, `TimeField`, `ColorPicker` | On every change |
 | `field.toggle` | `Checkbox` and `Switch`: `checked` and `onChange(checked)` | On every change |
 
 Once a field shows an error, or after a submit was tried, it checks on every change, so the message goes away as soon as the value is fixed.

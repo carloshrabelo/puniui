@@ -1,32 +1,32 @@
 import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../_shared/PageHeader'
-import * as DateTimeStories from './date-time.stories'
+import * as FormattedDateStories from './formatted-date.stories'
 
-<Meta of={DateTimeStories} />
+<Meta of={FormattedDateStories} />
 
-<PageHeader title="Date Time" status="beta" isNew description="A date or a time in the reader’s language, or how long ago it was." />
+<PageHeader title="Formatted Date" status="beta" isNew description="A date or a time in the reader’s language, or how long ago it was." />
 
-<Canvas of={DateTimeStories.Basic} />
+<Canvas of={FormattedDateStories.Basic} />
 
-<Controls of={DateTimeStories.Basic} />
+<Controls of={FormattedDateStories.Basic} />
 
 ## Formats
 
 `date`, `time` and `datetime` follow the `locale`. For another look, pass `options` of `Intl.DateTimeFormat`.
 
-<Canvas of={DateTimeStories.Formats} />
+<Canvas of={FormattedDateStories.Formats} />
 
 ## Relative
 
 "5 minutes ago" is updated every minute, on one clock for the whole page. A tooltip has the whole date, and from `relativeDays` (7) days away the date itself shows.
 
-<Canvas of={DateTimeStories.Relative} />
+<Canvas of={FormattedDateStories.Relative} />
 
 ## A day alone, or no date
 
 A text such as `2027-01-05` has no time zone: it is that day everywhere. Without a date, or with one that is not valid, `fallback` shows.
 
-<Canvas of={DateTimeStories.DayAlone} />
+<Canvas of={FormattedDateStories.DayAlone} />
 
 ## Server rendering
 
@@ -38,4 +38,4 @@ It renders a `<time>` with the exact moment in `dateTime`. A relative date is a 
 
 ## API
 
-<ArgTypes of={DateTimeStories} />
+<ArgTypes of={FormattedDateStories} />

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { Button, IconButton } from '../../../components/ui/button'
-import { Compact } from '../../../components/ui/compact'
+import { InputGroup } from '../../../components/ui/input-group'
 import { NumberField } from '../../../components/ui/number-field'
 import { Select } from '../../../components/ui/select'
 import { Stack } from '../../../components/ui/stack'
@@ -14,7 +14,7 @@ const Item = ({ children }: { children: string }) => (
 const meta = {
   title: 'Components/Layout/Stack',
   component: Stack,
-  subcomponents: { Compact },
+  subcomponents: { InputGroup },
   tags: ['beta'],
   args: { direction: 'column', spacing: 2, wrap: false },
   argTypes: {
@@ -67,18 +67,18 @@ const CopyIcon = () => (
   </svg>
 )
 
-export const Compacted: Story = {
-  name: 'Compact',
+export const InputGroups: Story = {
+  name: 'Input group',
   render: function Render() {
     const [currency, setCurrency] = useState('EUR')
     const [price, setPrice] = useState<number | null>(12)
     return (
       <div className="flex max-w-md flex-col gap-4">
-        <Compact label="Search events" fullWidth>
+        <InputGroup label="Search events" fullWidth>
           <TextField label="Search" hideLabel placeholder="Venue or teacher" />
           <Button>Search</Button>
-        </Compact>
-        <Compact label="Price">
+        </InputGroup>
+        <InputGroup label="Price">
           <Select
             label="Currency"
             hideLabel
@@ -90,11 +90,11 @@ export const Compacted: Story = {
             ]}
           />
           <NumberField label="Price" hideLabel value={price} onChange={setPrice} />
-        </Compact>
-        <Compact label="Invite link" fullWidth>
+        </InputGroup>
+        <InputGroup label="Invite link" fullWidth>
           <TextField label="Invite link" hideLabel readOnly defaultValue="https://example.com/i/salsa-night" />
           <IconButton label="Copy link" icon={<CopyIcon />} variant="secondary" />
-        </Compact>
+        </InputGroup>
       </div>
     )
   },

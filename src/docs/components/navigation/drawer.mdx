@@ -30,13 +30,9 @@ A drawer can open another one inside it. Each closes on its own, Esc closes the 
 
 ## Bottom sheet
 
-On phones, `BottomSheet` is the panel that slides up from the bottom, with a handle and a footer for the main action.
+On phones, `BottomSheet` is the panel that slides up from the bottom, as tall as its content, with a handle and no header. It opens and closes like the drawer, with `open` and `onClose`, and `footer` holds the main action. Name it with `label`, and put a heading in the content when people should see it.
 
 <Canvas of={DrawerStories.BottomSheet_} />
-
-### Opening and closing
-
-Render the sheet to open it, and unmount it in `onClose`. Closing (Esc, a click on the backdrop, or the `close` function passed to `footer`) plays the exit animation first and then calls `onClose`.
 
 ## Side navigation
 
@@ -46,7 +42,7 @@ Render the sheet to open it, and unmount it in `onClose`. Closing (Esc, a click 
 
 ## Accessibility
 
-`Drawer` and `BottomSheet` are modal `<dialog>`s opened with `showModal()`: the focus stays inside, the page behind can't be reached, Esc or a click on the dimmed backdrop closes them, and the focus goes back to the opener. Each is named by its `label`. The drawer's ✕ is named by `closeLabel` ("Close"), and the sheet's handle is decorative. The slide stops with reduced motion. On phones, side drawers take the full width.
+`Drawer` and `BottomSheet` are modal `<dialog>`s opened with `showModal()`: the focus stays inside, the page behind can't be reached, Esc or a click on the dimmed backdrop closes them, and the focus goes back to the opener. The drawer is named by its `title` and the sheet by its `label`. The drawer's ✕ is named by `closeLabel` ("Close"), and the sheet's handle is decorative. The slide stops with reduced motion. On phones, side drawers take the full width.
 
 ## API
 

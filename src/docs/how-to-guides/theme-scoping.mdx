@@ -79,7 +79,7 @@ The theme has no `light` class: `dark:` matches every element inside a `.dark` a
 
 ## Floating layers
 
-`Popper` (and `Popover`, which uses it) and `Snackbar` render through `Portal`, at the end of `<body>`, outside your wrapper. Put the same class (`dark`, or your variables) on their `className` so they match the area; `Popper` can also stay in place with `disablePortal`. Menus, the select list and tooltips render in place and follow the wrapper.
+`Popper` (and `Popover`, which uses it) and `Toaster` render through `Portal`, at the end of `<body>`, outside your wrapper. Put the same class (`dark`, or your variables) on the `className` of `Popper` so it matches the area; it can also stay in place with `disablePortal`. Toasts belong to the whole app, so they keep the page's theme. Menus, the select list and tooltips render in place and follow the wrapper.
 
 ## Several themes
 

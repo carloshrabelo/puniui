@@ -101,7 +101,8 @@ export function Drawer({
           'flex max-h-dvh max-w-[100vw] flex-col border-border bg-card text-card-foreground shadow-md transition-transform duration-200 ease-out motion-reduce:transition-none',
           surface[placement],
           sizes[horizontal ? 'horizontal' : 'vertical'][size],
-          shown ? 'translate-x-0 translate-y-0' : hidden[placement],
+          // translate-none, not translate-x-0: a translate makes the panel the box that fixed layers inside it are placed in.
+          shown ? 'translate-none' : hidden[placement],
           className,
         )}
       >

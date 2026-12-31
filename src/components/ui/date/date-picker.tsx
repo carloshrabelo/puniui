@@ -1,4 +1,4 @@
-import { type KeyboardEvent, type ReactNode, useCallback, useEffect, useId, useRef, useState } from 'react'
+import { type KeyboardEvent, type ReactNode, type RefObject, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { useMediaQuery } from '../../../hooks/use-media-query'
 import {
   addDays,
@@ -128,12 +128,22 @@ export const placements: Record<NonNullable<DatePickerProps['placement']>, Place
   auto: 'bottom-start',
 }
 
-export const TABBABLE =
-  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select, textarea, [tabindex]:not([tabindex="-1"])'
+export const TABBABLE = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select',
+  'textarea',
+  '[tabindex]',
+]
+  .map((selector) => `${selector}:not([tabindex="-1"])`)
+  .join()
 
-/** The next element in the page's tab order after `element`, to continue there when Tab leaves the popup. */
-export function nextTabbable(element: HTMLElement) {
-  const all = [...document.querySelectorAll<HTMLElement>(TABBABLE)].filter((el) => el.offsetParent !== null || el === element)
+/** The next element in the page's tab order after `element`, outside `popup`, to continue there when Tab leaves it. */
+export function nextTabbable(element: HTMLElement, popup: HTMLElement) {
+  const all = [...document.querySelectorAll<HTMLElement>(TABBABLE)].filter(
+    (el) => el === element || (el.offsetParent !== null && !popup.contains(el)),
+  )
   const index = all.indexOf(element)
   return index === -1 ? null : (all[index + 1] ?? null)
 }
@@ -300,21 +310,19 @@ export function DatePicker({
   })
 
   // ---- Popup ----
-  const focusTrigger = () =>
-    (trigger === 'button'
-      ? triggerRef.current
-      : (inputRef.current?.parentElement?.querySelector<HTMLButtonElement>('[data-calendar-button]') ?? inputRef.current)
-    )?.focus()
+  const opener = () =>
+    trigger === 'button' ? triggerRef.current : (boxRef.current?.querySelector<HTMLElement>('[data-calendar-button]') ?? inputRef.current)
+  const { finalFocus, moveFocus } = usePopupFocus(wide)
 
   const close = useCallback(
     (returnFocus = true) => {
       setOpen(false)
       setDraft(null) // an unfinished range is dropped
-      if (returnFocus) requestAnimationFrame(() => focusTrigger())
+      if (returnFocus) moveFocus(opener())
     },
-    // focusTrigger only reads refs.
+    // opener only reads refs.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [trigger],
+    [trigger, moveFocus],
   )
 
   useClickAway(popupRef, () => close(false), { enabled: open && wide, ignore: [boxRef.current] })
@@ -335,12 +343,9 @@ export function DatePicker({
     } else if (!event.shiftKey && document.activeElement === last) {
       // Leaves the popup and goes on after the field, as if the popup were in its place.
       event.preventDefault()
-      const opener =
-        trigger === 'button'
-          ? triggerRef.current
-          : (boxRef.current?.querySelector<HTMLElement>('[data-calendar-button]') ?? inputRef.current)
+      const from = opener()
       close(false)
-      requestAnimationFrame(() => (opener ? (nextTabbable(opener) ?? opener) : null)?.focus())
+      moveFocus(from && (nextTabbable(from, popupRef.current) ?? from))
     }
   }
 
@@ -495,8 +500,10 @@ export function DatePicker({
     (selectionMode === 'range' ? `${localeDatePlaceholder(locale)} – ${localeDatePlaceholder(locale)}` : localeDatePlaceholder(locale))
   const fieldError = error || showInvalid
 
-  const popup = open && (
+  const popup = (
     <PopupLayer
+      open={open}
+      finalFocus={finalFocus}
       wide={wide}
       anchor={boxRef.current}
       placement={placements[placement]}
@@ -605,6 +612,9 @@ export function DatePicker({
 }
 
 type PopupLayerProps = {
+  open: boolean
+  /** Where the bottom sheet leaves the focus: `finalFocus` of `usePopupFocus`. */
+  finalFocus: RefObject<HTMLElement | null>
   wide: boolean
   anchor: HTMLElement | null
   placement: Placement
@@ -613,14 +623,31 @@ type PopupLayerProps = {
   children: ReactNode
 }
 
+/**
+ * Moves the focus out of a popup that is closing. A popover is gone on the next frame. A bottom sheet keeps the page
+ * unreachable until it has slid out, so it moves the focus itself, to `finalFocus`.
+ */
+export function usePopupFocus(wide: boolean) {
+  const finalFocus = useRef<HTMLElement | null>(null)
+  const moveFocus = useCallback(
+    (element: HTMLElement | null) => {
+      finalFocus.current = element
+      if (wide) requestAnimationFrame(() => element?.focus())
+    },
+    [wide],
+  )
+  return { finalFocus, moveFocus }
+}
+
 /** A popover under the field from 576px up, and a bottom sheet below that (one month, thumb-sized days). */
-export function PopupLayer({ wide, anchor, placement, label, onClose, children }: PopupLayerProps) {
+export function PopupLayer({ open, finalFocus, wide, anchor, placement, label, onClose, children }: PopupLayerProps) {
   if (!wide)
     return (
-      <BottomSheet label={label} onClose={onClose}>
+      <BottomSheet open={open} label={label} onClose={onClose} finalFocus={finalFocus}>
         <div className="mx-auto w-full max-w-sm pt-1">{children}</div>
       </BottomSheet>
     )
+  if (!open) return null
   return (
     <Popper open anchorEl={anchor} placement={placement} offset={8} role="dialog" aria-label={label}>
       <div className="max-h-[calc(100dvh-1rem)] max-w-[calc(100vw-1rem)] overflow-auto rounded-2xl border-2 border-b-4 border-border bg-popover p-3 text-popover-foreground shadow-md">

@@ -44,9 +44,15 @@ import * as CardStories from './card.stories'
 
 <Canvas of={CardStories.Selected} />
 
+## Without padding
+
+`disablePadding` leaves only the surface, for content that reaches the edges, such as a list, a table or a map. `CardMedia` counts on the padding, so don't use them together.
+
+<Canvas of={CardStories.NoPadding} />
+
 ## Element
 
-Render it as an `article`, `section`, `div`, `form` or `li` with `as`. A list of cards reads best as a `<ul>` of `li` cards.
+Render it as an `article`, `section`, `aside`, `div`, `form` or `li` with `as`. A list of cards reads best as a `<ul>` of `li` cards.
 
 ## Accessibility
 

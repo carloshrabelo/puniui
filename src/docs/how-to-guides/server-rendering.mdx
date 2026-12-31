@@ -10,11 +10,11 @@ PuniUI needs no server setup. Styles come from a static stylesheet built by Tail
 
 ## Browser APIs
 
-Components read `window` and `document` only in effects and event handlers, which do not run on the server. That covers listening for Esc and presses outside (`Popover`, `Menu`, `SpeedDial`, `Snackbar`, `ClickAwayListener`, the date pickers), positioning floating layers (`Popper`), opening the native dialog (`Modal`) and checking the reduced motion setting (`usePresence`).
+Components read `window` and `document` only in effects and event handlers, which do not run on the server. That covers listening for Esc and presses outside (`Popover`, `Menu`, `SpeedDial`, `ClickAwayListener`, the date pickers), positioning floating layers (`Popper`), opening the native dialog (`Modal`) and checking the reduced motion setting (`usePresence`).
 
 Components that render elsewhere in the page wait for the browser:
 
-- `Portal` renders nothing on the server and in the first browser render, then moves its children to `document.body`. The markup matches, and the layer appears right after hydration. `Popper` and `Snackbar` render through it.
+- `Portal` renders nothing on the server and in the first browser render, then moves its children to `document.body`. The markup matches, and the layer appears right after hydration. `Popper` and `Toaster` render through it.
 - `Modal` and `Dialog` render nothing while closed. If one is open in the first render, it opens with `showModal()` after hydration.
 
 ## Content that differs on the server
@@ -39,4 +39,4 @@ Anything that depends on the browser (the current time, the window size, `localS
 
 ## React Server Components
 
-The components use state, effects or event handlers, so in a framework with Server Components (such as Next.js App Router) they render in Client Components: add `'use client'` at the top of the component files you copy, or of the files that import them. Pure layout components without hooks (`Box`, `Stack`, `Grid`, `Container`, `Paper`, `Card`, `Typography`) also work in Server Components.
+The components use state, effects or event handlers, so in a framework with Server Components (such as Next.js App Router) they render in Client Components: add `'use client'` at the top of the component files you copy, or of the files that import them. Pure layout components without hooks (`Box`, `Stack`, `Grid`, `Container`, `Card`, `Typography`) also work in Server Components.

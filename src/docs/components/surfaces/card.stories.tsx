@@ -20,11 +20,11 @@ const meta = {
   component: Card,
   subcomponents: { CardHeader, CardMedia, CardActions, CardActionArea },
   tags: ['beta'],
-  args: { variant: 'card', selected: false, as: 'article' },
+  args: { variant: 'card', selected: false, disablePadding: false, as: 'article' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['card', 'outlined', 'filled', 'panel'] },
     selected: { control: 'boolean' },
-    as: { control: 'select', options: ['article', 'section', 'div', 'form', 'li'] },
+    as: { control: 'select', options: ['article', 'section', 'aside', 'div', 'form', 'li'] },
   },
 } satisfies Meta<typeof Card>
 
@@ -170,6 +170,21 @@ export const Panel: Story = {
       <h3 className="m-0 text-lg font-semibold">Filters</h3>
       <p className="m-0 text-sm text-muted-foreground">Panels float over the content, so they keep a soft shadow.</p>
       <Button>Show events</Button>
+    </Card>
+  ),
+}
+
+export const NoPadding: Story = {
+  name: 'Without padding',
+  render: () => (
+    <Card disablePadding className="max-w-sm">
+      <ul className="m-0 list-none divide-y-2 divide-border p-0 text-sm">
+        {['Salsa social night', 'Bachata class', 'Kizomba by the river'].map((event) => (
+          <li key={event} className="px-4 py-3 font-semibold">
+            {event}
+          </li>
+        ))}
+      </ul>
     </Card>
   ),
 }

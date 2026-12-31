@@ -153,11 +153,9 @@ With `name`, a hidden input submits `YYYY-MM-DD`, or the days joined with commas
 
 <Canvas of={DatePickerStories.CalendarOnly} />
 
-## Older fields
+## Two separate dates
 
-`DateField` is a `DatePicker` with `trigger="button"` and a short weekday format, kept with its `value` and `onChange(day)` props. `RangeFields` is a start and an end field side by side.
-
-<Canvas of={DatePickerStories.Field} />
+`RangeFields` is a start and an end button side by side, each with its own calendar. It does not stop an end before the start: for a period, use `DateRangePicker`.
 
 <Canvas of={DatePickerStories.RangePair} />
 

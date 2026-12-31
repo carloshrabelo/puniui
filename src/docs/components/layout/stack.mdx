@@ -32,15 +32,15 @@ A column by default; `direction="row"` lines the children up. `alignItems`, `jus
 
 <Canvas of={StackStories.Divider} />
 
-## Compact
+## Input group
 
-`Compact` joins fields and buttons into one piece: their borders overlap and only the outer corners stay round, like a [Button Group](?path=/docs/components-inputs-buttons-button-group--docs) for fields. Put a Text Field, Select or Number Field (with `hideLabel`, and the group named by `label`) next to buttons. The buttons inside are flat secondary buttons of the same height; with `fullWidth`, the fields grow to fill the row.
+`InputGroup` joins fields and buttons into one piece: their borders overlap and only the outer corners stay round, like a [Button Group](?path=/docs/components-inputs-buttons-button-group--docs) for fields. Put a Text Field, Select or Number Field (with `hideLabel`, and the group named by `label`) next to buttons. The buttons inside are flat secondary buttons of the same height; with `fullWidth`, the fields grow to fill the row.
 
-<Canvas of={StackStories.Compacted} />
+<Canvas of={StackStories.InputGroups} />
 
 ## Accessibility
 
-`Stack` only spaces its children with flexbox: the reading and tab order follow the source order. `Compact` joins controls into one block and is a `role="group"` named by its `label`, so a label like "Price range" introduces the joined fields.
+`Stack` only spaces its children with flexbox: the reading and tab order follow the source order. `InputGroup` joins controls into one block and is a `role="group"` named by its `label`, so a label like "Price range" introduces the joined fields.
 
 ## API
 

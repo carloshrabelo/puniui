@@ -73,4 +73,17 @@ describe('Toaster', () => {
     })
     expect(screen.getAllByText('Poster uploaded').length).toBeGreaterThan(0)
   })
+
+  it('shows each toast once when there are two Toasters, also after the first one leaves', () => {
+    const shown = () => screen.getAllByRole('listitem').filter((item) => item.textContent?.includes('Only once'))
+    const first = render(<Toaster />)
+    render(<Toaster />)
+    act(() => {
+      toast('Only once', { duration: null })
+    })
+    expect(screen.getAllByRole('status')).toHaveLength(1)
+    expect(shown()).toHaveLength(1)
+    first.unmount()
+    expect(shown()).toHaveLength(1)
+  })
 })

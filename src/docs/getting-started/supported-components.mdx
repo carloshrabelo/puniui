@@ -25,7 +25,7 @@ PuniUI follows the MUI component list. This table maps each MUI component to the
 | Text Field             | `TextField`, `Field`                         | `Field` builds other fields with the same label and helper text.     |
 | Transfer List          | `TransferList`                               |                                                                      |
 | Toggle Button          | `Segmented`, `ToggleGroup`                   | `Segmented` picks one value; `ToggleGroup` turns several on and off. |
-| Date Picker (MUI X)    | `CalendarPicker`, `DateField`, `RangeFields` | Dates and date ranges. No time picker.                               |
+| Date Picker (MUI X)    | `DatePicker`, `DateRangePicker`, `Calendar`  | Dates and date ranges. No time picker.                               |
 
 ## Data display
 
@@ -52,7 +52,7 @@ PuniUI follows the MUI component list. This table maps each MUI component to the
 | Dialog   | `Dialog`                 |                            |
 | Progress | `ProgressBar`, `Spinner` | A linear bar and a circle. |
 | Skeleton | `Skeleton`               |                            |
-| Snackbar | `Snackbar`               |                            |
+| Snackbar | `toast`, `Toaster`       | A function call, no `open`. |
 
 ## Surfaces
 
@@ -61,7 +61,7 @@ PuniUI follows the MUI component list. This table maps each MUI component to the
 | Accordion | `Accordion`, `AccordionGroup`                                      |       |
 | App Bar   | `AppBar`, `AppBarTitle`                                            |       |
 | Card      | `Card`, `CardHeader`, `CardMedia`, `CardActions`, `CardActionArea` |       |
-| Paper     | `Paper`                                                            |       |
+| Paper     | `Card` with `disablePadding`                                       |       |
 
 ## Navigation
 
@@ -69,7 +69,7 @@ PuniUI follows the MUI component list. This table maps each MUI component to the
 | ----------------- | ------------------------------------------- | ----------------------------------------------- |
 | Bottom Navigation | `BottomNavigation`                          |                                                 |
 | Breadcrumbs       | `Breadcrumbs`                               |                                                 |
-| Drawer            | `SideNav`, `BottomSheet`                    | A side menu on wide screens, a sheet on phones. |
+| Drawer            | `Drawer`, `BottomSheet`, `SideNav`          | A panel from an edge, the phone sheet, a permanent side menu. |
 | Link              | `Link`                                      |                                                 |
 | Menu              | `Menu`, `MenuPopup`, `MenuList`, `MenuItem` |                                                 |
 | Menubar           | `Menubar`                                   |                                                 |
@@ -108,7 +108,7 @@ MUI's Lab components are finished here, so they sit in the sidebar with their ki
 | Popover             | `Popover`                           |                                              |
 | Popper              | `Popper`, `useAnchorPosition`       |                                              |
 | Portal              | `Portal`                            |                                              |
-| Textarea Autosize   | `TextareaAutosize`                  |                                              |
+| Textarea Autosize   | `TextField multiline minRows`       |                                              |
 | Transitions         | `Fade`, `Grow`, `Slide`, `Collapse` | No `Zoom`.                                   |
 | useMediaQuery       | `useMediaQuery`                     | In the [Hooks](?path=/docs/hooks-overview--docs) section, with more hooks. |
 

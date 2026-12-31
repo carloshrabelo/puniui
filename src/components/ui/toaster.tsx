@@ -61,6 +61,9 @@ function emit() {
   for (const listener of listeners) listener()
 }
 
+/** The mounted Toasters. Only the first one shows the toasts, so a second one does not repeat them. */
+let toasters: object[] = []
+
 function subscribe(listener: () => void) {
   listeners.add(listener)
   return () => listeners.delete(listener)
@@ -333,11 +336,26 @@ export function Toaster({ max = 5, label = 'Notifications', closeLabel = 'Close'
     () => toasts,
     () => toasts,
   )
+  const self = useRef({}).current
+  const active = useSyncExternalStore(
+    subscribe,
+    () => toasters[0] === self,
+    () => false,
+  )
+  useEffect(() => {
+    toasters = [...toasters, self]
+    emit()
+    return () => {
+      toasters = toasters.filter((toaster) => toaster !== self)
+      emit()
+    }
+  }, [self])
   const [polite, setPolite] = useState('')
   const [assertive, setAssertive] = useState('')
   const announced = useRef(new Map<string, number>())
 
   useEffect(() => {
+    if (!active) return
     for (const item of all) {
       if (item.closing || announced.current.get(item.id) === item.version) continue
       announced.current.set(item.id, item.version)
@@ -345,8 +363,9 @@ export function Toaster({ max = 5, label = 'Notifications', closeLabel = 'Close'
       if (item.look === 'error' || item.look === 'warning') setAssertive(text)
       else setPolite(text)
     }
-  }, [all])
+  }, [all, active])
 
+  if (!active) return null
   const placements = [...new Set(all.map((item) => item.placement))]
   return (
     <Portal>

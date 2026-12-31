@@ -261,7 +261,7 @@ export type FormFieldRender<V> = {
     helperText: ReactNode
     required: boolean
   }
-  /** Props for controls that call `onChange(value)`: Select, NumberField, Autocomplete, RadioGroup, Slider, DateField, TimeField, ColorPicker. Checks on change. */
+  /** Props for controls that call `onChange(value)`: Select, NumberField, Autocomplete, RadioGroup, Slider, DatePicker, TimeField, ColorPicker. Checks on change. */
   control: {
     name: string
     value: V

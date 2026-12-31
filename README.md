@@ -114,7 +114,7 @@ Every page under `src/docs/components/` follows the same order, so readers find 
 src/styles/
   theme.css        The PuniUI theme (shadcn/ui tokens for Tailwind CSS v4)
 src/components/ui/ Components, one file per family
-  date/            DatePicker, DateField, PeriodField, DateTimeField, Calendar
+  date/            DatePicker, DateRangePicker, PeriodField, DateTimeField, Calendar
   rich-text-editor/ The editor, its plugins and their tests
 src/hooks/         Hooks (also used by the components)
 src/lib/           cn() and the helpers some components use (dates, masks, search…)

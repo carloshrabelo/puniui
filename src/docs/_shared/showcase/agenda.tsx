@@ -23,10 +23,10 @@ import { BottomNavigation } from '../../../components/ui/bottom-navigation'
 import { Button, IconButton } from '../../../components/ui/button'
 import { Empty } from '../../../components/ui/empty'
 import type { NavItem, RenderNavLink } from '../../../components/ui/nav-link'
-import { Snackbar } from '../../../components/ui/snackbar'
 import { SpeedDial } from '../../../components/ui/speed-dial'
 import { TextField } from '../../../components/ui/text-field'
 import { matchesAll } from '../../../lib/match-ranges'
+import { toast, Toaster } from '../../../components/ui/toaster'
 import { cn } from '../../../lib/utils'
 import {
   type DanceEvent,
@@ -55,8 +55,7 @@ import {
 import { MapView, ProfileView, SavedView } from './agenda/tabs'
 
 type Tab = 'agenda' | 'map' | 'saved' | 'profile'
-type Sheet = { kind: 'filters' } | { kind: 'details'; event: DanceEvent } | { kind: 'suggest'; what: 'event' | 'venue' } | null
-type Message = { id: number; text: string; undo?: () => void }
+type Sheet = { kind: 'filters' } | { kind: 'details'; event: DanceEvent } | { kind: 'suggest'; what: 'event' | 'venue' }
 
 const WEEKS = 2
 /** How long the skeleton cards show when another week loads. */
@@ -88,8 +87,11 @@ export function PhoneAgenda() {
   const [query, setQuery] = useState('')
   const [saved, setSaved] = useState<string[]>(['e7'])
   const [favourites, setFavourites] = useState<Style[]>(['Kizomba', 'Bachata'])
-  const [sheet, setSheet] = useState<Sheet>(null)
-  const [message, setMessage] = useState<Message | null>(null)
+  // The last sheet stays while it slides out; `key` starts each one afresh.
+  const [sheet, setSheet] = useState<{ content: Sheet; key: number; open: boolean } | null>(null)
+  const openSheet = (content: Sheet) => setSheet({ content, key: (sheet?.key ?? 0) + 1, open: true })
+  const content = sheet?.content
+  const closeSheet = () => setSheet((current) => current && { ...current, open: false })
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const stripRef = useRef<HTMLDivElement>(null)
@@ -103,10 +105,26 @@ export function PhoneAgenda() {
   const activeFilters = countFilters(filters)
   const savedEvents = EVENTS.filter((event) => saved.includes(event.id))
 
-  const messageCount = useRef(0)
+  // One message at a time: a new one takes the place of the last.
   const say = (text: string, undo?: () => void) => {
-    messageCount.current += 1
-    setMessage({ id: messageCount.current, text, undo })
+    const id = 'agenda'
+    toast(text, {
+      id,
+      placement: 'bottom',
+      duration: 5000,
+      action: undo && (
+        <Button
+          variant="ghost"
+          size="small"
+          onClick={() => {
+            undo()
+            toast.dismiss(id)
+          }}
+        >
+          Undo
+        </Button>
+      ),
+    })
   }
 
   const toggleSave = (event: DanceEvent) => {
@@ -183,7 +201,7 @@ export function PhoneAgenda() {
       query={query}
       saved={saved.includes(event.id)}
       onSave={() => toggleSave(event)}
-      onOpen={() => setSheet({ kind: 'details', event })}
+      onOpen={() => openSheet({ kind: 'details', event })}
     />
   )
 
@@ -221,7 +239,7 @@ export function PhoneAgenda() {
               <IconButton
                 label={activeFilters > 0 ? `Filters, ${activeFilters} active` : 'Filters'}
                 aria-haspopup="dialog"
-                onClick={() => setSheet({ kind: 'filters' })}
+                onClick={() => openSheet({ kind: 'filters' })}
                 icon={<FunnelIcon weight={activeFilters > 0 ? 'fill' : 'regular'} className="size-6" />}
               />
               {activeFilters > 0 && (
@@ -383,12 +401,12 @@ export function PhoneAgenda() {
               {
                 label: 'Suggest an event',
                 icon: <CalendarPlusIcon className="size-5" />,
-                onClick: () => setSheet({ kind: 'suggest', what: 'event' }),
+                onClick: () => openSheet({ kind: 'suggest', what: 'event' }),
               },
               {
                 label: 'Suggest a venue',
                 icon: <StorefrontIcon className="size-5" />,
-                onClick: () => setSheet({ kind: 'suggest', what: 'venue' }),
+                onClick: () => openSheet({ kind: 'suggest', what: 'venue' }),
               },
               {
                 label: 'Share this week',
@@ -407,47 +425,33 @@ export function PhoneAgenda() {
           items={NAV.map(({ tab: item, ...rest }) => ({ ...rest, active: item === tab }))}
         />
 
-        {sheet?.kind === 'filters' && (
+        {sheet && content?.kind === 'filters' && (
           <FiltersSheet
+            key={sheet.key}
+            open={sheet.open}
             filters={filters}
             count={(draft) => weekEvents.filter((event) => matchesFilters(event, draft, query)).length}
             onApply={setFilters}
-            onClose={() => setSheet(null)}
+            onClose={closeSheet}
           />
         )}
-        {sheet?.kind === 'details' && (
+        {sheet && content?.kind === 'details' && (
           <EventDetailsSheet
-            event={sheet.event}
-            saved={saved.includes(sheet.event.id)}
-            onSave={() => toggleSave(sheet.event)}
+            key={sheet.key}
+            open={sheet.open}
+            event={content.event}
+            saved={saved.includes(content.event.id)}
+            onSave={() => toggleSave(content.event)}
             onMessage={say}
-            onClose={() => setSheet(null)}
+            onClose={closeSheet}
           />
         )}
-        {sheet?.kind === 'suggest' && <SuggestSheet kind={sheet.what} onSent={say} onClose={() => setSheet(null)} />}
+        {sheet && content?.kind === 'suggest' && (
+          <SuggestSheet key={sheet.key} open={sheet.open} kind={content.what} onSent={say} onClose={closeSheet} />
+        )}
       </section>
 
-      <Snackbar
-        key={message?.id}
-        open={message !== null}
-        onClose={() => setMessage(null)}
-        message={message?.text}
-        action={
-          message?.undo && (
-            <Button
-              variant="ghost"
-              size="small"
-              className="text-background hover:bg-background/15 hover:text-background"
-              onClick={() => {
-                message.undo?.()
-                setMessage(null)
-              }}
-            >
-              Undo
-            </Button>
-          )
-        }
-      />
+      <Toaster />
     </div>
   )
 }

@@ -14,20 +14,33 @@ Nothing has been released yet, so there are no version numbers: everything below
 **New components**
 
 - `CommandPalette`, `ChoiceCards`, `CopyButton`, `HoverCard`, `Spoiler` and `ScrollShadow`.
-- `Ellipsis`, `OverflowList` and `DateTime`.
+- `Ellipsis`, `OverflowList` and `FormattedDate`.
 - `Swap`, `Kbd`, `Status` and `Diff`.
 - `Aura`, a light around an element. It replaces `BorderBeam`: use `<Aura halo={false}>`, with `size` instead of `borderWidth`.
 
+**Merged and renamed**
+
+- `Compact` is now `InputGroup`.
+- `TextareaAutosize` is now `<TextField multiline minRows maxRows>`.
+- `Snackbar` is gone: use `toast(...)` with one `<Toaster />`.
+- `BottomSheet` opens with `open` and `onClose`, like `Drawer`, and its `footer` is an element. `useModalTransition` is gone.
+- `DateField` is gone: use `<DatePicker trigger="button">`.
+- `Paper` is gone: use `<Card disablePadding>`.
+- `Layout`'s `Header` is an `AppBar`, with room for the iPhone notch.
+
 **Changes**
 
+- `Modal`: `finalFocus` picks the element that gets the focus when it closes.
 - `IconButton`: composes `Button`, requires `label` and shows it in a tooltip. `Fab`, `Chip`, `TextField`, `SplitButton` and the `Layout` sider show theirs too.
 - `TextField`: a character count with `showCount`.
 - Date pickers and `Calendar`: marked days with `getDayMark`.
+- Date pickers: Tab after the last button of the calendar closes it and goes on after the field.
+- `Toaster`: with more than one in the page, only the first shows the toasts.
 - `Table`: rows that can be selected, with Shift for several, and rows that open their details.
 - `useNow`: a component using it alone could render without end.
 - `Carousel`: `thumbnails` in place of the dots.
 - `Segmented`: the arrow keys, Home and End move between the options.
-- Accessibility: a visible focus ring on filled alerts and snackbars, `Pagination` keeps the focus at its ends, searches that find nothing are announced, and more contrast on the blue `Avatar` initials.
+- Accessibility: a visible focus ring on filled alerts and toasts, `Pagination` keeps the focus at its ends, searches that find nothing are announced, and more contrast on the blue `Avatar` initials.
 
 ### 26 December 2026
 
@@ -35,12 +48,12 @@ Nothing has been released yet, so there are no version numbers: everything below
 
 - Inputs: `TextField` and the shared `Field`, `Checkbox`, `RadioGroup`, `Select` (on a `MenuList` shared with `Autocomplete`, with search for long lists), `Autocomplete`, `NumberField`, `Slider`, `Rating`, `ButtonGroup`, `TransferList`, the floating action button `Fab` (with a badge), `FabBar` and `SpeedDial`.
 - Data display: `Typography`, `Divider`, `Avatar` and `AvatarGroup`, `Badge`, `List`, `Table`, and the icon gallery.
-- Feedback: `Alert`, `Backdrop`, `Dialog` and `Snackbar`.
-- Surfaces: `Paper` and `Accordion`.
+- Feedback: `Alert`, `Backdrop` and `Dialog`.
+- Surfaces: `Accordion`.
 - Navigation: `Link`, `Breadcrumbs`, `Menu`, `Menubar`, `Pagination`, `Stepper` and `Tabs`.
 - Layout: `Box`, `Container`, `Stack`, `Grid` and `ImageList`.
 - Lab: `Masonry` and `Timeline`.
-- Utils: `Portal`, `ClickAwayListener`, `Popper`, `Popover`, `Modal` (on the native `<dialog>`), `NoSsr`, `TextareaAutosize`, the `Fade`, `Grow`, `Slide` and `Collapse` transitions, and `usePresence`.
+- Utils: `Portal`, `ClickAwayListener`, `Popper`, `Popover`, `Modal` (on the native `<dialog>`), `NoSsr`, the `Fade`, `Grow`, `Slide` and `Collapse` transitions, and `usePresence`.
 
 **Changes**
 
@@ -56,7 +69,7 @@ Nothing has been released yet, so there are no version numbers: everything below
 
 - `Button` and `IconButton`, with MUI's props (`variant`, `color`, `size`, `startIcon`, `endIcon`, `loading`, `fullWidth`…).
 - `Switch`, `Segmented`, `ToggleGroup`, `Chip` and `ToggleChip`, `Tooltip`, `Skeleton`, `Card`, `BottomSheet`.
-- `CalendarPicker`, `DateField` and `RangeFields`, `Highlight`, `AppBar`, `BottomNavigation` and `SideNav`, `Spinner` and `ProgressBar`.
+- `CalendarPicker` and `RangeFields`, `Highlight`, `AppBar`, `BottomNavigation` and `SideNav`, `Spinner` and `ProgressBar`.
 
 **Theme**
 

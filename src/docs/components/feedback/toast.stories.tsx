@@ -3,7 +3,7 @@ import { Button } from '../../../components/ui/button'
 import { notify, toast, Toaster } from '../../../components/ui/toaster'
 
 const meta = {
-  title: 'Components/Feedback/Notification',
+  title: 'Components/Feedback/Toast',
   component: Toaster,
   tags: ['beta'],
   args: { max: 5, label: 'Notifications', closeLabel: 'Close' },
@@ -39,6 +39,28 @@ export const Messages: Story = {
         Info
       </Button>
     </div>
+  ),
+}
+
+export const Undo: Story = {
+  name: 'Action',
+  render: () => (
+    <Button
+      variant="secondary"
+      color="error"
+      onClick={() => {
+        const id = toast('Removed from your list', {
+          placement: 'bottom',
+          action: (
+            <Button variant="ghost" size="small" onClick={() => toast.dismiss(id)}>
+              Undo
+            </Button>
+          ),
+        })
+      }}
+    >
+      Remove from my list
+    </Button>
   ),
 }
 

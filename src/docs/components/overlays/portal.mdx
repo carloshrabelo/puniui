@@ -12,7 +12,7 @@ import * as PortalStories from './portal.stories'
 
 `Portal` renders its children into `container`, or at the end of `<body>` by default. A floating layer that lives there escapes the `overflow: hidden` and the `z-index` of its parents. React still treats the children as if they were in place: context, state and events (they bubble to the React parents) keep working. `disablePortal` renders them in place.
 
-Nothing renders on the server or in the first render in the browser, so the server markup matches. [Popper](?path=/docs/components-overlays-popper--docs), [Popover](?path=/docs/components-overlays-popover--docs) and [Snackbar](?path=/docs/components-feedback-snackbar--docs) use it. A [Modal](?path=/docs/components-overlays-modal--docs) does not need it: the native `<dialog>` already goes on top of everything.
+Nothing renders on the server or in the first render in the browser, so the server markup matches. [Popper](?path=/docs/components-overlays-popper--docs), [Popover](?path=/docs/components-overlays-popover--docs) and [Toaster](?path=/docs/components-feedback-toast--docs) use it. A [Modal](?path=/docs/components-overlays-modal--docs) does not need it: the native `<dialog>` already goes on top of everything.
 
 ## Accessibility
 

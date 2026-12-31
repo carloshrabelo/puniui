@@ -33,7 +33,7 @@ Some newer features make things nicer where the browser has them, and degrade qu
 | Feature                                    | Used for                             | Without it                                     |
 | ------------------------------------------ | ------------------------------------ | ---------------------------------------------- |
 | `interpolate-size` and `::details-content` | Accordion open and close animation   | The panel opens and closes at once.            |
-| `field-sizing: content`                    | TextareaAutosize                     | The component measures the text in JavaScript. |
+| `field-sizing: content`                    | TextField with `minRows`/`maxRows`   | The component measures the text in JavaScript. |
 | `<details name>`                           | Accordion groups with one panel open | Panels open independently.                     |
 
 ## React
@@ -46,7 +46,7 @@ The theme is written for **Tailwind CSS 4** (`@theme`, `@custom-variant`, CSS-fi
 
 ## Server rendering
 
-The components render on the server: floating layers (Portal, Popper, Snackbar) render nothing until the browser takes over, so the server and client markup match. The files have no `'use client'` directive; see **FAQs** for the Next.js App Router.
+The components render on the server: floating layers (Portal, Popper, Toaster) render nothing until the browser takes over, so the server and client markup match. The files have no `'use client'` directive; see **FAQs** for the Next.js App Router.
 
 ## TypeScript
 
