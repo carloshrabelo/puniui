@@ -20,6 +20,12 @@ Each child is a slide. The slides scroll with CSS scroll snap, so they follow th
 
 <Canvas of={CarouselStories.Autoplay} />
 
+## Thumbnails
+
+`thumbnails` takes one small picture per slide and shows them in place of the dots, for a gallery where people look for a photo. The strip scrolls to keep the current one in view. Their names come from `getDotLabel`, so give the pictures an empty `alt`.
+
+<Canvas of={CarouselStories.Thumbnails} />
+
 ## Any content
 
 Slides can hold anything: cards, text, a form step. Leave room at the sides for the arrows, or turn them off with `arrows={false}`.

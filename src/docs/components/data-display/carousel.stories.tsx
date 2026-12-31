@@ -30,6 +30,13 @@ export const Basic: Story = {}
 
 export const Autoplay: Story = { args: { autoplay: 4000, label: 'Photos from last weekend' } }
 
+export const Thumbnails: Story = {
+  args: {
+    label: 'Photos of the venue',
+    thumbnails: [0, 1, 2, 3, 4].map((i) => <img key={i} src={photo(i, 160, 112)} alt="" />),
+  },
+}
+
 export const Cards: Story = {
   name: 'Any content',
   args: {

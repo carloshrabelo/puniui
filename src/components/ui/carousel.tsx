@@ -17,6 +17,8 @@ export type CarouselProps = {
   arrows?: boolean
   /** A dot per slide, under the slides. */
   dots?: boolean
+  /** Small pictures under the slides instead of the dots, one per slide, in the same order. */
+  thumbnails?: ReactNode[]
   /** The slide shown first. */
   defaultIndex?: number
   onChange?: (index: number) => void
@@ -25,7 +27,7 @@ export type CarouselProps = {
   nextLabel?: string
   pauseLabel?: string
   playLabel?: string
-  /** Name of a dot: "Go to slide 2 of 5". */
+  /** Name of a dot or thumbnail: "Go to slide 2 of 5". */
   getDotLabel?: (index: number, count: number) => string
   /** Name of a slide: "2 of 5". */
   getSlideLabel?: (index: number, count: number) => string
@@ -46,6 +48,7 @@ export function Carousel({
   loop = true,
   arrows = true,
   dots = true,
+  thumbnails,
   defaultIndex = 0,
   onChange,
   previousLabel = 'Previous slide',
@@ -61,6 +64,7 @@ export function Carousel({
   const slides = Children.toArray(children)
   const count = slides.length
   const trackRef = useRef<HTMLDivElement>(null)
+  const stripRef = useRef<HTMLDivElement>(null)
   const [index, setIndex] = useState(Math.min(defaultIndex, Math.max(0, count - 1)))
   const interval = autoplay === true ? 5000 : autoplay || 0
   const [playing, setPlaying] = useState(interval > 0)
@@ -105,6 +109,16 @@ export function Carousel({
     const id = window.setTimeout(() => goTo(index + 1), interval)
     return () => window.clearTimeout(id)
   }, [rotating, index, interval, goTo])
+
+  // Keeps the current thumbnail in the middle of the strip. Not scrollIntoView, which would also scroll the page.
+  const strip = thumbnails !== undefined && count > 1
+  useEffect(() => {
+    const box = stripRef.current
+    const current = box?.children[index] as HTMLElement | undefined
+    if (!box || !current) return
+    const left = current.offsetLeft - (box.clientWidth - current.offsetWidth) / 2
+    box.scrollTo?.({ left, behavior: reducedMotion ? 'auto' : 'smooth' })
+  }, [index, strip, reducedMotion])
 
   const atStart = !loop && index === 0
   const atEnd = !loop && index === count - 1
@@ -172,18 +186,42 @@ export function Carousel({
             icon={<CaretLeftIcon className="size-5" />}
             disabled={atStart}
             onClick={() => goTo(index - 1)}
-            className={cn('absolute top-1/2 left-2 -translate-y-1/2', dots && '-mt-4', control)}
+            className={cn('absolute top-1/2 left-2 -translate-y-1/2', strip ? '-mt-9' : dots && '-mt-4', control)}
           />
           <IconButton
             label={nextLabel}
             icon={<CaretRightIcon className="size-5" />}
             disabled={atEnd}
             onClick={() => goTo(index + 1)}
-            className={cn('absolute top-1/2 right-2 -translate-y-1/2', dots && '-mt-4', control)}
+            className={cn('absolute top-1/2 right-2 -translate-y-1/2', strip ? '-mt-9' : dots && '-mt-4', control)}
           />
         </>
       )}
-      {dots && count > 1 && (
+      {strip && (
+        <div
+          ref={stripRef}
+          className="relative mt-2 flex gap-2 overflow-x-auto overscroll-x-contain p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {slides.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={getDotLabel(i, count)}
+              aria-current={i === index || undefined}
+              onClick={() => goTo(i)}
+              className={cn(
+                'h-14 w-20 shrink-0 cursor-pointer overflow-hidden rounded-xl border-2 transition-opacity focus-visible:outline-2 focus-visible:outline-ring motion-reduce:transition-none',
+                i === index ? 'border-primary' : 'border-border opacity-60 hover:opacity-100 focus-visible:opacity-100',
+              )}
+            >
+              <span aria-hidden="true" className="block size-full [&>img]:block [&>img]:size-full [&>img]:object-cover">
+                {thumbnails[i]}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+      {dots && !strip && count > 1 && (
         <div className="mt-3 flex justify-center gap-1">
           {slides.map((_, i) => (
             <button
