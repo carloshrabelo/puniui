@@ -6,6 +6,7 @@ import { Button } from 'storybook/internal/components'
 import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events'
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api'
 import { NEW_TAG, PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/_shared/status'
+import { BackgroundTool } from './background-tool'
 import { revealMode } from './mode-reveal'
 import { STORAGE_KEY, initialMode, themes } from './theme'
 
@@ -91,6 +92,7 @@ function ModeToggle() {
   )
 }
 
-addons.register('puniui/mode', () => {
+addons.register('puniui/toolbar', () => {
   addons.add('puniui/mode-toggle', { type: types.TOOL, title: 'Light or dark mode', render: ModeToggle })
+  addons.add('puniui/background', { type: types.TOOL, title: 'Preview background', render: BackgroundTool })
 })

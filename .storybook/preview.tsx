@@ -9,6 +9,7 @@ import { type PropsWithChildren, useEffect, useState } from 'react'
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
 import { mdxComponents } from '../src/docs/_shared/mdx-components'
 import { type DocsPage, PageNav } from '../src/docs/_shared/PageNav'
+import { backgroundOf } from './backgrounds'
 import { type Mode, initialMode, themes } from './theme'
 
 const REPOSITORY = 'https://github.com/carloshrabelo/puniui/blob/main/'
@@ -49,6 +50,10 @@ function ThemedDocsContainer({ context, children }: PropsWithChildren<DocsContai
   useEffect(() => {
     document.documentElement.classList.toggle('dark', mode === 'dark')
   }, [mode])
+  // The background of a story seen on its own is on the page (see the decorator).
+  useEffect(() => {
+    document.body.style.background = ''
+  }, [])
 
   const { id, source, pages } = currentPage()
   return (
@@ -73,9 +78,12 @@ const preview: Preview = {
       description: 'Colour mode of the components',
       // Set by the sun and moon button in the toolbar (see manager.ts).
     },
+    background: { description: 'Background of the examples: a colour of the theme or a hex (see background-tool.ts)' },
   },
-  initialGlobals: { theme: initialMode() },
+  initialGlobals: { theme: initialMode(), background: '' },
   parameters: {
+    // No options: hides Storybook's own list, which the button of background-tool.ts replaces, and keeps its grid button.
+    backgrounds: { options: {} },
     docs: {
       container: ThemedDocsContainer,
       components: mdxComponents,
@@ -85,10 +93,15 @@ const preview: Preview = {
   },
   decorators: [
     // Each story renders inside its own themed surface; the whole page gets the mode too, for the docs around it.
-    (Story, { globals }) => {
+    (Story, { globals, viewMode }) => {
+      const background = backgroundOf(globals.background)
+      if (viewMode === 'story') document.body.style.background = background ?? ''
       document.documentElement.classList.toggle('dark', globals.theme === 'dark')
       return (
-        <div className={`${globals.theme === 'dark' ? 'dark' : ''} rounded-xl bg-background p-6 font-sans font-semibold text-foreground`}>
+        <div
+          className={`${globals.theme === 'dark' ? 'dark' : ''} rounded-xl bg-background p-6 font-sans font-semibold text-foreground`}
+          style={{ background }}
+        >
           <Story />
         </div>
       )

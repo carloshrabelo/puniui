@@ -108,6 +108,7 @@ Every page under `src/docs/components/` follows the same order, so readers find 
   main.ts          Storybook config
   navigation.ts    Sidebar order
   manager.ts       Sidebar status tags, icons, light/dark switch
+  background-tool.ts  Toolbar button for the background of the examples
   tokens.ts        Reads the colours of theme.css for Storybook's own UI
   preview.tsx      Styles, fonts, dark mode, "On this page", previous/next and the edit link
 src/styles/

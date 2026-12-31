@@ -3,7 +3,8 @@ import { create } from 'storybook/theming'
 export type Mode = 'light' | 'dark'
 
 // The colours of theme.css, put on the page by main.ts (see tokens.ts).
-const { light, dark } = (globalThis as unknown as { PUNI_TOKENS: Record<Mode, Record<string, string>> }).PUNI_TOKENS
+export const tokens = (globalThis as unknown as { PUNI_TOKENS: Record<Mode, Record<string, string>> }).PUNI_TOKENS
+const { light, dark } = tokens
 
 const fontBase = '"Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif'
 const fontCode = 'ui-monospace, "SF Mono", Menlo, monospace'
