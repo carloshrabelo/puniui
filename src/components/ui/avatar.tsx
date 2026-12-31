@@ -17,7 +17,7 @@ export const avatarVariants = cva(
 const tones = [
   'bg-primary/15 text-primary-ink',
   'bg-success/15 text-success-ink',
-  'bg-info/15 text-info-ink',
+  'bg-info/10 text-info-ink',
   'bg-warning/25 text-warning-ink',
   'bg-destructive/15 text-destructive-ink',
 ]
