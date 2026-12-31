@@ -1,5 +1,6 @@
-import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../_shared/PageHeader'
+import { Source } from '../_shared/Source'
 import * as DarkStories from './dark-mode.stories'
 
 <Meta of={DarkStories} />
@@ -39,7 +40,7 @@ Use Tailwind's `dark:` variant. The theme defines it as `@custom-variant dark (&
 
 <Source language="tsx" code={"<img className=\"dark:brightness-90\" src={photo} alt=\"\" />"} />
 
-Prefer the tokens when you can: `text-success-ink` is already readable in both modes, where `text-green-700 dark:text-green-300` needs two classes and a contrast check each.
+> Prefer the tokens when you can: `text-success-ink` is already readable in both modes, where `text-green-700 dark:text-green-300` needs two classes and a contrast check each.
 
 ## Dark palette
 

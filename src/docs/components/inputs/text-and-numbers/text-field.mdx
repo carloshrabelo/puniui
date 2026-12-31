@@ -1,5 +1,6 @@
-import { ArgTypes, Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../../_shared/PageHeader'
+import { Source } from '../../../_shared/Source'
 import * as TextFieldStories from './text-field.stories'
 
 <Meta of={TextFieldStories} />
@@ -42,7 +43,7 @@ With `floatingLabel`, the label sits inside the field like a placeholder and mov
 
 <Canvas of={TextFieldStories.FloatingLabels} />
 
-Prefer the label above for long forms and for fields people fill in once: a label that moves is harder to scan, and it gets smaller once the field has a value.
+> Prefer the label above for long forms and for fields people fill in once: a label that moves is harder to scan, and it gets smaller once the field has a value.
 
 ## Masks
 

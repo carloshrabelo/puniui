@@ -1,5 +1,6 @@
-import { Meta, Source, Unstyled } from '@storybook/addon-docs/blocks'
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../_shared/PageHeader'
+import { Source } from '../_shared/Source'
 import { Stack } from '../../components/ui/stack'
 import { useMediaQuery, XL_QUERY } from '../../hooks/use-media-query'
 
@@ -108,7 +109,7 @@ export const MediaQueryDemo = () => {
   code={"const wide = useMediaQuery(XL_QUERY)\nreturn wide ? <Popover … /> : <BottomSheet … />"}
 />
 
-Prefer CSS when it is enough: CSS works before JavaScript loads and on the server, where `useMediaQuery` has no value (see [Server rendering](?path=/docs/how-to-guides-server-rendering--docs)).
+> Prefer CSS when it is enough: CSS works before JavaScript loads and on the server, where `useMediaQuery` has no value (see [Server rendering](?path=/docs/how-to-guides-server-rendering--docs)).
 
 ## Navigation: phone and desktop
 

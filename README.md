@@ -108,7 +108,8 @@ Every page under `src/docs/components/` follows the same order, so readers find 
   main.ts          Storybook config
   navigation.ts    Sidebar order
   manager.ts       Sidebar status tags, icons, light/dark switch
-  preview.tsx      Styles, fonts, dark mode, "On this page" and the edit link
+  tokens.ts        Reads the colours of theme.css for Storybook's own UI
+  preview.tsx      Styles, fonts, dark mode, "On this page", previous/next and the edit link
 src/styles/
   theme.css        The PuniUI theme (shadcn/ui tokens for Tailwind CSS v4)
 src/components/ui/ Components, one file per family
@@ -117,7 +118,7 @@ src/components/ui/ Components, one file per family
 src/hooks/         Hooks (also used by the components)
 src/lib/           cn() and the helpers some components use (dates, masks, search…)
 src/docs/
-  _shared/         Docs helpers: PageHeader, StatusTag, status.ts, swatches, sample data
+  _shared/         Docs helpers: PageHeader, Source, mdx-components, StatusTag, status.ts, swatches, sample data
   <section>/...    One .mdx file per page, plus a .stories.tsx file with the same name for its demos
 skills/puniui/     Claude Code skill
 scripts/

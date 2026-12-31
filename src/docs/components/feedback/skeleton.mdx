@@ -1,5 +1,6 @@
-import { ArgTypes, Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { ArgTypes, Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../_shared/PageHeader'
+import { Source } from '../../_shared/Source'
 import * as SkeletonStories from './skeleton.stories'
 
 <Meta of={SkeletonStories} />
@@ -70,7 +71,7 @@ Skeleton blocks are hidden from screen readers (`aria-hidden`): ten grey bars wo
 
 <Source language="tsx" code={"import { SkeletonRegion } from './components/ui/skeleton'\nimport { SkeletonList } from './components/ui/skeleton-recipes'\n\n<SkeletonRegion loading={isLoading} loadingText=\"Loading teachers\u2026\" skeleton={<SkeletonList rows={2} />}>\n  <TeacherList teachers={teachers} />\n</SkeletonRegion>"} />
 
-Keep skeletons short-lived: if loading can take long or fail, show a message with [Progress](?path=/docs/components-feedback-progress--docs) or an [Alert](?path=/docs/components-feedback-alert--docs) instead.
+> Keep skeletons short-lived: if loading can take long or fail, show a message with [Progress](?path=/docs/components-feedback-progress--docs) or an [Alert](?path=/docs/components-feedback-alert--docs) instead.
 
 ## API
 

@@ -1,5 +1,6 @@
-import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../../_shared/PageHeader'
+import { Source } from '../../_shared/Source'
 import * as BreakpointsStories from './breakpoints.stories'
 
 <Meta of={BreakpointsStories} />
@@ -33,7 +34,7 @@ Layout components take objects per breakpoint, with the same names: `<Stack dire
   code={"import { useMediaQuery, XL_QUERY } from './hooks/use-media-query'\n\nconst desktop = useMediaQuery(XL_QUERY)\nconst tablet = useMediaQuery('(min-width: 48rem)')"}
 />
 
-Prefer CSS when only the look changes; use the hook when the elements change.
+> Prefer CSS when only the look changes; use the hook when the elements change.
 
 ## Custom breakpoints
 

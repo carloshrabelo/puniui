@@ -1,5 +1,6 @@
-import { Canvas, Meta, Source } from '@storybook/addon-docs/blocks'
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
 import { PageHeader } from '../_shared/PageHeader'
+import { Source } from '../_shared/Source'
 import * as Stories from './usefocustrap.stories'
 
 <Meta of={Stories} />
@@ -32,4 +33,4 @@ While `active`, Tab and Shift+Tab wrap around inside the element, and a focus th
 
 ## When to use it
 
-Prefer the native `<dialog>` (PuniUI's Modal, Dialog and Drawer): the browser traps the focus and makes the rest of the page inert. Use the hook for overlays that cannot be a dialog. Always offer a way out (Esc and a close button), and make the rest of the page `inert` if the overlay is modal.
+> Prefer the native `<dialog>` (PuniUI's Modal, Dialog and Drawer): the browser traps the focus and makes the rest of the page inert. Use the hook for overlays that cannot be a dialog. Always offer a way out (Esc and a close button), and make the rest of the page `inert` if the overlay is modal.

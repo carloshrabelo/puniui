@@ -8,24 +8,33 @@
  * switched at run time, so its frame and syntax colours follow the page's `dark` class instead.
  */
 .dark .docblock-source {
-  border-color: #37464f;
+  border-color: var(--border);
   background-color: #0d171b;
-  color: #f1f7fb;
+  color: var(--foreground);
 }
 .dark .docblock-source .token {
-  color: #f1f7fb;
+  color: var(--foreground);
 }
 .dark .docblock-source :is(.token.keyword, .token.module, .token.control-flow, .token.boolean) {
-  color: #c98af5;
+  color: var(--primary-ink);
+}
+.dark .docblock-source .token.token:is(.atrule, .selector) {
+  color: var(--primary-ink);
+}
+.dark .docblock-source .token.token:is(.constant, .variable) {
+  color: var(--foreground);
+}
+.dark .docblock-source .token.token.regex {
+  color: #9fe0a8;
 }
 .dark .docblock-source :is(.token.string, .token.attr-value, .token.template-string) {
   color: #9fe0a8;
 }
 .dark .docblock-source .token.tag:not(.punctuation):not(.class-name) {
-  color: #ffd54f;
+  color: var(--warning-ink);
 }
 .dark .docblock-source :is(.token.class-name, .token.maybe-class-name) {
-  color: #4dd4f5;
+  color: var(--secondary-foreground);
 }
 .dark .docblock-source :is(.token.attr-name, .token.property, .token.property-access) {
   color: #f0a8e8;
@@ -40,30 +49,42 @@
   color: #b9c7cf;
 }
 .dark .docblock-source .token.comment {
-  color: #9db3bf;
+  color: var(--muted-foreground);
   font-style: italic;
 }
 .dark .docblock-source button {
-  border-color: #37464f;
-  background-color: #202f36;
-  color: #f1f7fb;
+  border-color: var(--border);
+  background-color: var(--card);
+  color: var(--foreground);
 }
 
-/* Mobile first: wide tables scroll sideways inside the page instead of widening it. */
-.sbdocs-content > table,
-.sbdocs-content table:not(.docblock-argstable) {
-  display: block;
-  max-width: 100%;
-  overflow-x: auto;
-}
+/* Mobile first: the wide tables of props scroll sideways inside the page instead of widening it. */
 :has(> table.docblock-argstable) {
   max-width: 100%;
   overflow-x: auto;
 }
-/* Long inline code (a prop list, a class name) wraps instead of pushing the page sideways. */
-.sbdocs-content :not(pre) > code {
+
+/* Long types in it wrap instead of pushing the page sideways. */
+.docblock-argstable code {
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+/* The theme's 3D border around the examples. */
+.sbdocs-content .sbdocs-preview {
+  border: 2px solid var(--border);
+  border-bottom-width: 4px;
+  box-shadow: none;
+}
+/* Code blocks: the frame and the copy button are PuniUI's (src/docs/_shared/Source.tsx). */
+.docs-source .docblock-source {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.docs-source .docblock-source button {
+  display: none;
 }
 
 /* Lists: Tailwind's Preflight removes list markers, so numbered lists in the docs showed no numbers. */
@@ -80,20 +101,18 @@
   list-style-type: lower-alpha;
 }
 
-/*
- * Dark mode: links use the lilac `--primary-ink` (the purple is 2.7:1 on the dark background), and striped table rows
- * use the theme's card colour instead of Storybook's grey, so text and links keep their contrast on both row colours.
- */
-.dark .sbdocs-content a:not(.sbdocs-content [class*='docblock'] a) {
-  color: var(--primary-ink);
-}
-.dark .sbdocs-content table tr {
+/* Dark mode: the table of props in the theme's colours, so its text keeps its contrast on both row colours. */
+.dark .docblock-argstable tr {
   border-color: var(--border);
   background-color: var(--background);
 }
-.dark .sbdocs-content table tr:nth-of-type(2n) {
+.dark .docblock-argstable tr:nth-of-type(2n) {
   background-color: var(--card);
 }
-.dark .sbdocs-content table :is(th, td) {
+.dark .docblock-argstable :is(th, td) {
   border-color: var(--border);
+}
+/* The current section in "On this page": the purple is 2.7:1 on the dark background. */
+.dark .toc-link.is-active-link {
+  color: var(--primary-ink) !important;
 }

@@ -2,25 +2,35 @@ import '@fontsource-variable/fredoka'
 import '@fontsource-variable/nunito'
 import './preview.css'
 import { DocsContainer, type DocsContainerProps } from '@storybook/addon-docs/blocks'
+import { Link } from '../src/components/ui/link'
 import type { Preview } from '@storybook/react-vite'
 import { PencilSimpleIcon } from '@phosphor-icons/react'
 import { type PropsWithChildren, useEffect, useState } from 'react'
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
+import { mdxComponents } from '../src/docs/_shared/mdx-components'
+import { type DocsPage, PageNav } from '../src/docs/_shared/PageNav'
 import { type Mode, initialMode, themes } from './theme'
 
 const REPOSITORY = 'https://github.com/carloshrabelo/puniui/blob/main/'
 
-// Where the current docs page's source lives, e.g. "src/docs/components/inputs/button.mdx". Storybook keeps it in its
-// index, which the docs context does not expose, so it is read from the preview.
-function currentSourcePath() {
-  const id = new URLSearchParams(window.location.search).get('id')
+type IndexEntry = DocsPage & { type: string; importPath: string }
+
+// The current docs page, where its source lives (e.g. "src/docs/components/inputs/button.mdx") and every page in the
+// order of the sidebar. Storybook keeps them in its index, which the docs context does not expose, so it is read from
+// the preview.
+function currentPage() {
+  const id = new URLSearchParams(window.location.search).get('id') ?? ''
   const preview = (
     window as unknown as {
-      __STORYBOOK_PREVIEW__?: { storyStoreValue?: { storyIndex?: { entries: Record<string, { importPath: string }> } } }
+      __STORYBOOK_PREVIEW__?: { storyStoreValue?: { storyIndex?: { entries: Record<string, IndexEntry> } } }
     }
   ).__STORYBOOK_PREVIEW__
-  const path = id ? preview?.storyStoreValue?.storyIndex?.entries[id]?.importPath : undefined
-  return path?.replace(/^\.\//, '')
+  const entries = preview?.storyStoreValue?.storyIndex?.entries ?? {}
+  return {
+    id,
+    source: entries[id]?.importPath.replace(/^\.\//, ''),
+    pages: Object.values(entries).filter((entry) => entry.type === 'docs'),
+  }
 }
 
 // The docs page follows the toolbar's mode too: its Storybook blocks get the matching theme, and the page itself the
@@ -40,21 +50,17 @@ function ThemedDocsContainer({ context, children }: PropsWithChildren<DocsContai
     document.documentElement.classList.toggle('dark', mode === 'dark')
   }, [mode])
 
-  const source = currentSourcePath()
+  const { id, source, pages } = currentPage()
   return (
     <DocsContainer context={context} theme={themes[mode]}>
       {children}
+      <PageNav pages={pages} current={id} />
       {source && (
         <p className="mt-12 border-t-2 border-border pt-4 text-sm">
-          <a
-            href={REPOSITORY + source}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 font-bold text-primary-ink no-underline hover:underline"
-          >
+          <Link href={REPOSITORY + source} external underline="hover" className="sb-unstyled gap-1.5">
             <PencilSimpleIcon weight="bold" aria-hidden="true" className="size-4" />
             Edit this page on GitHub
-          </a>
+          </Link>
         </p>
       )}
     </DocsContainer>
@@ -72,6 +78,7 @@ const preview: Preview = {
   parameters: {
     docs: {
       container: ThemedDocsContainer,
+      components: mdxComponents,
       // "On this page": the page's sections, next to the content on wide screens.
       toc: { title: 'On this page', headingSelector: 'h2, h3', ignoreSelector: '.docs-story h2, .docs-story h3' },
     },
