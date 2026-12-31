@@ -5,7 +5,7 @@ import { createElement, useEffect } from 'react'
 import { Button } from 'storybook/internal/components'
 import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events'
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api'
-import { PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/_shared/status'
+import { NEW_TAG, PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/_shared/status'
 import { STORAGE_KEY, initialMode, themes } from './theme'
 
 addons.setConfig({
@@ -22,7 +22,12 @@ addons.setConfig({
         'span',
         { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, width: '100%' } },
         createElement('span', { style: { overflow: 'hidden', textOverflow: 'ellipsis' } }, item.name),
-        createElement('span', { style: statusTagStyle(status, 'small') }, PAGE_STATUSES[status].label),
+        createElement(
+          'span',
+          { style: { display: 'flex', flexShrink: 0, gap: 4 } },
+          item.tags?.includes(NEW_TAG) && createElement('span', { style: statusTagStyle(NEW_TAG, 'small') }, 'New'),
+          createElement('span', { style: statusTagStyle(status, 'small') }, PAGE_STATUSES[status].label),
+        ),
       )
     },
   },

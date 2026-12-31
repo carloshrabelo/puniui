@@ -83,6 +83,9 @@ To change a page's status, update **both** places (`pnpm check:pages` fails if t
 On a page with stories (`<Meta of={...} />`), the sidebar status is in the `tags` of the stories file's meta, and the
 header status stays in the `.mdx`.
 
+A component added recently also gets a "New" tag next to its status: add `'new'` to the same `tags`, and `isNew` to the
+`<PageHeader>`. Take both off after a release or two.
+
 ## Writing a component page
 
 Every page under `src/docs/components/` follows the same order, so readers find the same things in the same place:
