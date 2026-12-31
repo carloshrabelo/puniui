@@ -47,4 +47,38 @@ describe('Pagination', () => {
     render(<Pagination count={3} page={1} getHref={(page) => `?page=${page}`} />)
     expect(screen.getByRole('link', { name: 'Go to page 2' }).getAttribute('href')).toBe('?page=2')
   })
+
+  it.each(['buttons', 'links'])('keeps the focus when next runs out of pages (%s)', async (kind) => {
+    function Pages() {
+      const [page, setPage] = useState(2)
+      return (
+        <Pagination
+          count={3}
+          page={page}
+          onChange={setPage}
+          getHref={kind === 'links' ? (target) => `#${target}` : undefined}
+          renderLink={({ href, ...props }) => (
+            <a
+              href={href}
+              onClick={(event) => {
+                event.preventDefault()
+                setPage(Number(href.slice(1)))
+              }}
+              {...props}
+            />
+          )}
+        />
+      )
+    }
+    render(<Pages />)
+    screen.getByRole(kind === 'links' ? 'link' : 'button', { name: 'Go to next page' }).focus()
+    await userEvent.keyboard('{Enter}')
+    expect(document.activeElement?.getAttribute('aria-label')).toBe('page 3')
+  })
+
+  it('does not take the focus when the page changes from elsewhere', () => {
+    const { rerender } = render(<Pagination count={3} page={2} />)
+    rerender(<Pagination count={3} page={3} />)
+    expect(document.activeElement).toBe(document.body)
+  })
 })

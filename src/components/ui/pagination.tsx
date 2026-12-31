@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useLayoutEffect, useRef } from 'react'
 import { cn } from '../../lib/utils'
 import { defaultRenderLink, type RenderNavLink } from './nav-link'
 
@@ -96,14 +96,25 @@ export function Pagination({
   disabled = false,
   className,
 }: PaginationProps) {
+  // At the first or last page, the previous or next button that had the focus is disabled (or, with links, replaced),
+  // which would drop the focus: it goes to the current page instead.
+  const navRef = useRef<HTMLElement>(null)
+  const edgeFocused = useRef(false)
+  useLayoutEffect(() => {
+    if (!edgeFocused.current) return
+    const focused = document.activeElement
+    if (focused && focused !== document.body && !focused.matches(':disabled')) return
+    navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')?.focus()
+  }, [page, count])
+
   const control = (
     key: string,
     target: number,
     content: ReactNode,
     ariaLabel: string,
-    options: { selected?: boolean; inactive?: boolean } = {},
+    options: { selected?: boolean; inactive?: boolean; edge?: boolean } = {},
   ) => {
-    const { selected = false, inactive = false } = options
+    const { selected = false, inactive = false, edge } = options
     const classes = cn(
       'inline-flex shrink-0 items-center justify-center rounded-xl border-2 font-bold tabular-nums no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
       sizes[size],
@@ -115,7 +126,7 @@ export function Pagination({
     const off = inactive || disabled
     if (getHref && !off)
       return (
-        <li key={key}>
+        <li key={key} data-edge={edge}>
           {renderLink({
             href: getHref(target),
             className: cn(classes, 'cursor-pointer'),
@@ -126,7 +137,7 @@ export function Pagination({
         </li>
       )
     return (
-      <li key={key}>
+      <li key={key} data-edge={edge}>
         <button
           type="button"
           aria-label={ariaLabel}
@@ -142,10 +153,20 @@ export function Pagination({
   }
 
   return (
-    <nav aria-label={label} className={className}>
+    <nav
+      ref={navRef}
+      aria-label={label}
+      onFocus={(event) => {
+        edgeFocused.current = event.target.closest('[data-edge]') !== null
+      }}
+      onBlur={() => {
+        edgeFocused.current = false
+      }}
+      className={className}
+    >
       <ul className="m-0 flex list-none flex-wrap items-center gap-1 p-0">
-        {showFirstButton && control('first', 1, icons.first, getItemLabel('first', 1, false), { inactive: page <= 1 })}
-        {control('previous', page - 1, icons.previous, getItemLabel('previous', page - 1, false), { inactive: page <= 1 })}
+        {showFirstButton && control('first', 1, icons.first, getItemLabel('first', 1, false), { inactive: page <= 1, edge: true })}
+        {control('previous', page - 1, icons.previous, getItemLabel('previous', page - 1, false), { inactive: page <= 1, edge: true })}
         {paginationItems(count, page, siblingCount, boundaryCount).map((item) =>
           typeof item === 'number' ? (
             control(String(item), item, item, getItemLabel('page', item, item === page), { selected: item === page })
@@ -159,8 +180,8 @@ export function Pagination({
             </li>
           ),
         )}
-        {control('next', page + 1, icons.next, getItemLabel('next', page + 1, false), { inactive: page >= count })}
-        {showLastButton && control('last', count, icons.last, getItemLabel('last', count, false), { inactive: page >= count })}
+        {control('next', page + 1, icons.next, getItemLabel('next', page + 1, false), { inactive: page >= count, edge: true })}
+        {showLastButton && control('last', count, icons.last, getItemLabel('last', count, false), { inactive: page >= count, edge: true })}
       </ul>
     </nav>
   )

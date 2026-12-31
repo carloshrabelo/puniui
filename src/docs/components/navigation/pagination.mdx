@@ -32,7 +32,7 @@ With `getHref`, each page is a link (rendered with `renderLink`, for your router
 
 ## Accessibility
 
-The controls sit in a `<nav>` named "Pagination" (`label`). The current page has `aria-current="page"`, and each control a name such as "Go to page 4" or "Go to next page"; translate them with `getItemLabel`.
+The controls sit in a `<nav>` named "Pagination" (`label`). The current page has `aria-current="page"`, and each control a name such as "Go to page 4" or "Go to next page"; translate them with `getItemLabel`. When previous or next runs out of pages while it has the focus, the focus moves to the current page.
 
 ## API
 
