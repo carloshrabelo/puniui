@@ -18,6 +18,12 @@ Content that fits in `maxHeight` shows whole, without a button.
 
 <Canvas of={SpoilerStories.Short} />
 
+## With a copy button
+
+For a text people take elsewhere: a message, an address, a snippet. The [Copy Button](?path=/docs/components-inputs-buttons-copy-button--docs) stays outside the cut part, in reach while it is closed, and copies the whole text.
+
+<Canvas of={SpoilerStories.WithCopy} />
+
 ## Accessibility
 
 The button has `aria-expanded` and points at the content. The cut is only visual: screen readers read the whole text. When the keyboard reaches a link in the hidden part, everything shows. With reduced motion it opens without animation. Translate the button with `showLabel` and `hideLabel`.
