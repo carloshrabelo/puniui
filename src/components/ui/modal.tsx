@@ -6,6 +6,8 @@ import { useScrollLock } from '../../hooks/use-scroll-lock'
 export type ModalCloseReason = 'escapeKeyDown' | 'backdropClick'
 
 export type ModalProps = {
+  /** Id of the `<dialog>`, e.g. for the `aria-controls` of the button that opens it. */
+  id?: string
   open: boolean
   /** Asked to close (Esc or a click on the backdrop). Set `open` to false to close. */
   onClose?: (reason: ModalCloseReason) => void
@@ -32,6 +34,7 @@ const TRANSITION_MS = 200
  * scroll and fades in and out. It has no surface of its own: Dialog and BottomSheet add one.
  */
 export function Modal({
+  id,
   open,
   onClose,
   label,
@@ -80,6 +83,7 @@ export function Modal({
   return (
     <dialog
       ref={dialogRef}
+      id={id}
       role={role === 'alertdialog' ? 'alertdialog' : undefined}
       aria-label={label}
       aria-labelledby={labelledBy}

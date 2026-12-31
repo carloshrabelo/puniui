@@ -18,6 +18,7 @@ function Filters({ elsewhere = false }: { elsewhere?: boolean }) {
       <BottomSheet
         open={open}
         onClose={() => setOpen(false)}
+        id="filters"
         label="Filters"
         finalFocus={elsewhere ? other : undefined}
         footer={<Button onClick={() => setOpen(false)}>Show events</Button>}
@@ -35,6 +36,7 @@ describe('BottomSheet', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Open filters' }))
     expect(dialog()!.open).toBe(true)
     expect(dialog()!.getAttribute('aria-label')).toBe('Filters')
+    expect(dialog()!.id).toBe('filters')
   })
 
   it('stays while it slides out, then gives the focus back to the opener', async () => {

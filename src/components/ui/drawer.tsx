@@ -106,16 +106,17 @@ export function Drawer({
           className,
         )}
       >
-        <header className="flex items-center gap-2 border-b-2 border-border px-5 py-3">
+        {/* Not a <header>: in a dialog it would count as the page's own banner landmark (and <footer> as contentinfo). */}
+        <div className="flex items-center gap-2 border-b-2 border-border px-5 py-3">
           <h2 id={`${id}-title`} className="m-0 min-w-0 flex-1 truncate text-lg font-bold">
             {title}
           </h2>
           {!hideCloseButton && (
             <IconButton label={closeLabel} icon={<CloseIcon />} size="small" edge="end" onClick={() => onClose('closeButton')} />
           )}
-        </header>
+        </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4 text-sm">{children}</div>
-        {footer && <footer className="flex flex-wrap items-center justify-end gap-3 border-t-2 border-border px-5 py-3">{footer}</footer>}
+        {footer && <div className="flex flex-wrap items-center justify-end gap-3 border-t-2 border-border px-5 py-3">{footer}</div>}
       </div>
     </Modal>
   )

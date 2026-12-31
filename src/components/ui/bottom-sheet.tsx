@@ -3,7 +3,7 @@ import { usePresence } from '../../hooks/use-presence'
 import { cn } from '../../lib/utils'
 import { Modal, type ModalCloseReason, type ModalProps } from './modal'
 
-export type BottomSheetProps = Pick<ModalProps, 'finalFocus'> & {
+export type BottomSheetProps = Pick<ModalProps, 'id' | 'finalFocus'> & {
   open: boolean
   /** Asked to close (Esc or a click on the backdrop). Set `open` to false to close. */
   onClose: (reason: ModalCloseReason) => void
@@ -23,6 +23,7 @@ export type BottomSheetProps = Pick<ModalProps, 'finalFocus'> & {
  * scroll.
  */
 export function BottomSheet({
+  id,
   open,
   onClose,
   label,
@@ -36,6 +37,7 @@ export function BottomSheet({
   const { shown } = usePresence(open, 200)
   return (
     <Modal
+      id={id}
       open={open}
       onClose={onClose}
       label={label}
