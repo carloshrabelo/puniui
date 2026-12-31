@@ -68,7 +68,7 @@ With `href`, the button renders an `<a>`. A disabled link loses its `href` and g
 
 ## Icon button
 
-`IconButton` only shows the icon. Its `label` becomes the accessible name and the native tooltip. It also takes `color`, `size`, `loading` and `edge`, which pulls the button to the start or end edge so the icon lines up with the content.
+`IconButton` is a `Button` that only shows an icon, `ghost` by default. Its `label` is required: it becomes the accessible name, and shows in a [tooltip](?path=/docs/components-data-display-tooltip--docs) on hover and keyboard focus. It takes the props of `Button` that don't need text (`variant`, `color`, `size`, `loading`, `href`…), and `edge`, which pulls the button to the start or end edge so the icon lines up with the content.
 
 <Canvas of={ButtonStories.IconButtons} />
 

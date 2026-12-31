@@ -3,6 +3,7 @@ import { cn } from '../../lib/utils'
 import { Button, type ButtonProps } from './button'
 import { ButtonGroup } from './button-group'
 import { type MenuAction, MenuPopup, useOutsideClose } from './menu'
+import { useLabelTooltip } from './tooltip'
 
 export type SplitButtonProps = {
   /** Text of the main action. */
@@ -51,6 +52,16 @@ export function SplitButton({
     if (refocus) arrowRef.current?.focus()
   }
 
+  const arrow = useLabelTooltip(menuLabel, {
+    disabled,
+    onKeyDown: (event: KeyboardEvent<HTMLButtonElement>) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        setOpen(event.key === 'ArrowUp' ? 'last' : 'first')
+      }
+    },
+  })
+
   return (
     <div ref={rootRef} className={cn('relative inline-flex', className)}>
       <ButtonGroup label={label} variant={variant} color={color} size={size} disabled={disabled}>
@@ -61,17 +72,11 @@ export function SplitButton({
           ref={arrowRef}
           id={`${id}-arrow`}
           aria-label={menuLabel}
-          title={menuLabel}
           aria-haspopup="menu"
           aria-expanded={!!open}
           aria-controls={open ? `${id}-menu` : undefined}
           onClick={() => setOpen(open ? false : 'first')}
-          onKeyDown={(event: KeyboardEvent<HTMLButtonElement>) => {
-            if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-              event.preventDefault()
-              setOpen(event.key === 'ArrowUp' ? 'last' : 'first')
-            }
-          }}
+          {...arrow.props}
           className={size === 'small' ? 'px-2' : 'px-2.5'}
         >
           <svg
@@ -86,6 +91,7 @@ export function SplitButton({
           >
             <path d="M5 9l7 7 7-7" />
           </svg>
+          {arrow.tooltip}
         </Button>
       </ButtonGroup>
       {open && <MenuPopup id={`${id}-menu`} labelledBy={`${id}-arrow`} items={items} initialFocus={open} onClose={close} align={align} />}

@@ -11,6 +11,7 @@ import {
 import { applyMaskedEdit, formatMasked, isNumericMask, type Mask, unmask } from '../../lib/mask'
 import { cn } from '../../lib/utils'
 import { bareInput, Field, type FieldOwnProps, inputBoxVariants } from './field'
+import { LabelledButton } from './tooltip'
 
 type Shared = FieldOwnProps & {
   size?: 'small' | 'medium'
@@ -324,30 +325,21 @@ function SingleLineInput({
       )}
       {password && (
         // Not a toggle of the form: the button only changes how the field shows its text.
-        <button
-          type="button"
-          aria-label={showPasswordLabel}
+        <LabelledButton
+          label={showPasswordLabel}
           aria-pressed={revealed}
           aria-controls={common.id as string}
-          title={showPasswordLabel}
           disabled={inputProps.disabled}
           onClick={onReveal}
           className={inlineButton}
         >
           <EyeIcon crossed={revealed} />
-        </button>
+        </LabelledButton>
       )}
       {onSearch && (
-        <button
-          type="button"
-          aria-label={searchLabel}
-          title={searchLabel}
-          disabled={inputProps.disabled}
-          onClick={search}
-          className={inlineButton}
-        >
+        <LabelledButton label={searchLabel} disabled={inputProps.disabled} onClick={search} className={inlineButton}>
           <SearchIcon />
-        </button>
+        </LabelledButton>
       )}
     </>
   )

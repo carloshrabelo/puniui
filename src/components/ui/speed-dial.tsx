@@ -6,6 +6,7 @@ import { cn } from '../../lib/utils'
 import { Fab, type FabProps } from './fab'
 import { XIcon } from './icons'
 import { Spinner } from './spinner'
+import { InsideTooltip } from './tooltip'
 
 export type SpeedDialAction = {
   label: string
@@ -162,16 +163,19 @@ export function SpeedDial({
             >
               {action.label}
             </span>
-            <Fab
-              data-action
-              label={action.label}
-              color="default"
-              size="small"
-              icon={action.icon}
-              disabled={action.disabled}
-              onClick={() => run(action)}
-              className="text-primary-ink"
-            />
+            {/* The label is already on screen, so no tooltip. */}
+            <InsideTooltip value={true}>
+              <Fab
+                data-action
+                label={action.label}
+                color="default"
+                size="small"
+                icon={action.icon}
+                disabled={action.disabled}
+                onClick={() => run(action)}
+                className="text-primary-ink"
+              />
+            </InsideTooltip>
           </li>
         ))}
       </ul>

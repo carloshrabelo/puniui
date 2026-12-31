@@ -1,6 +1,7 @@
 import { createContext, type HTMLAttributes, type ReactNode, useContext, useEffect, useId } from 'react'
 import { useControllableState } from '../../hooks/use-controllable-state'
 import { cn } from '../../lib/utils'
+import { LabelledButton } from './tooltip'
 
 /** Whether the Sider around a component is collapsed, e.g. to show only icons. */
 const SiderContext = createContext(false)
@@ -158,17 +159,15 @@ export function Sider({
           {children}
         </div>
         {collapsible && (
-          <button
-            type="button"
+          <LabelledButton
+            label={collapsed ? expandLabel : collapseLabel}
             aria-expanded={!collapsed}
             aria-controls={`${id}-content`}
-            aria-label={collapsed ? expandLabel : collapseLabel}
-            title={collapsed ? expandLabel : collapseLabel}
             onClick={() => set(!collapsed, 'trigger')}
             className="flex h-12 shrink-0 cursor-pointer items-center justify-center border-t-2 border-border text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
           >
             <Chevron flipped={collapsed} />
-          </button>
+          </LabelledButton>
         )}
       </aside>
     </SiderContext>
