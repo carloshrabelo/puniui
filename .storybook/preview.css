@@ -116,3 +116,9 @@
 .dark .toc-link.is-active-link {
   color: var(--primary-ink) !important;
 }
+
+/* The vision filter for what the browser draws above the page (see preview.tsx). */
+dialog:modal,
+:popover-open {
+  filter: var(--vision-filter, none);
+}

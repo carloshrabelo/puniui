@@ -45,6 +45,9 @@ importers:
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
+      '@storybook/addon-a11y':
+        specifier: ^11.0.7
+        version: 11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: ^11.0.7
         version: 11.0.7(@types/react@19.3.4)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))
@@ -1314,6 +1317,11 @@ packages:
   '@simple-libs/stream-utils@2.0.1':
     resolution: {integrity: sha512-9UmAXNphfTtCuaecuE3TSfLxRL2v5Tc2N9DrAtGP0Zr/y6z3m3F/LytrO+8OvuxgV+W0vMrp2y7cOQEHmJAq3g==}
     engines: {node: '>=22'}
+
+  '@storybook/addon-a11y@11.0.7':
+    resolution: {integrity: sha512-jIkuC/nZZA5CvjLA690KO9ynRaUO8nfb5ci8Ph/nPchPTw4grRTrO4tFieB16P/lbwL1WFLwPwxsdZgeFkJx7w==}
+    peerDependencies:
+      storybook: ^11.0.7
 
   '@storybook/addon-docs@11.0.7':
     resolution: {integrity: sha512-r+6/ww+RZRhfbQbT1BOxA8w4yLlvtqleNyNF65g3Yi7/Ih9vOoxcQmwj2Yy5ZEPVH5mNlTzxUDJKiRFQCbQD3w==}
@@ -3415,6 +3423,11 @@ snapshots:
       '@simple-libs/stream-utils': 2.0.1
 
   '@simple-libs/stream-utils@2.0.1': {}
+
+  '@storybook/addon-a11y@11.0.7(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))':
+    dependencies:
+      axe-core: 4.14.1
+      storybook: 11.0.7(@types/react@19.3.4)(react@19.3.1)
 
   '@storybook/addon-docs@11.0.7(@types/react@19.3.4)(storybook@11.0.7(@types/react@19.3.4)(react@19.3.1))':
     dependencies:

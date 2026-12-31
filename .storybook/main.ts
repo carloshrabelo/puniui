@@ -14,6 +14,8 @@ const config: StorybookConfig = {
       // GitHub-flavoured Markdown in the MDX pages: tables, strikethrough, task lists.
       options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeDocsElements] } } },
     },
+    // The Accessibility panel (axe) and the vision filter in the toolbar.
+    '@storybook/addon-a11y',
   ],
   framework: '@storybook/react-vite',
   // The logo and the favicons (Storybook picks up public/favicon.svg as its tab icon).

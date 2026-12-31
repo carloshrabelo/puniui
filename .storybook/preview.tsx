@@ -14,6 +14,12 @@ import { type Mode, initialMode, themes } from './theme'
 
 const REPOSITORY = 'https://github.com/carloshrabelo/puniui/blob/main/'
 
+// The vision filter of the Accessibility addon is on the <body>, which leaves out what the browser draws above the page
+// (dialogs, sheets, toasts, tooltips). They take the same filter in preview.css.
+new MutationObserver(() => {
+  document.documentElement.style.setProperty('--vision-filter', document.body.style.filter || 'none')
+}).observe(document.body, { attributeFilter: ['style'] })
+
 type IndexEntry = DocsPage & { type: string; importPath: string }
 
 // The current docs page, where its source lives (e.g. "src/docs/components/inputs/button.mdx") and every page in the

@@ -19,7 +19,8 @@ for (const mode of ['light', 'dark'] as const) {
   test.describe(mode, () => {
     for (const story of stories) {
       test(`${story.title} › ${story.name}`, async ({ page }) => {
-        await page.goto(`/iframe.html?id=${story.id}&viewMode=story&globals=theme:${mode}`)
+        // a11y.manual: the addon's own axe stays off, so each story is checked once.
+        await page.goto(`/iframe.html?id=${story.id}&viewMode=story&globals=theme:${mode};a11y.manual:!true`)
         await page.locator('#storybook-root > *').first().waitFor()
         // Let entry animations and fonts settle, so contrast is measured on the final colours.
         await page.evaluate(() => document.fonts.ready)
