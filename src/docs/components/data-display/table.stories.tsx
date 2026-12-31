@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { Chip } from '../../../components/ui/chip'
-import { Table, TableCell, TableHeadCell } from '../../../components/ui/table'
+import { Button } from '../../../components/ui/button'
+import { Table, TableCell, TableDetailRow, TableExpandCell, TableHeadCell } from '../../../components/ui/table'
+import { TableSelectCell, TableSelectHeadCell, useTableSelection } from '../../../components/ui/table-selection'
 
 type Row = { name: string; venue: string; style: string; price: number; going: number }
 
@@ -48,7 +50,7 @@ const Head = () => (
 const meta = {
   title: 'Components/Data display/Table',
   component: Table,
-  subcomponents: { TableCell, TableHeadCell },
+  subcomponents: { TableCell, TableHeadCell, TableSelectCell, TableSelectHeadCell, TableExpandCell, TableDetailRow },
   tags: ['beta'],
   args: { caption: 'Events this week', showCaption: false, size: 'medium', striped: false, stickyHeader: false },
   argTypes: { size: { control: 'inline-radio', options: ['small', 'medium'] } },
@@ -66,6 +68,90 @@ type Story = StoryObj<typeof meta>
 export const Basic: Story = {}
 
 export const Dense: Story = { name: 'Small and striped', args: { size: 'small', striped: true, showCaption: true } }
+
+export const Selection: Story = {
+  name: 'Selecting rows',
+  render: function Render() {
+    const { selected, clear, head, row, cell } = useTableSelection({
+      keys: rows.map(({ name }) => name),
+      disabledKeys: ['Zouk intensive'],
+      defaultSelected: ['Salsa night'],
+    })
+    return (
+      <div className="flex flex-col gap-3">
+        <div className="flex min-h-9 items-center justify-between">
+          <span role="status">{selected.length} selected</span>
+          {selected.length > 0 && (
+            <Button size="small" variant="ghost" onClick={clear}>
+              Clear
+            </Button>
+          )}
+        </div>
+        <Table caption="Events to publish">
+          <thead>
+            <tr>
+              <TableSelectHeadCell label="Select all events" {...head} />
+              <TableHeadCell>Event</TableHeadCell>
+              <TableHeadCell>Venue</TableHeadCell>
+              <TableHeadCell numeric>Price</TableHeadCell>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(({ name, venue, price }) => (
+              <tr key={name} {...row(name)}>
+                <TableSelectCell label={`Select ${name}`} {...cell(name)} />
+                <TableHeadCell scope="row">{name}</TableHeadCell>
+                <TableCell>{venue}</TableCell>
+                <TableCell numeric>{euro(price)}</TableCell>
+              </tr>
+            ))}
+          </tbody>
+        </Table>
+      </div>
+    )
+  },
+}
+
+export const Expandable: Story = {
+  name: 'Rows with details',
+  render: function Render() {
+    const [open, setOpen] = useState<string | null>('Bachata workshop')
+    return (
+      <Table caption="Events this week, with details">
+        <thead>
+          <tr>
+            <TableHeadCell>
+              <span className="sr-only">Details</span>
+            </TableHeadCell>
+            <TableHeadCell>Event</TableHeadCell>
+            <TableHeadCell>Venue</TableHeadCell>
+            <TableHeadCell numeric>Price</TableHeadCell>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ name, venue, style, price, going }, index) => (
+            <Fragment key={name}>
+              <tr>
+                <TableExpandCell
+                  open={open === name}
+                  onOpenChange={(next) => setOpen(next ? name : null)}
+                  label={`Details of ${name}`}
+                  controls={`event-details-${index}`}
+                />
+                <TableHeadCell scope="row">{name}</TableHeadCell>
+                <TableCell>{venue}</TableCell>
+                <TableCell numeric>{euro(price)}</TableCell>
+              </tr>
+              <TableDetailRow open={open === name} colSpan={4} id={`event-details-${index}`}>
+                {style} for all levels, with a class in the first hour. {going} people are going.
+              </TableDetailRow>
+            </Fragment>
+          ))}
+        </tbody>
+      </Table>
+    )
+  },
+}
 
 type Key = 'name' | 'price' | 'going'
 

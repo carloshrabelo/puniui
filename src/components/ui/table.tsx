@@ -1,6 +1,8 @@
 import { type HTMLAttributes, type ReactNode, type TdHTMLAttributes, type ThHTMLAttributes, useCallback, useId, useState } from 'react'
 import { cn } from '../../lib/utils'
 import { focusRing } from './button'
+import { CaretDownIcon } from './icons'
+import { LabelledButton } from './tooltip'
 
 export type TableProps = HTMLAttributes<HTMLTableElement> & {
   /** Less padding in the cells. */
@@ -62,8 +64,9 @@ export function Table({
         data-striped={striped || undefined}
         className={cn(
           'group/table w-full border-collapse text-left text-sm',
-          '[&_tbody_tr]:border-t-2 [&_tbody_tr]:border-border [&_tbody_tr:hover]:bg-accent/60',
-          'data-striped:[&_tbody_tr:nth-child(even)]:bg-muted',
+          '[&_tbody_tr]:border-t-2 [&_tbody_tr]:border-border [&_tbody_tr:not([data-detail]):hover]:bg-accent/60 [&_tbody_tr[data-selected]]:bg-primary/10!',
+          // Open details do not count, so the stripes stay where they were.
+          'data-striped:[&_tbody_tr:nth-child(even_of_:not([data-detail]))]:bg-muted',
           className,
         )}
         {...props}
@@ -120,9 +123,9 @@ export function TableHeadCell({ align, numeric, sortDirection, onSort, scope = '
       aria-sort={onSort ? (sortDirection ?? 'none') : undefined}
       className={cn(
         cellPadding,
-        'bg-card text-xs font-extrabold tracking-wider whitespace-nowrap text-muted-foreground uppercase',
+        'text-xs font-extrabold tracking-wider whitespace-nowrap text-muted-foreground uppercase',
         scope === 'col' &&
-          'border-b-2 border-border group-data-sticky/table:sticky group-data-sticky/table:top-0 group-data-sticky/table:z-10',
+          'border-b-2 border-border bg-card group-data-sticky/table:sticky group-data-sticky/table:top-0 group-data-sticky/table:z-10',
         scope === 'row' && 'text-sm font-bold tracking-normal text-foreground normal-case',
         right && 'text-right',
         align === 'center' && 'text-center',
@@ -148,6 +151,62 @@ export function TableHeadCell({ align, numeric, sortDirection, onSort, scope = '
         children
       )}
     </th>
+  )
+}
+
+export type TableExpandCellProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  /** Accessible name and tooltip of the button: "Details of Salsa night". */
+  label: string
+  /** The `id` of the row's TableDetailRow. */
+  controls?: string
+  className?: string
+}
+
+/** The cell with the button that opens the details of a row, in the TableDetailRow after it. */
+export function TableExpandCell({ open, onOpenChange, label, controls, className }: TableExpandCellProps) {
+  return (
+    <TableCell className={cn('w-0 pr-0!', className)}>
+      <LabelledButton
+        label={label}
+        aria-expanded={open}
+        aria-controls={open ? controls : undefined}
+        onClick={() => onOpenChange(!open)}
+        className={cn(
+          'touch-target flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground',
+          focusRing,
+        )}
+      >
+        <CaretDownIcon className={cn('size-4 transition-transform motion-reduce:transition-none', !open && '-rotate-90')} />
+      </LabelledButton>
+    </TableCell>
+  )
+}
+
+export type TableDetailRowProps = {
+  open: boolean
+  /** Columns of the table, which the details span. */
+  colSpan: number
+  id?: string
+  children: ReactNode
+  className?: string
+}
+
+/** The details of the row before it, across the whole table. Nothing is rendered while it is closed. */
+export function TableDetailRow({ open, colSpan, id, children, className }: TableDetailRowProps) {
+  if (!open) return null
+  return (
+    <tr id={id} data-detail="" className="border-t-0!">
+      {/* oxlint-disable-next-line jsx-a11y/control-has-associated-label -- not a control, and its text is deeper than the rule looks */}
+      <td colSpan={colSpan} className="p-0">
+        <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-200 ease-out motion-reduce:transition-none starting:grid-rows-[0fr]">
+          <div className="min-h-0 overflow-hidden">
+            <div className={cn('px-4 pt-1 pb-4 group-data-[size=small]/table:px-3', className)}>{children}</div>
+          </div>
+        </div>
+      </td>
+    </tr>
   )
 }
 

@@ -14,6 +14,18 @@ import * as TableStories from './table.stories'
 
 `Table` is the frame and the `<table>`; write the rows with the native `thead`, `tbody` and `tr`, and the cells with `TableHeadCell` and `TableCell`. `numeric` right-aligns numbers with digits of the same width. The first cell of a row can be a header too (`scope="row"`). On narrow screens, the frame scrolls sideways.
 
+## Selecting rows
+
+`useTableSelection` keeps the selected keys: spread `row(key)` on the `<tr>`, `cell(key)` on its `TableSelectCell` and `head` on the `TableSelectHeadCell`. With Shift, a checkbox applies to every row since the last one pressed. Rows in `disabledKeys` are left out, and the ones of other pages keep their selection. To control it yourself, pass `selected` and `onChange`.
+
+<Canvas of={TableStories.Selection} />
+
+## Rows with details
+
+`TableExpandCell` is the button and `TableDetailRow`, right after the row, holds the details across the table. For details that need the whole screen, use a [Drawer](?path=/docs/components-navigation-drawer--docs) or a page of their own.
+
+<Canvas of={TableStories.Expandable} />
+
 ## Small and striped
 
 `size="small"` for dense data; `striped` shades every other row. `caption` names the table for screen readers, and `showCaption` shows it above.
@@ -38,7 +50,7 @@ For a few fields per item, or on phones, a [List](?path=/docs/components-data-di
 
 ## Accessibility
 
-`Table` renders a real `<table>` with a `<caption>`: give every table a `caption`: it is read by screen readers, and shown above the table with `showCaption`. Header cells are `<th>` with `scope` (`col` by default, `scope="row"` for row headers). A sortable column's header is a button inside the `<th>`, and the `<th>` carries `aria-sort` (`ascending`, `descending` or `none`); the sort arrow is decorative. A wide table scrolls inside its own box instead of widening the page.
+`Table` renders a real `<table>` with a `<caption>`: give every table a `caption`: it is read by screen readers, and shown above the table with `showCaption`. Header cells are `<th>` with `scope` (`col` by default, `scope="row"` for row headers). A sortable column's header is a button inside the `<th>`, and the `<th>` carries `aria-sort` (`ascending`, `descending` or `none`); the sort arrow is decorative. The checkboxes and the buttons that open details need a `label` that says which row they belong to; the button has `aria-expanded` and points at the details. A wide table scrolls inside its own box instead of widening the page.
 
 ## API
 
