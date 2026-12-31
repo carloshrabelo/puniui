@@ -92,7 +92,7 @@ export function Snackbar({
               )}
             >
               {children ?? (
-                <div className="flex items-center gap-3 rounded-2xl bg-foreground px-4 py-3 text-sm font-semibold text-background shadow-md">
+                <div className="flex items-center gap-3 rounded-2xl bg-foreground px-4 py-3 text-sm font-semibold text-background shadow-md [--ring:var(--background)]">
                   <div className="min-w-0 flex-1">{message}</div>
                   {action && <div className="-my-1 -mr-2 flex shrink-0 items-center gap-1">{action}</div>}
                 </div>

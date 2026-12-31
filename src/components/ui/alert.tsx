@@ -39,7 +39,8 @@ const icons = {
   ),
 }
 
-// Status colours, written out in full so Tailwind finds them. standard: tinted; filled: solid; outlined: card.
+// Status colours, written out in full so Tailwind finds them. Filled, the focus ring takes the text colour: the purple
+// one does not show on them. standard: tinted; filled: solid; outlined: card.
 export const alertVariants = cva('flex items-start gap-3 rounded-2xl border-2 px-4 py-3 text-sm', {
   variants: {
     color: { success: '', info: '', warning: '', error: '' },
@@ -50,10 +51,22 @@ export const alertVariants = cva('flex items-start gap-3 rounded-2xl border-2 px
     { color: 'info', variant: 'standard', className: 'border-info/40 bg-info/10 [--alert-ink:var(--info-ink)]' },
     { color: 'warning', variant: 'standard', className: 'border-warning/60 bg-warning/15 [--alert-ink:var(--warning-ink)]' },
     { color: 'error', variant: 'standard', className: 'border-destructive/40 bg-destructive/10 [--alert-ink:var(--destructive-ink)]' },
-    { color: 'success', variant: 'filled', className: 'border-success-shadow bg-success text-success-foreground' },
-    { color: 'info', variant: 'filled', className: 'border-info-shadow bg-info text-info-foreground' },
-    { color: 'warning', variant: 'filled', className: 'border-warning-shadow bg-warning text-warning-foreground' },
-    { color: 'error', variant: 'filled', className: 'border-destructive-shadow bg-destructive text-destructive-foreground' },
+    {
+      color: 'success',
+      variant: 'filled',
+      className: 'border-success-shadow bg-success text-success-foreground [--ring:var(--success-foreground)]',
+    },
+    { color: 'info', variant: 'filled', className: 'border-info-shadow bg-info text-info-foreground [--ring:var(--info-foreground)]' },
+    {
+      color: 'warning',
+      variant: 'filled',
+      className: 'border-warning-shadow bg-warning text-warning-foreground [--ring:var(--warning-foreground)]',
+    },
+    {
+      color: 'error',
+      variant: 'filled',
+      className: 'border-destructive-shadow bg-destructive text-destructive-foreground [--ring:var(--destructive-foreground)]',
+    },
     { color: 'success', variant: 'outlined', className: 'border-success [--alert-ink:var(--success-ink)]' },
     { color: 'info', variant: 'outlined', className: 'border-info [--alert-ink:var(--info-ink)]' },
     { color: 'warning', variant: 'outlined', className: 'border-warning [--alert-ink:var(--warning-ink)]' },
