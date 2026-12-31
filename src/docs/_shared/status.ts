@@ -9,7 +9,6 @@ export const PAGE_STATUSES = {
 } as const
 
 export type PageStatus = keyof typeof PAGE_STATUSES
-export type StatusTagSize = 'small' | 'medium'
 
 /** A second tag, for a component added recently. Take it off after a release or two. */
 export const NEW_TAG = 'new'
@@ -19,20 +18,18 @@ export function isPageStatus(value: string): value is PageStatus {
 }
 
 /**
- * Plain style object for a status tag. Kept JSX-free so the Storybook manager,
- * which is bundled without the automatic JSX runtime, can use it too.
+ * The style of a status tag in the sidebar. Storybook's own UI has no Tailwind, so it cannot use the StatusTag of the
+ * pages.
  */
-export function statusTagStyle(status: PageStatus | typeof NEW_TAG, size: StatusTagSize = 'medium'): CSSProperties {
+export function statusTagStyle(status: PageStatus | typeof NEW_TAG): CSSProperties {
   const { color, background } = status === NEW_TAG ? { color: '#ffffff', background: '#6d3fd9' } : PAGE_STATUSES[status]
-  const small = size === 'small'
-
   return {
     display: 'inline-block',
-    padding: small ? '0 6px' : '2px 10px',
+    padding: '0 6px',
     borderRadius: 999,
-    fontSize: small ? 10 : 12,
+    fontSize: 10,
     fontWeight: 600,
-    lineHeight: small ? '16px' : '20px',
+    lineHeight: '16px',
     whiteSpace: 'nowrap',
     color,
     background,

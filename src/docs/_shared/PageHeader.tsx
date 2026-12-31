@@ -1,5 +1,5 @@
 import { StatusTag } from './StatusTag'
-import { NEW_TAG, type PageStatus, statusTagStyle } from './status'
+import { NEW_TAG, type PageStatus } from './status'
 
 interface PageHeaderProps {
   title: string
@@ -13,10 +13,10 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, status, isNew = false, description }: PageHeaderProps) {
   return (
-    <header className="mb-6">
+    <header className="sb-unstyled mb-6">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="m-0 font-display text-4xl font-bold [overflow-wrap:anywhere]">{title}</h1>
-        {isNew && <span style={statusTagStyle(NEW_TAG)}>New</span>}
+        {isNew && <StatusTag status={NEW_TAG} />}
         <StatusTag status={status} />
       </div>
       {description && <p className="mt-2 text-lg text-muted-foreground">{description}</p>}

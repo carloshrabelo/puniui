@@ -1,7 +1,10 @@
 import type { StorybookConfig } from '@storybook/react-vite'
 import remarkGfm from 'remark-gfm'
+import { managerCss } from './manager-css.ts'
 import { navigationOrder } from './navigation.ts'
 import { phosphorIconsCss } from './phosphor-icons.ts'
+import { rehypeDocsElements } from './rehype-docs-elements.ts'
+import { tokensScript } from './tokens.ts'
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(ts|tsx)'],
@@ -9,7 +12,7 @@ const config: StorybookConfig = {
     {
       name: '@storybook/addon-docs',
       // GitHub-flavoured Markdown in the MDX pages: tables, strikethrough, task lists.
-      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm] } } },
+      options: { mdxPluginOptions: { mdxCompileOptions: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeDocsElements] } } },
     },
   ],
   framework: '@storybook/react-vite',
@@ -19,7 +22,9 @@ const config: StorybookConfig = {
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <style>${phosphorIconsCss}</style>`,
+    <style>${phosphorIconsCss}${managerCss}</style>
+    ${tokensScript}`,
+  previewHead: (head) => `${head}${tokensScript}`,
   storySorts: [{ order: navigationOrder }],
   tags: {
     // HIDE_TODO=true hides the pages that are still To Do from the sidebar.

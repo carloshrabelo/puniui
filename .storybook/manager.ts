@@ -1,11 +1,12 @@
 import '@fontsource-variable/fredoka'
 import '@fontsource-variable/nunito'
 import { Moon, Sun } from '@phosphor-icons/react'
-import { createElement, useEffect } from 'react'
+import { createElement, type MouseEvent, useEffect } from 'react'
 import { Button } from 'storybook/internal/components'
 import { DOCS_RENDERED, STORY_RENDERED } from 'storybook/internal/core-events'
 import { addons, types, useGlobals, useStorybookApi } from 'storybook/manager-api'
 import { NEW_TAG, PAGE_STATUSES, isPageStatus, statusTagStyle } from '../src/docs/_shared/status'
+import { revealMode } from './mode-reveal'
 import { STORAGE_KEY, initialMode, themes } from './theme'
 
 addons.setConfig({
@@ -25,8 +26,8 @@ addons.setConfig({
         createElement(
           'span',
           { style: { display: 'flex', flexShrink: 0, gap: 4 } },
-          item.tags?.includes(NEW_TAG) && createElement('span', { style: statusTagStyle(NEW_TAG, 'small') }, 'New'),
-          createElement('span', { style: statusTagStyle(status, 'small') }, PAGE_STATUSES[status].label),
+          item.tags?.includes(NEW_TAG) && createElement('span', { style: statusTagStyle(NEW_TAG) }, 'New'),
+          createElement('span', { style: statusTagStyle(status) }, PAGE_STATUSES[status].label),
         ),
       )
     },
@@ -68,10 +69,25 @@ function ModeToggle() {
   }, [api, mode])
 
   const next = mode === 'dark' ? 'light' : 'dark'
+  const change = (event: MouseEvent) => {
+    const isDone = () => {
+      const preview = document.querySelector<HTMLIFrameElement>('#storybook-preview-iframe')?.contentDocument
+      const button = document.querySelector<HTMLElement>('.mode-swap')
+      return button?.dataset.mode === next && preview?.documentElement.classList.contains('dark') === (next === 'dark')
+    }
+    // `detail` is 0 when the click comes from the keyboard.
+    revealMode(() => updateGlobals({ theme: next }), isDone, event.detail > 0 ? { x: event.clientX, y: event.clientY } : null)
+  }
   return createElement(
     Button,
-    { variant: 'ghost', padding: 'small', ariaLabel: `Switch to ${next} mode`, onClick: () => updateGlobals({ theme: next }) },
-    createElement(mode === 'dark' ? Moon : Sun, { size: 16, weight: 'bold', 'aria-hidden': true }),
+    { variant: 'ghost', padding: 'small', ariaLabel: `Switch to ${next} mode`, onClick: change },
+    // The look of the Swap component (see manager-css.ts): the manager has no Tailwind and no JSX runtime to use it.
+    createElement(
+      'span',
+      { className: 'mode-swap', 'data-mode': mode, 'aria-hidden': true },
+      createElement(Sun, { size: 16, weight: 'bold' }),
+      createElement(Moon, { size: 16, weight: 'bold' }),
+    ),
   )
 }
 
