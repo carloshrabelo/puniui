@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
 // One clock per unit for the whole app: every component showing "in 5 minutes" re-renders on the same tick.
 type Clock = { now: number; listeners: Set<() => void>; timer?: ReturnType<typeof setTimeout> }
@@ -31,8 +31,10 @@ function schedule(unit: number, clock: Clock) {
  */
 export function useNow(unit = 60_000): number {
   const clock = clockFor(unit)
-  return useSyncExternalStore(
-    (onChange) => {
+  // The same function on every render: with a new one, React subscribes again each time, which restarts the clock with a
+  // new time, which renders again, without end.
+  const subscribe = useCallback(
+    (onChange: () => void) => {
       clock.listeners.add(onChange)
       if (clock.timer === undefined) {
         clock.now = Date.now()
@@ -46,6 +48,10 @@ export function useNow(unit = 60_000): number {
         }
       }
     },
+    [unit, clock],
+  )
+  return useSyncExternalStore(
+    subscribe,
     () => clock.now,
     () => clock.now,
   )
