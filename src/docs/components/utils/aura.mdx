@@ -1,0 +1,55 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as AuraStories from './aura.stories'
+
+<Meta of={AuraStories} />
+
+<PageHeader title="Aura" status="beta" isNew description="A light around an element: a soft halo, or a beam that stays on its border." />
+
+<Canvas of={AuraStories.Basic} />
+
+<Controls of={AuraStories.Basic} />
+
+## Usage
+
+Wrap the element and give `Aura` the same rounding (`className="rounded-2xl"`). The light is behind the element, so the element needs a solid background, and it takes no space, like a shadow: leave some room around it, and avoid a parent that cuts what overflows. Use it on one thing per screen.
+
+## On the border only
+
+With `halo={false}`, the light stays on the element's own border: a discreet beam, for a live item or a new feature. It works with every variant and doesn't need a solid background or room around it. Match `size` to the border (`medium` is the theme's 2px), and shorten the light with `length`.
+
+<Canvas of={AuraStories.WithoutHalo} />
+
+## Variants
+
+`single` and `dual` turn one or two lights around the element. `rainbow`, `holo`, `gold` and `silver` have their own colours. `glow` doesn't turn: the halo breathes in place.
+
+<Canvas of={AuraStories.Variants} />
+
+## Colours
+
+`color` takes a theme colour, for `single`, `dual` and `glow`.
+
+<Canvas of={AuraStories.Colours} />
+
+## On a button
+
+A 3D button has a 4px base outside its box. Add `pb-1` so the halo goes around it too; without the halo, the light runs on the border and needs nothing.
+
+<Canvas of={AuraStories.OnAButton} />
+
+## Around a pricing card
+
+<Canvas of={AuraStories.Pricing} />
+
+## Performance
+
+The browser repaints the gradient and its blur on every frame, so keep it to one or two on a screen. `halo={false}` draws one layer instead of three, without blur. In a list, use a coloured border.
+
+## Accessibility
+
+The light is decorative and `aria-hidden`; it doesn't change the element it decorates. It stands still with reduced motion, and with `paused`. Motion that starts by itself and lasts more than five seconds needs a way to stop it (WCAG 2.2.2), so connect `paused` to a control if the aura stays on the page. Don't use it as the only sign of a state (recommended, selected): say it in text too.
+
+## API
+
+<ArgTypes of={AuraStories} />

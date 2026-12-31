@@ -223,10 +223,21 @@
   --color-info-ink: var(--info-ink);
 }
 
-/* BorderBeam's light: a conic gradient that turns around the element's centre. */
-@keyframes puni-border-beam {
+/* Aura's light: the angle its conic gradient starts from. Registered, so the browser can animate it. */
+@property --aura-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes puni-aura-turn {
   to {
-    transform: translate(-50%, -50%) rotate(1turn);
+    --aura-angle: 1turn;
+  }
+}
+@keyframes puni-aura-glow {
+  50% {
+    opacity: var(--aura-peak-opacity);
+    filter: blur(var(--aura-peak-blur));
   }
 }
 

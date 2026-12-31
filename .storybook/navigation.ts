@@ -68,17 +68,7 @@ export const navigationOrder = [
     'Overlays',
     ['Modal', 'Popover', 'Popper', 'Portal'],
     'Utils',
-    [
-      'Affix',
-      'Border Beam',
-      'Click-Away Listener',
-      'CSS Baseline',
-      'No SSR',
-      'Swap',
-      'Textarea Autosize',
-      'Transitions',
-      'Visually Hidden',
-    ],
+    ['Affix', 'Aura', 'Click-Away Listener', 'CSS Baseline', 'No SSR', 'Swap', 'Textarea Autosize', 'Transitions', 'Visually Hidden'],
   ],
   'Hooks',
   [
