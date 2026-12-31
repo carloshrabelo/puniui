@@ -1,0 +1,41 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as DateTimeStories from './date-time.stories'
+
+<Meta of={DateTimeStories} />
+
+<PageHeader title="Date Time" status="beta" isNew description="A date or a time in the reader’s language, or how long ago it was." />
+
+<Canvas of={DateTimeStories.Basic} />
+
+<Controls of={DateTimeStories.Basic} />
+
+## Formats
+
+`date`, `time` and `datetime` follow the `locale`. For another look, pass `options` of `Intl.DateTimeFormat`.
+
+<Canvas of={DateTimeStories.Formats} />
+
+## Relative
+
+"5 minutes ago" is updated every minute, on one clock for the whole page. A tooltip has the whole date, and from `relativeDays` (7) days away the date itself shows.
+
+<Canvas of={DateTimeStories.Relative} />
+
+## A day alone, or no date
+
+A text such as `2027-01-05` has no time zone: it is that day everywhere. Without a date, or with one that is not valid, `fallback` shows.
+
+<Canvas of={DateTimeStories.DayAlone} />
+
+## Server rendering
+
+The server may be in another time zone, so its text can differ from the browser's. Pass `timeZone` when every reader should see the same time, such as the one of an event.
+
+## Accessibility
+
+It renders a `<time>` with the exact moment in `dateTime`. A relative date is a tab stop, so the keyboard can open its tooltip; turn `focusable` off inside a link or a button. The tooltip is only visual: where the exact date matters, show it in the text.
+
+## API
+
+<ArgTypes of={DateTimeStories} />
