@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Kbd } from '../../components/ui/kbd'
 import { useState } from 'react'
 import { formatHotkey, useHotkey } from '../../hooks/use-hotkey'
 
@@ -12,13 +13,13 @@ function Demo() {
     <div className="flex flex-col gap-3">
       <ul className="m-0 flex list-none flex-wrap gap-4 p-0 text-sm">
         <li>
-          <kbd className="rounded-md border-2 border-b-4 px-1.5 font-mono">{formatHotkey('mod+k')}</kbd> Search
+          <Kbd>{formatHotkey('mod+k')}</Kbd> Search
         </li>
         <li>
-          <kbd className="rounded-md border-2 border-b-4 px-1.5 font-mono">{formatHotkey('shift+?')}</kbd> Help
+          <Kbd>{formatHotkey('shift+?')}</Kbd> Help
         </li>
         <li>
-          <kbd className="rounded-md border-2 border-b-4 px-1.5 font-mono">J</kbd> Next
+          <Kbd>J</Kbd> Next
         </li>
       </ul>
       <ol data-testid="log" className="m-0 min-h-24 pl-5 text-sm">

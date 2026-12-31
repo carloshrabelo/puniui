@@ -1,0 +1,29 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as KbdStories from './kbd.stories'
+
+<Meta of={KbdStories} />
+
+<PageHeader title="Kbd" status="beta" isNew description="A key of the keyboard, to show shortcuts." />
+
+<Canvas of={KbdStories.Basic} />
+
+<Controls of={KbdStories.Basic} />
+
+## Shortcuts
+
+Use one `Kbd` per key. [useHotkey](?path=/docs/hooks-usehotkey--docs) sets up the shortcut, and its `formatHotkey` writes it for the user's system (⌘ on a Mac, Ctrl elsewhere).
+
+<Canvas of={KbdStories.Shortcut} />
+
+## Sizes
+
+<Canvas of={KbdStories.Sizes} />
+
+## Accessibility
+
+It is a native `<kbd>`. Screen readers read the text inside, and many skip symbols such as ⌘ or ⇧: when the shortcut matters, give it words, e.g. `<Kbd><abbr title="Command">⌘</abbr></Kbd>`, or put `aria-keyshortcuts` on the control.
+
+## API
+
+<ArgTypes of={KbdStories} />

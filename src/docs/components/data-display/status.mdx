@@ -1,0 +1,35 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as StatusStories from './status.stories'
+
+<Meta of={StatusStories} />
+
+<PageHeader title="Status" status="beta" isNew description="A small dot with the state of something: online, live, failing." />
+
+<Canvas of={StatusStories.Basic} />
+
+<Controls of={StatusStories.Basic} />
+
+## With text
+
+Next to a text that says the state, the dot is only decoration and needs no `label`.
+
+<Canvas of={StatusStories.WithText} />
+
+## On an avatar
+
+Place it with `className`. Alone, it needs a `label`.
+
+<Canvas of={StatusStories.OnAnAvatar} />
+
+## Colours and sizes
+
+<Canvas of={StatusStories.ColoursAndSizes} />
+
+## Accessibility
+
+Without a `label` the dot is `aria-hidden`; with it, an image with that name. Colour is never enough on its own (WCAG 1.4.1): put the state in text next to it when there is room. `pulse` disappears with reduced motion; keep it for something happening now, on one or two dots.
+
+## API
+
+<ArgTypes of={StatusStories} />

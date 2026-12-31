@@ -1,0 +1,31 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as SwapStories from './swap.stories'
+
+<Meta of={SwapStories} />
+
+<PageHeader title="Swap" status="beta" isNew description="Two icons in the same place that turn into each other." />
+
+<Canvas of={SwapStories.Basic} />
+
+<Controls of={SwapStories.Basic} />
+
+## In a button
+
+`Swap` is only the look. The button around it owns the state and the name: here the `label` changes with the icon.
+
+<Canvas of={SwapStories.InAButton} />
+
+## Effects
+
+`rotate` (default), `flip` or `fade`. Click to compare them.
+
+<Canvas of={SwapStories.Effects} />
+
+## Accessibility
+
+The hidden side is `inert`, so screen readers and the keyboard only find the one on screen. Icons say nothing by themselves: name the button, and either change its `label` with the state or keep the name and set `aria-pressed`, not both. With reduced motion the change is instant.
+
+## API
+
+<ArgTypes of={SwapStories} />

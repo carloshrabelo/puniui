@@ -1,0 +1,29 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as DiffStories from './diff.stories'
+
+<Meta of={DiffStories} />
+
+<PageHeader title="Diff" status="beta" isNew description="Two versions of the same thing with a divider to drag between them." />
+
+<Canvas of={DiffStories.Basic} />
+
+<Controls of={DiffStories.Basic} />
+
+## Usage
+
+Give it a size with `className` (`aspect-video`) and two sides with the same proportions. Pictures fill the box by themselves; other content should be `size-full`. Drag anywhere on it, or use the keyboard. It keeps its own position from `defaultValue`; pass `value` and `onChange` to control it.
+
+## Any content
+
+`before` and `after` take any element, not only pictures.
+
+<Canvas of={DiffStories.AnyContent} />
+
+## Accessibility
+
+The divider is a native range input named by `label`: arrows move it by 1%, PageUp and PageDown by 10%, Home and End to the ends. Both sides stay readable by screen readers, so give each picture an `alt` that says how it differs. Buttons or links inside the sides cannot be clicked with the pointer: the whole box drags the divider.
+
+## API
+
+<ArgTypes of={DiffStories} />
