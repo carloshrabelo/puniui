@@ -20,7 +20,7 @@ import { topLayerReset, useTopLayer } from './portal'
 export const InsideTooltip = createContext(false)
 
 const bubbleLook =
-  'pointer-events-none w-max max-w-[min(16rem,calc(100vw-2rem))] rounded-lg bg-foreground px-2 py-1 text-xs font-bold text-background'
+  'pointer-events-none w-max max-w-[min(16rem,calc(100vw-2rem))] rounded-lg wrap-anywhere bg-foreground px-2 py-1 text-xs font-bold text-background'
 
 export type TooltipProps = {
   /** Tooltip text. The element inside must already have the same text as its accessible name. */

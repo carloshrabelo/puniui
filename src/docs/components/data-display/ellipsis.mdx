@@ -1,0 +1,37 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as EllipsisStories from './ellipsis.stories'
+
+<Meta of={EllipsisStories} />
+
+<PageHeader title="Ellipsis" status="beta" isNew description="Text cut with “…” when it does not fit, with the whole text in a tooltip." />
+
+For names and titles in a narrow place: a table, a list, a card. The tooltip is there only when the text is cut. For a paragraph that people should be able to read in place, use a [Spoiler](?path=/docs/components-data-display-spoiler--docs).
+
+<Canvas of={EllipsisStories.Basic} />
+
+<Controls of={EllipsisStories.Basic} />
+
+## Several lines
+
+<Canvas of={EllipsisStories.Lines} />
+
+## Cut in the middle, with a copy button
+
+`position="middle"` keeps the last characters (`tail`), which tell ids and files apart. `copyable` adds a [Copy Button](?path=/docs/components-inputs-buttons-copy-button--docs) that always copies the whole text.
+
+<Canvas of={EllipsisStories.Middle} />
+
+## Inside a link
+
+Turn `focusable` off inside a link or a button: they already get the focus.
+
+<Canvas of={EllipsisStories.InsideLink} />
+
+## Accessibility
+
+The cut is only visual: screen readers read the whole text. While it is cut, the text is a tab stop, so the keyboard can open the tooltip too; Esc closes it. Touch screens have no tooltip, so do not cut what people need to read there. Translate the button with `copyLabel`.
+
+## API
+
+<ArgTypes of={EllipsisStories} />

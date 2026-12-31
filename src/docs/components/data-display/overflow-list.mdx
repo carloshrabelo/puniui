@@ -1,0 +1,31 @@
+import { ArgTypes, Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import { PageHeader } from '../../_shared/PageHeader'
+import * as OverflowListStories from './overflow-list.stories'
+
+<Meta of={OverflowListStories} />
+
+<PageHeader title="Overflow List" status="beta" isNew description="Items on one line, with the ones that do not fit behind a “+3”." />
+
+For tags, chips or avatars in a table cell or a card, where a second line would break the layout. It measures the space and follows it when it changes: drag the corner of the box.
+
+<Canvas of={OverflowListStories.Basic} />
+
+<Controls of={OverflowListStories.Basic} />
+
+## Your own counter
+
+`renderMore` gets the items that do not fit, e.g. to link to a page with all of them.
+
+<Canvas of={OverflowListStories.CustomCounter} />
+
+## When to use it
+
+When there is room for a second line, let the items wrap (`flex-wrap`): nothing is hidden. For faces of people, [Avatar](?path=/docs/components-data-display-avatar--docs) has a group with a fixed `max`.
+
+## Accessibility
+
+With a `label`, it is a list with that name. The counter is a button that says how many items it opens (`getMoreLabel`, for translation) and shows them in a popover, which takes the focus and gives it back on close. The items that do not fit are out of reach of the keyboard and of screen readers until then.
+
+## API
+
+<ArgTypes of={OverflowListStories} />
