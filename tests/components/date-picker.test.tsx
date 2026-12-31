@@ -132,3 +132,13 @@ describe('DatePicker', () => {
     expect(new FormData(form).get('date')).toBe('2026-12-27')
   })
 })
+
+describe('DatePicker getDayMark', () => {
+  it('adds what the mark means to the name of the day', () => {
+    render(
+      <DatePicker label="Date" locale="en-US" today={today} inline getDayMark={(iso) => (iso === '2026-12-11' ? '2 events' : undefined)} />,
+    )
+    expect(day('2026-12-11').getAttribute('aria-label')).toMatch(/December 11, 2026, 2 events$/)
+    expect(day('2026-12-12').getAttribute('aria-label')).toMatch(/2026$/)
+  })
+})

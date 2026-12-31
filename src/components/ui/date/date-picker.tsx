@@ -65,6 +65,11 @@ export type DatePickerProps = FieldOwnProps & {
   disableFuture?: boolean
   /** Any other day that can't be picked. */
   isDateDisabled?: (day: IsoDate) => boolean
+  /**
+   * Marks a day with a dot, e.g. one with events: returns what the dot means ("2 events"), which screen readers hear
+   * after the date, or nothing for a plain day.
+   */
+  getDayMark?: (day: IsoDate) => string | undefined
   /** First day of the week: 0 = Sunday … 6 = Saturday. Defaults to the locale's. */
   firstWeekday?: number
   /** BCP 47 locale for the names in the calendar, the typed format and the shown value. */
@@ -159,6 +164,7 @@ export function DatePicker({
   disablePast = false,
   disableFuture = false,
   isDateDisabled,
+  getDayMark,
   firstWeekday,
   locale = 'en',
   dateFormat,
@@ -391,6 +397,7 @@ export function DatePicker({
           locale={locale}
           firstWeekday={firstWeekday}
           isDisabled={isDisabled}
+          getDayMark={getDayMark}
           autoFocus={!inline}
           rangeEndMessage={rangeEndMessage}
           previousMonthLabel={previousMonthLabel}

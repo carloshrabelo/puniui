@@ -177,6 +177,17 @@ export const MinMax: Story = {
   render: (args) => <DatePicker {...args} />,
 }
 
+/** Two events every Friday, one every Sunday. */
+const eventsOn = (day: IsoDate) => {
+  const weekday = new Date(`${day}T12:00:00Z`).getUTCDay()
+  return weekday === 5 ? '2 events' : weekday === 0 ? '1 event' : undefined
+}
+
+export const MarkedDays: Story = {
+  name: 'Marked days',
+  render: () => <DatePicker inline label="Day" locale="en-US" defaultValue={today} getDayMark={eventsOn} />,
+}
+
 export const FirstWeekday: Story = {
   name: 'First day of the week',
   render: () => (

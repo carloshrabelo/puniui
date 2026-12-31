@@ -102,6 +102,12 @@ The default trigger. Typing a full day selects it right away; a day that does no
 
 <Source language="tsx" code={"<DatePicker label=\"Weekday class\" min={todayIso()} max={addDays(todayIso(), 60)} disableWeekdays={[0, 6]} isDateDisabled={(day) => holidays.includes(day)} />"} />
 
+### Marked days
+
+`getDayMark` puts a dot under the days that have something, e.g. events. It returns what the dot means, which screen readers hear after the date, or `undefined` for a plain day. The dot alone does not say what is there: show the events of the chosen day next to the calendar. It also works in `DateRangePicker` and `Calendar`.
+
+<Canvas of={DatePickerStories.MarkedDays} />
+
 ### First day of the week
 
 The first column comes from the locale (Sunday in `en-US`, Monday in `pt-PT`) when the browser knows it, and is Monday otherwise. `firstWeekday` sets it.
@@ -170,7 +176,7 @@ With `name`, a hidden input submits `YYYY-MM-DD`, or the days joined with commas
 
 ## Accessibility
 
-The popup is a dialog named after the field's label. Each month is a `role="grid"` labelled with its month and year; days are gridcells with the full date as their name, `aria-selected` when picked, `aria-disabled` when they can't be, and `aria-current="date"` for today. On open the focus goes to the selected day, or today. Every text is a prop, for translation: `invalidDateMessage`, `rangeEndMessage`, `calendarButtonLabel`, `todayText`, `clearText`, `presetsLabel`, `previousMonthLabel`, `nextMonthLabel`, `previousYearLabel`, `nextYearLabel`, `previousYearsLabel` and `nextYearsLabel`. In `DateRangePicker` both fields sit in a group named by `label`, each with its own label and a calendar button named by `startCalendarLabel` or `endCalendarLabel`; the open button has `aria-expanded`, and errors are linked with `aria-describedby`. Animations stop with reduced motion.
+The popup is a dialog named after the field's label. Each month is a `role="grid"` labelled with its month and year; days are gridcells with the full date as their name, `aria-selected` when picked, `aria-disabled` when they can't be, and `aria-current="date"` for today. A marked day has its meaning after the date ("…, 2 events"). On open the focus goes to the selected day, or today. Every text is a prop, for translation: `invalidDateMessage`, `rangeEndMessage`, `calendarButtonLabel`, `todayText`, `clearText`, `presetsLabel`, `previousMonthLabel`, `nextMonthLabel`, `previousYearLabel`, `nextYearLabel`, `previousYearsLabel` and `nextYearsLabel`. In `DateRangePicker` both fields sit in a group named by `label`, each with its own label and a calendar button named by `startCalendarLabel` or `endCalendarLabel`; the open button has `aria-expanded`, and errors are linked with `aria-describedby`. Animations stop with reduced motion.
 
 <table>
   <thead>

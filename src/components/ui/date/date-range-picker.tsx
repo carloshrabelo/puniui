@@ -29,6 +29,7 @@ export type DateRangePickerProps = Pick<
   | 'disablePast'
   | 'disableFuture'
   | 'isDateDisabled'
+  | 'getDayMark'
   | 'firstWeekday'
   | 'locale'
   | 'presets'
@@ -99,6 +100,7 @@ export function DateRangePicker({
   disablePast = false,
   disableFuture = false,
   isDateDisabled,
+  getDayMark,
   firstWeekday,
   locale = 'en',
   presets,
@@ -417,6 +419,7 @@ export function DateRangePicker({
               locale={locale}
               firstWeekday={firstWeekday}
               isDisabled={isDisabled}
+              getDayMark={getDayMark}
               editing={dates.length === 2 && !draft ? active : undefined}
               autoFocus
               rangeEndMessage={rangeEndMessage}
