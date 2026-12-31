@@ -2,11 +2,12 @@ import { CalendarPlusIcon, CrosshairIcon, FunnelIcon, MinusIcon, NavigationArrow
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useRef } from 'react'
 import { Fab, FabGroup, ScrollTopFab } from '../../../../components/ui/fab'
+import { FabBar } from '../../../../components/ui/fab-bar'
 
 const meta = {
   title: 'Components/Inputs/Buttons/Floating Action Button',
   component: Fab,
-  subcomponents: { FabGroup, ScrollTopFab },
+  subcomponents: { FabGroup, ScrollTopFab, FabBar },
   tags: ['beta'],
   args: {
     label: 'Create event',

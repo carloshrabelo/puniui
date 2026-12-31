@@ -5,11 +5,13 @@ description: PuniUI, a soft 3D theme and React components for shadcn/ui and Tail
 
 # PuniUI
 
-The docs index is https://carloshrabelo.dev/puniui/llms.txt: one line per page, each linking to the page's MDX source. A page's demos live in the `.stories.tsx` file with the same name next to it; they are working code and the best example to copy. https://carloshrabelo.dev/puniui/llms-full.txt holds every page with its demo code in one large file (about 700 KB), for when the index is not enough.
+The docs index is https://carloshrabelo.dev/puniui/llms.txt: one line per page, with its components and a link to the page's MDX source. A page's demos live in the `.stories.tsx` file with the same name next to it; they are working code and the best example to copy. https://carloshrabelo.dev/puniui/llms-full.txt holds every page with its demo code in one large file (about 800 KB), for when the index is not enough.
 
 PuniUI is not on npm. Like shadcn/ui, its files are copied into the project, from `https://raw.githubusercontent.com/carloshrabelo/puniui/main/src/`.
 
 ## Adding a component
+
+When the project has its own way to copy PuniUI, such as a `sync:puniui` script or a `PUNIUI.md` next to the copied files, use that instead of the steps below, and leave the copied files unedited.
 
 1. Find the component in llms.txt: by its name, or through the Supported components page when you know the MUI name. Read its page and its stories.
 2. Look for `components/ui/<file>.tsx` in the project. When it is missing, copy it from `src/components/ui/`, then copy every file it imports by relative path (sibling components, `../../lib/…`, `../../hooks/…`), and the files those import, until none is missing.

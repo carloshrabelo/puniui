@@ -2,7 +2,7 @@
  * Writes llms.txt and llms-full.txt (https://llmstxt.org) into the Storybook build, so AI tools can read the docs as
  * text. Run after `storybook build`: the page list, titles and their stories come from the build's index.json.
  *
- * - llms.txt: one link per docs page, to its MDX source on GitHub, with the page's description.
+ * - llms.txt: one link per docs page, to its MDX source on GitHub, with the page's description and its components.
  * - llms-full.txt: every page's MDX followed by its stories (the working code of each demo), then the theme.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -33,6 +33,18 @@ const compare = (a: number[], b: number[]) => {
 }
 
 const read = (importPath: string) => readFileSync(join(root, importPath), 'utf8')
+
+// The library components a page documents: `component` and `subcomponents` of its stories, without the demos' own.
+function componentsOf(stories: string[]) {
+  const names = stories.flatMap((path) => {
+    const source = read(path)
+    const imports = [...source.matchAll(/^import \{([^}]*)\} from '[^']*\/components\/ui\/[^']*'/gm)].map((match) => match[1]).join()
+    const meta = [source.match(/^ {2}component: (\w+)/m)?.[1], source.match(/^ {2}subcomponents: \{([^}]*)\}/m)?.[1]].join()
+    return (meta.match(/\w+/g) ?? []).filter((name) => new RegExp(`\\b${name}\\b`).test(imports))
+  })
+  return [...new Set(names)]
+}
+
 const pages = Object.values(index.entries)
   .filter((entry) => entry.type === 'docs')
   .map((entry) => {
@@ -69,7 +81,13 @@ for (const page of pages) sections.set(page.section, [...(sections.get(page.sect
 const lines = [...intro]
 for (const [section, sectionPages] of sections) {
   lines.push('', `## ${section}`, '')
-  for (const page of sectionPages) lines.push(`- [${page.name}](${RAW}/${page.path})${page.description ? `: ${page.description}` : ''}`)
+  for (const page of sectionPages) {
+    const components = componentsOf(page.storiesImports)
+    // A page named after its only component already says it.
+    const named = components.join() === page.name.replaceAll(' ', '')
+    const text = [page.description, !named && components.length > 0 && `Components: ${components.map((name) => `\`${name}\``).join(', ')}.`]
+    lines.push(`- [${page.name}](${RAW}/${page.path})${text.some(Boolean) ? `: ${text.filter(Boolean).join(' ')}` : ''}`)
+  }
 }
 writeFileSync(join(outDir, 'llms.txt'), `${lines.join('\n')}\n`)
 

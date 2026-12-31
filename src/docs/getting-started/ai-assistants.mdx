@@ -11,8 +11,8 @@ AI tools write better PuniUI code when they read these docs instead of guessing 
 
 Following the [llms.txt](https://llmstxt.org) convention, two text files are published with the docs:
 
-- [llms.txt](./llms.txt): the index. One line per page, with its description and a link to its MDX source on GitHub. Small enough to read in full.
-- [llms-full.txt](./llms-full.txt): every page in one file, each followed by the code of its demos, and the theme at the end. About 700 KB, so give it to tools that can search a file, or when the index is not enough.
+- [llms.txt](./llms.txt): the index. One line per page, with its description, its components and a link to its MDX source on GitHub. Small enough to read in full.
+- [llms-full.txt](./llms-full.txt): every page in one file, each followed by the code of its demos, and the theme at the end. About 800 KB, so give it to tools that can search a file, or when the index is not enough.
 
 Both are generated from the pages by `scripts/build-llms.ts` after `storybook build`, so they always match the docs.
 
